@@ -50,7 +50,7 @@ h1{margin:0;font-size:1.25em;color:var(--teal);line-height:1.1;user-select:none;
 .date-sub{display:block;font-size:.75em;color:var(--ink);opacity:.85;font-weight:normal;margin-top:3px;text-transform:capitalize;cursor:pointer}
 .save-badge{font-size:.68em;color:var(--ok-d);background:#e8f5e9;padding:2px 8px;border-radius:99px;font-weight:bold;display:inline-block;margin-left:6px}
 main{max-width:920px;margin:0 auto;padding:18px}
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 .stars{display:inline-block;background:linear-gradient(#FFE08A,var(--sun));color:#1d2f36;padding:4px 14px;border-radius:99px;font-weight:bold;box-shadow:0 4px 0 var(--sun-d),0 6px 10px rgba(0,0,0,.15);cursor:pointer;user-select:none}
 .stars.pop{animation:pop .5s}
@@ -98,7 +98,27 @@ body[data-mode=horizon] .spk{color:#f1f5f9}
 @media(prefers-reduced-motion:reduce){.breath{animation:none}}
 .pt{position:fixed;pointer-events:none;font-size:1.6rem;z-index:80;animation:fly 1.1s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
-input,select,textarea{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--teal2);background:#fff;color:#1d2f36}
+
+/* Saisie tactile mobile garantie (iOS / Android) */
+input,select,textarea{
+  font:inherit;
+  font-size:max(16px, 1em);
+  padding:12px;
+  border-radius:12px;
+  border:2px solid var(--teal2);
+  background:#fff;
+  color:#1d2f36;
+  user-select:text;
+  -webkit-user-select:text;
+  touch-action:manipulation;
+  appearance:auto;
+  -webkit-appearance:auto;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--teal);
+  outline:3px solid rgba(31,111,120,.25);
+}
+
 dialog{border:0;border-radius:24px;padding:22px;width:min(720px,95vw);max-height:88vh;overflow:auto;background:#fff;color:#1d2f36;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(30,50,60,.55)}
 dialog label{display:block;margin:10px 0}
@@ -115,8 +135,10 @@ body[data-mode=horizon] .chip.sel{color:#0f172a;font-weight:bold}
 .chip:active{transform:scale(.95)}
 
 /* Écran de connexion */
-.auth-box{max-width:480px;margin:20px auto;background:#fff;color:#1d2f36;border:3px solid var(--teal2);border-radius:26px;padding:26px;box-shadow:0 10px 0 var(--teal2),0 20px 35px rgba(31,60,70,.16);text-align:left}
-.auth-box input,.auth-box select{width:100%;margin-top:4px}
+.auth-box{max-width:480px;margin:14px auto;background:#fff;color:#1d2f36;border:3px solid var(--teal2);border-radius:26px;padding:22px;box-shadow:0 10px 0 var(--teal2),0 20px 35px rgba(31,60,70,.16);text-align:left;position:relative;z-index:5}
+.auth-field{margin-bottom:14px}
+.auth-field label{display:block;font-weight:bold;margin-bottom:5px;font-size:.95em}
+.auth-box input,.auth-box select{width:100%;display:block}
 
 /* Célébration & Toast Succès */
 #celeb{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at center,rgba(255,255,255,.96),rgba(213,233,234,.96));color:#1d2f36;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:fadeIn .35s}
@@ -375,7 +397,7 @@ if(currentEmail){
 }
 
 let timerId, breathId, gameLoopId, brkId, lx=innerWidth/2, ly=80, ac;
-addEventListener('pointerdown',e=>{lx=e.clientX;ly=e.clientY},true);
+addEventListener('click',e=>{lx=e.clientX;ly=e.clientY});
 
 function apply(){
   const b=document.body;cfg.anim=+cfg.anim;
@@ -471,7 +493,6 @@ function openChronoEasterEgg(){
   $('#closeCh').onclick=()=>$('#dlg').close();
 }
 
-// 5 clics rapides sur l'étoile en Mode Adulte -> Instagram @raph_k27
 let starTapCount=0, starTapTimer;
 $('#starBadge').onclick=()=>{
   if(!cfg.horizonMode)return;
@@ -484,7 +505,6 @@ $('#starBadge').onclick=()=>{
   }
 };
 
-// 3 clics rapides sur l'horloge en Mode Adulte -> Easter Egg Heure Zulu
 let clockTapCount=0, clockTapTimer;
 $('#todayDate').onclick=()=>{
   if(!cfg.horizonMode)return;
@@ -557,7 +577,7 @@ function openAeroGate(){
   <span class="news-tag">${esc(item.cat)}</span>
   <p style="font-size:.96em;margin-top:8px"><b>Question BIA :</b> ${esc(item.q)}</p>
   <p style="font-size:.82em;opacity:.8;margin-top:-4px"><i>Ou entre directement le code PIN secret d'accès.</i></p>
-  <input id="aeroAns" placeholder="Réponse BIA ou code PIN..." style="width:100%;max-width:340px;font-weight:bold">
+  <input id="aeroAns" type="text" autocomplete="off" autocapitalize="none" placeholder="Réponse BIA ou code PIN..." style="width:100%;max-width:340px;font-weight:bold">
   <div style="margin-top:12px">
     <button class="btn" id="aeroGo">Valider 🔓</button>
     <button class="btn alt" id="aeroNext">🔄 Autre question BIA</button>
@@ -776,7 +796,7 @@ function passionsView(el){
 
     el.innerHTML=`<div class="panel" style="text-align:left">
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-        <input id="pasSearch" value="${esc(query)}" placeholder="Rechercher un avion, une voiture, un fait..." style="flex:1;min-width:220px">
+        <input id="pasSearch" type="search" value="${esc(query)}" placeholder="Rechercher un avion, une voiture, un fait..." style="flex:1;min-width:220px">
         ${query?`<button class="btn sm alt" id="clrSearch">✕</button>`:''}
       </div>
       <div class="chips" style="justify-content:flex-start">
@@ -889,8 +909,8 @@ function friendsView(el){
 
       <h3 style="margin-top:0;color:var(--teal)">➕ Ajouter un ami</h3>
       <form id="addFriendForm" style="display:flex;gap:8px;flex-wrap:wrap">
-        <input id="frName" placeholder="Prénom ou pseudo de l'ami" required style="flex:1;min-width:160px">
-        <input id="frCode" placeholder="Code ami (ex: LEO-4821)" style="width:170px">
+        <input id="frName" type="text" placeholder="Prénom ou pseudo de l'ami" required style="flex:1;min-width:160px">
+        <input id="frCode" type="text" placeholder="Code ami (ex: LEO-4821)" style="width:170px">
         <button class="btn" type="submit" style="margin:0">Ajouter</button>
       </form>
 
@@ -905,7 +925,7 @@ function friendsView(el){
     <div class="panel" style="text-align:left">
       <h3 style="margin-top:0;color:var(--teal)">💡 Partager une info intéressante avec ses amis</h3>
       <form id="postKnowledgeForm">
-        <input id="knTitle" placeholder="Sujet (ex: Le moteur rotatif Wankel, Une recette...)" required style="width:100%;margin-bottom:8px">
+        <input id="knTitle" type="text" placeholder="Sujet (ex: Le moteur rotatif Wankel, Une recette...)" required style="width:100%;margin-bottom:8px">
         <textarea id="knBody" rows="3" placeholder="Écris l'information vérifiée ou l'anecdote à partager..." required style="width:100%"></textarea>
         <button class="btn" type="submit">Publier dans le cercle 🚀</button>
       </form>
@@ -1067,14 +1087,15 @@ function speak(txt){
   }catch(e){}
 }
 
-function triggerWelcomeOnce(){
+function triggerWelcomeOnce(e){
   if(!currentEmail || daily.welcomed || cfg.horizonMode)return;
+  if(e && e.target && ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
   daily.welcomed=true;
   saveAccountAuto();
   const name=cfg.childName?` ${cfg.childName}`:'';
   speak(`Bienvenue${name}, comment vas-tu aujourd'hui ?`);
 }
-addEventListener('pointerdown',triggerWelcomeOnce);
+addEventListener('click',triggerWelcomeOnce);
 
 function getAudioCtx(){
   ac=ac||new(window.AudioContext||window.webkitAudioContext)();
@@ -1157,7 +1178,7 @@ function pickUnique(key, pool, idFn){
 }
 
 /* ==========================================================================
-   ÉCRAN DE CONNEXION
+   ÉCRAN DE CONNEXION (OPTIMISÉ CLAVIER IPHONE / ANDROID)
    ========================================================================== */
 function renderAuthScreen(){
   $('#par').style.display='none';
@@ -1174,26 +1195,30 @@ function renderAuthScreen(){
     ${existingEmails.length?`<div style="margin-bottom:18px;padding:12px;background:var(--bg1);border-radius:16px">
       <b style="font-size:.9em;color:var(--teal-d)">Comptes enregistrés sur cet appareil :</b>
       <div class="chips" style="justify-content:flex-start;margin-top:8px">
-        ${existingEmails.map(em=>`<button class="chip" data-login="${esc(em)}">👤 ${esc(accountsDB[em].cfg?.childName||em)}</button>`).join('')}
+        ${existingEmails.map(em=>`<button type="button" class="chip" data-login="${esc(em)}">👤 ${esc(accountsDB[em].cfg?.childName||em)}</button>`).join('')}
       </div>
     </div>`:''}
 
     <form id="authForm">
-      <label><b>Adresse e-mail (parent ou élève) *</b>
-        <input id="auEmail" type="email" required placeholder="exemple@email.com">
-      </label>
-      <label><b>Prénom *</b>
-        <input id="auName" required placeholder="Ex : Léo" maxlength="20">
-      </label>
-      <label><b>Tranche d'âge (adapte l'application automatiquement)</b>
-        <select id="auAge">
+      <div class="auth-field">
+        <label for="auEmail">Adresse e-mail (parent ou élève) *</label>
+        <input id="auEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" enterkeyhint="next" required placeholder="exemple@email.com">
+      </div>
+      <div class="auth-field">
+        <label for="auName">Prénom *</label>
+        <input id="auName" name="name" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required placeholder="Ex : Léo" maxlength="20">
+      </div>
+      <div class="auth-field">
+        <label for="auAge">Tranche d'âge (adapte l'application automatiquement)</label>
+        <select id="auAge" name="age">
           ${Object.entries(AGES).map(([k,v])=>`<option value="${k}" ${k==='7-10'?'selected':''}>${v.n}</option>`).join('')}
         </select>
-      </label>
-      <label><b>Téléphone d'un parent (optionnel, pour les SMS rapides)</b>
-        <input id="auPhone" type="tel" placeholder="Ex : 06 12 34 56 78">
-      </label>
-      <button class="btn" type="submit" style="width:100%;margin-top:14px;font-size:1.05em">Démarrer et sauvegarder ✨</button>
+      </div>
+      <div class="auth-field">
+        <label for="auPhone">Téléphone d'un parent (optionnel, pour les SMS rapides)</label>
+        <input id="auPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" placeholder="Ex : 06 12 34 56 78">
+      </div>
+      <button class="btn" type="submit" style="width:100%;margin-top:10px;font-size:1.05em">Démarrer et sauvegarder ✨</button>
     </form>
   </div>`;
 
@@ -1526,7 +1551,7 @@ function coachView(el){
         <button class="chip" data-q="J'aimerais prendre du recul sur ma journée">🧭 Prendre du recul</button>
       </div>
       <form id="chatForm" style="display:flex;gap:8px;margin-top:10px">
-        <input id="chatIn" placeholder="Écris ce que tu ressens..." style="flex:1" required>
+        <input id="chatIn" type="text" placeholder="Écris ce que tu ressens..." style="flex:1" required>
         <button class="btn" type="submit" style="margin:0">Envoyer</button>
       </form>
     </div>`;
@@ -1635,7 +1660,7 @@ function talkView(el){
     <p class="tx">Choisis des mots-clés ou écris quelques mots : l'application prépare une phrase claire à montrer, faire écouter ou envoyer par message à tes parents.</p>
     <div class="chips">${TALK_KEYWORDS.map((item,idx)=>`<button class="chip" data-idx="${idx}">${item.ic} ${esc(item.k)}</button>`).join('')}</div>
     <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center">
-      <input id="talkIn" placeholder="Écris 2 ou 3 mots-clés (ex: bruit, chercher...)" style="flex:1;min-width:220px">
+      <input id="talkIn" type="text" placeholder="Écris 2 ou 3 mots-clés (ex: bruit, chercher...)" style="flex:1;min-width:220px">
       <button class="btn" id="talkGo" style="margin:0">Transformer ✨</button>
     </div>
     <div id="talkOut"></div>
@@ -2085,7 +2110,7 @@ function planView(el){
         <p style="margin-top:14px"><b>3. Créer une étape sur mesure :</b></p>
         <p style="display:flex;gap:6px;flex-wrap:wrap">
           <select id="pe">${PLAN_ICONS.map(e=>`<option>${e}</option>`).join('')}</select>
-          <input id="pt" placeholder="Nom de l'activité" maxlength="32" style="flex:1;min-width:140px">
+          <input id="pt" type="text" placeholder="Nom de l'activité" maxlength="32" style="flex:1;min-width:140px">
           <input id="ph" type="time" aria-label="Heure optionnelle">
           <button class="btn" id="pa" style="margin:0">Ajouter</button>
         </p>
@@ -2269,10 +2294,10 @@ function parents(){
 
   <h3>📱 Contacts parents (pour l'envoi direct de SMS)</h3>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-    <label>Nom Contact 1 <input id="p1n" value="${esc(cfg.parent1Name||'Maman')}" placeholder="Ex : Maman"></label>
-    <label>Téléphone 1 <input id="p1p" type="tel" value="${esc(cfg.parent1Phone||'')}" placeholder="06 12 34 56 78"></label>
-    <label>Nom Contact 2 <input id="p2n" value="${esc(cfg.parent2Name||'Papa')}" placeholder="Ex : Papa"></label>
-    <label>Téléphone 2 <input id="p2p" type="tel" value="${esc(cfg.parent2Phone||'')}" placeholder="06 98 76 54 32"></label>
+    <label>Nom Contact 1 <input id="p1n" type="text" value="${esc(cfg.parent1Name||'Maman')}" placeholder="Ex : Maman"></label>
+    <label>Téléphone 1 <input id="p1p" type="tel" inputmode="tel" value="${esc(cfg.parent1Phone||'')}" placeholder="06 12 34 56 78"></label>
+    <label>Nom Contact 2 <input id="p2n" type="text" value="${esc(cfg.parent2Name||'Papa')}" placeholder="Ex : Papa"></label>
+    <label>Téléphone 2 <input id="p2p" type="tel" inputmode="tel" value="${esc(cfg.parent2Phone||'')}" placeholder="06 98 76 54 32"></label>
   </div>
 
   <h3>🎂 Tranche d'âge (adapte la difficulté et le ton)</h3>
@@ -2282,8 +2307,8 @@ function parents(){
   <div class="pf">${Object.entries(PROF).map(([k,v])=>`<button class="pfb ${cfg.p===k?'on':''}" data-k="${k}"><b>${v.n}</b><small>${v.d}</small></button>`).join('')}</div>
 
   <h3>👶 Personnalisation & Sécurité</h3>
-  <label>Prénom <input id="fc" placeholder="Ex : Léo" value="${esc(cfg.childName||'')}" maxlength="20"></label>
-  <label>Code PIN parent à 4 chiffres (vide = calcul mental) <input id="fp" inputmode="numeric" maxlength="4" placeholder="Ex : 1234" value="${esc(cfg.pin||'')}"></label>
+  <label>Prénom <input id="fc" type="text" placeholder="Ex : Léo" value="${esc(cfg.childName||'')}" maxlength="20"></label>
+  <label>Code PIN parent à 4 chiffres (vide = calcul mental) <input id="fp" type="text" inputmode="numeric" maxlength="4" placeholder="Ex : 1234" value="${esc(cfg.pin||'')}"></label>
 
   <h3>🔊 Voix et sons</h3>
   ${ck('voice','Lecture vocale automatique des consignes')}
