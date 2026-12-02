@@ -20,21 +20,6 @@ body[data-p=calm]{--bg1:#E8EEF0;--bg2:#EEF1EA;--teal:#44757c;--teal-d:#315a60;--
 body{margin:0;min-height:100vh;color:var(--ink);font:var(--fs)/1.5 Verdana,Tahoma,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 body.big{--fs:1.3rem}
 
-/* Écran de chargement animé (Splash Screen) */
-#splash{position:fixed;inset:0;z-index:999;background:linear-gradient(160deg,#DDEBF3,#F3EAF7);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s ease,visibility .5s ease}
-#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
-.loader-wrap{position:relative;width:124px;height:124px;display:grid;place-items:center;margin-bottom:22px}
-.loader-ring{position:absolute;inset:0;border-radius:50%;border:6px solid rgba(31,111,120,.15);border-top-color:#1F6F78;border-right-color:#F2C14E;animation:spin 1.4s linear infinite}
-.loader-orbit{position:absolute;inset:-10px;border-radius:50%;animation:spinRev 2.6s linear infinite}
-.loader-orbit span{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:1.3rem}
-.loader-core{font-size:3rem;animation:pulseCore 1.6s ease-in-out infinite}
-.load-bar{width:210px;height:10px;background:rgba(31,111,120,.15);border-radius:99px;overflow:hidden;margin-top:16px}
-.load-fill{height:100%;width:0%;background:linear-gradient(90deg,#1F6F78,#4E9A6B,#F2C14E);border-radius:99px;animation:fillBar 2.1s ease-out forwards}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes spinRev{to{transform:rotate(-360deg)}}
-@keyframes pulseCore{0%,100%{transform:scale(.95)}50%{transform:scale(1.08)}}
-@keyframes fillBar{0%{width:0%}40%{width:55%}80%{width:88%}100%{width:100%}}
-
 body::before,body::after{content:"";position:fixed;border-radius:50%;z-index:-1;pointer-events:none}
 body::before{width:340px;height:340px;top:-90px;right:-90px;background:radial-gradient(circle at 30% 30%,#fff,var(--teal2) 55%,transparent 72%)}
 body::after{width:260px;height:260px;bottom:-70px;left:-70px;background:radial-gradient(circle at 30% 30%,#fff,var(--sun) 50%,transparent 72%);opacity:.55}
@@ -138,18 +123,6 @@ dialog h3{margin:20px 0 8px;padding-top:12px;border-top:2px solid var(--teal2);c
 </head>
 <body>
 
-<!-- Écran de chargement animé (2,2 secondes) -->
-<div id="splash" aria-hidden="true">
-  <div class="loader-wrap">
-    <div class="loader-ring"></div>
-    <div class="loader-orbit"><span>⭐</span></div>
-    <div class="loader-core">🧩</div>
-  </div>
-  <h2 style="margin:0;color:#1F6F78;font-size:1.6rem">Pas à Pas</h2>
-  <p style="margin:6px 0 0;color:#1d2f36;opacity:.8;font-size:.95rem">Préparation de ton espace...</p>
-  <div class="load-bar"><div class="load-fill"></div></div>
-</div>
-
 <header>
   <div>
     <h1>Pas à Pas <span class="save-badge" id="saveBadge" style="display:none">☁️ Sauvegardé</span></h1>
@@ -172,12 +145,6 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const ALL=['plan','talk','emo','discover','games','count','read','shapes','timer','calm'];
 const ALL_CATS=['animaux','nourriture','maison','ecole','nature','transports'];
-
-/* ---------- Disparition fluide du Splash Screen (2,2s) ---------- */
-setTimeout(()=>{
-  const sp=$('#splash');
-  if(sp) sp.classList.add('hide');
-},2200);
 
 /* ---------- Gestion de la date ---------- */
 function getTodayKey(){
@@ -213,6 +180,15 @@ const DEF={
   mods:ALL,cats:ALL_CATS,setup:0
 };
 
+/* ---------- Planning presets ---------- */
+const PLAN_ICONS=['🎒','📖','🔢','🎨','⚽','🎵','🍽️','🚌','🧼','😴','🔬','🧩','🏊','🪥','👕','🥣','🗣️','🧠','🛝','📺','📚','🧸','🚿','🌙','👟','🏠','🥪','🍎','🎧','🚶'];
+const PLAN_PRESETS={
+  ecole:[['🎒',"Arriver à l'école",'08:30'],['📖','Lecture','09:00'],['🍎','Récréation','10:15'],['🔢','Maths','10:45'],['🍽️','Cantine','12:00'],['🎨','Arts / Jeux','14:00'],['🏠','Retour maison','16:30']],
+  matin:[['☀️','Se réveiller','07:30'],['🥣','Petit-déjeuner','07:45'],['🪥','Se brosser les dents','08:00'],['👕',"S'habiller",'08:10'],['👟','Mettre ses chaussures','08:20'],['🎒','Prendre son sac','08:25']],
+  soir:[['🍽️','Dîner','19:00'],['🚿','Douche / Bain','19:30'],['🪥','Se brosser les dents','19:50'],['🧸','Temps calme','20:00'],['📚','Histoire du soir','20:15'],['🌙','Dormir','20:30']],
+  weekend:[['🥣','Petit-déjeuner','08:30'],['🧩','Jeux calmes','09:30'],['🛝','Sortie / Parc','10:30'],['🍽️','Déjeuner','12:15'],['😴','Repos / Temps calme','13:30'],['🎨','Activité créative','15:00']]
+};
+
 /* ---------- Système de Compte & Sauvegarde Automatique par E-mail ---------- */
 let currentEmail=store.get('activeAccountEmail','');
 let accountsDB=store.get('accountsDB',{});
@@ -237,7 +213,6 @@ function loadAccountData(email){
     daily={date:getTodayKey(),stars:0,streak:0,welcomed:false};
     planData=PLAN_PRESETS.ecole.map(([e,t,h])=>({e,t,h,d:0}));
   }
-  // Remise à zéro quotidienne automatique
   const todayStr=getTodayKey();
   if(daily.date!==todayStr){
     daily={date:todayStr,stars:0,streak:0,welcomed:false};
@@ -268,15 +243,6 @@ function saveAccountAuto(){
     b.style.opacity='1';
   }
 }
-
-/* ---------- Planning presets (déclarés tôt pour init compte) ---------- */
-const PLAN_ICONS=['🎒','📖','🔢','🎨','⚽','🎵','🍽️','🚌','🧼','😴','🔬','🧩','🏊','🪥','👕','🥣','🗣️','🧠','🛝','📺','📚','🧸','🚿','🌙','👟','🏠','🥪','🍎','🎧','🚶'];
-const PLAN_PRESETS={
-  ecole:[['🎒',"Arriver à l'école",'08:30'],['📖','Lecture','09:00'],['🍎','Récréation','10:15'],['🔢','Maths','10:45'],['🍽️','Cantine','12:00'],['🎨','Arts / Jeux','14:00'],['🏠','Retour maison','16:30']],
-  matin:[['☀️','Se réveiller','07:30'],['🥣','Petit-déjeuner','07:45'],['🪥','Se brosser les dents','08:00'],['👕',"S'habiller",'08:10'],['👟','Mettre ses chaussures','08:20'],['🎒','Prendre son sac','08:25']],
-  soir:[['🍽️','Dîner','19:00'],['🚿','Douche / Bain','19:30'],['🪥','Se brosser les dents','19:50'],['🧸','Temps calme','20:00'],['📚','Histoire du soir','20:15'],['🌙','Dormir','20:30']],
-  weekend:[['🥣','Petit-déjeuner','08:30'],['🧩','Jeux calmes','09:30'],['🛝','Sortie / Parc','10:30'],['🍽️','Déjeuner','12:15'],['😴','Repos / Temps calme','13:30'],['🎨','Activité créative','15:00']]
-};
 
 if(currentEmail){
   loadAccountData(currentEmail);
@@ -638,4 +604,511 @@ const ARTICLES=[
     teen:'Grâce aux réseaux mycorhiziens (champignons souterrains), les arbres d’une forêt échangent des nutriments et s’avertissent en cas d’attaque d’insectes.'},
   {cat:'science',ic:'🚀',t:'La Station Spatiale Internationale',
     kid:'Tout là-haut dans le ciel, des astronautes de plusieurs pays vivent et travaillent ensemble dans une grande maison qui tourne autour de la Terre.',
-    teen:'
+    teen:'À 400 km d’altitude, l’ISS fait le tour de la Terre toutes les 90 minutes et prouve que la coopération scientifique internationale permet de grands exploits.'},
+  {cat:'science',ic:'🌈',t:'Comment naît un arc-en-ciel ?',
+    kid:'Quand un rayon de soleil traverse une goutte de pluie, la lumière blanche se sépare en sept magnifiques couleurs dans le ciel.',
+    teen:'Un arc-en-ciel apparaît lorsque la lumière solaire est réfractée puis réfléchie à l’intérieur des gouttes d’eau en suspension dans l’atmosphère.'},
+  {cat:'histoire',ic:'👩‍🚀',t:'Temple Grandin : penser en images',
+    kid:'Temple Grandin, une scientifique autiste, a utilisé sa façon unique de voir les choses en images pour inventer des fermes plus douces pour les animaux.',
+    teen:'Diagnostiquée autiste dans son enfance, Temple Grandin est devenue professeure d’université et pionnière mondiale du bien-être animal grâce à sa pensée visuelle.'}
+];
+
+function discoverView(el){
+  const isTeen=(cfg.age==='11-14'||cfg.age==='15-18');
+  let filter='all';
+  const cats=[
+    {id:'all',n:'🌍 Tout voir'},
+    {id:'bonnes-nouvelles',n:'☀️ Bonnes nouvelles'},
+    {id:'confiance',n:'💛 Confiance en soi'},
+    {id:'nature',n:'🌿 Nature & Animaux'},
+    {id:'science',n:'🚀 Science & Génies'}
+  ];
+  const draw=()=>{
+    const list=filter==='all'?ARTICLES:ARTICLES.filter(a=>a.cat===filter||(filter==='science'&&a.cat==='histoire'));
+    el.innerHTML=`<div class="chips">${cats.map(c=>`<button class="chip ${filter===c.id?'sel':''}" data-c="${c.id}">${c.n}</button>`).join('')}</div>
+      ${list.map((a,idx)=>{
+        const body=isTeen?a.teen:a.kid;
+        return `<article class="news-card">
+          <span class="news-tag">${a.ic} ${cats.find(x=>x.id===a.cat)?.n || 'Découverte'}</span>
+          <h3 style="margin:6px 0;color:var(--teal)">${esc(a.t)}</h3>
+          <p style="margin:8px 0 12px">${esc(body)}</p>
+          <button class="spk" data-say="${idx}">🔊 Écouter l'histoire</button>
+        </article>`;
+      }).join('')}`;
+    el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{filter=b.dataset.c;draw()});
+    el.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{
+      const a=list[b.dataset.say];
+      speak(`${a.t}. ${isTeen?a.teen:a.kid}`);
+    });
+  };
+  draw();
+}
+
+/* ==========================================================================
+   MODULE 3 : MINI-JEUX ÉDUCATIFS
+   ========================================================================== */
+function gamesView(el){
+  el.innerHTML=`<div class="grid">
+    <button class="mod" id="gStars"><span class="ic">🌠</span><b>Attrape les étoiles</b><small>Concentration et réflexes doux : touche les étoiles, évite les nuages</small></button>
+    <button class="mod" id="gMem"><span class="ic">🃏</span><b>Mémo des paires</b><small>Mémoire visuelle : retrouve les deux cartes identiques</small></button>
+  </div><div id="gStage"></div>`;
+  tilt(el);
+  $('#gStars').onclick=()=>startCatchGame($('#gStage'));
+  $('#gMem').onclick=()=>startMemoryGame($('#gStage'));
+}
+
+function startCatchGame(stage){
+  clearInterval(gameLoopId);
+  let score=0, active=true;
+  const speed=(cfg.age==='3-6'||cfg.anim===0)?1.8:(cfg.age==='15-18'?3.6:2.6);
+  stage.innerHTML=`<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-weight:bold">
+      <span>Score : <b id="cScore">0</b> / 10</span>
+      <button class="btn sm alt" id="cStop">Arrêter</button>
+    </div>
+    <p style="font-size:.85em;margin:4px 0">Touche les ⭐ dorées pour gagner une étoile ! Évite les 🌧️.</p>
+    <div class="game-area" id="arena"></div>
+  </div>`;
+  const arena=$('#arena');
+  $('#cStop').onclick=()=>{active=false;clearInterval(gameLoopId);stage.innerHTML='';};
+
+  gameLoopId=setInterval(()=>{
+    if(!active||!$('#arena'))return;
+    const isGood=Math.random()>0.28;
+    const item=document.createElement('div');
+    item.className='fall';
+    item.textContent=isGood?rnd(['⭐','🌟','✨']):'🌧️';
+    let x=12+Math.random()*76, y=-5;
+    item.style.left=x+'%'; item.style.top=y+'%';
+    arena.appendChild(item);
+
+    const hit=()=>{
+      if(!active)return;
+      item.remove();
+      if(isGood){
+        score++; $('#cScore').textContent=score; chime();
+        if(score>=10){
+          active=false; clearInterval(gameLoopId);
+          addStar(true);
+          stage.innerHTML=`<div class="panel"><div class="big hop">🎉</div><h3>Bravo ! Tu as attrapé 10 étoiles !</h3><button class="btn" id="cReplay">Rejouer</button></div>`;
+          $('#cReplay').onclick=()=>startCatchGame(stage);
+        }
+      }else{
+        score=Math.max(0,score-1); $('#cScore').textContent=score;
+      }
+    };
+    item.onpointerdown=hit;
+
+    const fallStep=setInterval(()=>{
+      if(!active||!item.parentNode){clearInterval(fallStep);return;}
+      y+=speed;
+      item.style.top=y+'%';
+      if(y>105){clearInterval(fallStep);item.remove();}
+    },35);
+  },950);
+}
+
+function startMemoryGame(stage){
+  clearInterval(gameLoopId);
+  const pairsCount=(cfg.age==='3-6'||cfg.simple)?4:6;
+  const icons=shuffle(['🐱','🐶','🦊','🐢','🦋','🚀','🍎','🌈','⚽','🎸']).slice(0,pairsCount);
+  const deck=shuffle([...icons,...icons]).map((ic,id)=>({id,ic,open:false,matched:false}));
+  let flipped=[], lock=false;
+
+  const render=()=>{
+    stage.innerHTML=`<div class="panel">
+      <p style="margin:0 0 8px"><b>Retrouve toutes les paires !</b></p>
+      <div class="mem-grid">
+        ${deck.map((c,i)=>`<button class="mem-card ${c.open?'open':''} ${c.matched?'matched':''}" data-i="${i}" aria-label="Carte ${i+1}">${c.open||c.matched?c.ic:'❓'}</button>`).join('')}
+      </div>
+    </div>`;
+    stage.querySelectorAll('.mem-card').forEach(b=>b.onclick=()=>{
+      const idx=+b.dataset.i, card=deck[idx];
+      if(lock||card.open||card.matched)return;
+      card.open=true; flipped.push(card); render();
+      if(flipped.length===2){
+        lock=true;
+        const [a,c2]=flipped;
+        if(a.ic===c2.ic){
+          a.matched=c2.matched=true; flipped=[]; lock=false; chime(); render();
+          if(deck.every(x=>x.matched)){
+            addStar(true);
+            setTimeout(()=>{
+              stage.innerHTML=`<div class="panel"><div class="big hop">🏆</div><h3>Toutes les paires trouvées !</h3><button class="btn" id="mReplay">Rejouer</button></div>`;
+              $('#mReplay').onclick=()=>startMemoryGame(stage);
+            },400);
+          }
+        }else{
+          setTimeout(()=>{a.open=c2.open=false;flipped=[];lock=false;render();},850);
+        }
+      }
+    });
+  };
+  render();
+}
+
+/* ==========================================================================
+   MODULES ÉDUCATIFS (Quiz anti-répétition)
+   ========================================================================== */
+function quiz(el,gen){
+  const q=gen();
+  el.innerHTML=`<div class="panel">
+    <button class="spk" id="say" aria-label="Écouter la consigne">🔊 <span class="tx">Écouter</span></button>
+    <div class="big ${q.sm?'sm':''}" aria-hidden="true">${q.show}</div>
+    <p class="tx"><b>${esc(q.ask)}</b></p>
+    <div class="opts">${q.opts.map(o=>`<button class="opt" data-v="${esc(o.v)}">${o.html||esc(o.v)}</button>`).join('')}</div>
+    <p id="fb" aria-live="polite"></p>
+  </div>`;
+  const sayTxt=q.say||q.ask;
+  $('#say').onclick=()=>speak(sayTxt);
+  if(cfg.voice) setTimeout(()=>speak(sayTxt),200);
+
+  const bravoTxt=cfg.childName?`Bravo ${cfg.childName} !`:'Bravo !';
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(b.dataset.v===String(q.ans)){
+      b.classList.add('good');
+      el.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+      $('.big').classList.add('hop');addStar(true);
+      if(cfg.voice) speak(bravoTxt);
+      $('#fb').innerHTML=`<span class="tx">${esc(bravoTxt)}</span> <button class="btn" id="nx">Suivant ➜</button>`;
+      $('#nx').onclick=()=>quiz(el,gen);$('#nx').focus();
+    }else{
+      b.classList.add('bad');
+      if(cfg.voice) speak('Pas tout à fait, essaie encore.');
+      $('#fb').textContent='Pas tout à fait. Tu peux essayer encore.';
+    }
+  });
+}
+
+const OBJ=['🍎','⭐','🐟','🚗','🌸','🎈','🍓','🦋','⚽','🍪','🐢','🚀','🍌','🐝','🎨','🦆','🚂','🌻','🍦','🧸'];
+const genCount=()=>{
+  const max=+cfg.maxN||10;
+  const nums=Array.from({length:max},(_,i)=>i+1);
+  const n=pickUnique('count',nums,x=>x);
+  const o=pickUnique('countObj',OBJ,x=>x);
+  const opts=new Set([n]),k=cfg.simple?2:4;
+  while(opts.size<k){
+    const cand=n+rnd([-3,-2,-1,1,2,3]);
+    if(cand>=1 && cand<=max) opts.add(cand);
+    else opts.add(1+Math.floor(Math.random()*max));
+  }
+  return{show:o.repeat(n),sm:1,ask:'Combien y en a-t-il ?',ans:n,opts:shuffle([...opts]).map(v=>({v}))};
+};
+
+const WORDS_BY_CAT={
+  animaux:[['🐱','chat'],['🐶','chien'],['🐰','lapin'],['🐴','cheval'],['🐮','vache'],['🐷','cochon'],['🦁','lion'],['🐸','grenouille'],['🐢','tortue'],['🦋','papillon'],['🐝','abeille'],['🐟','poisson'],['🦆','canard'],['🦉','hibou'],['🐘','éléphant']],
+  nourriture:[['🍎','pomme'],['🍌','banane'],['🍓','fraise'],['🍊','orange'],['🥕','carotte'],['🍞','pain'],['🧀','fromage'],['🍪','gâteau'],['🥛','lait'],['🍦','glace']],
+  maison:[['🏠','maison'],['🛏️','lit'],['🪑','chaise'],['🚪','porte'],['🔑','clé'],['🛁','bain'],['🧼','savon'],['🪥','brosse']],
+  ecole:[['📖','livre'],['✏️','crayon'],['🎒','cartable'],['✂️','ciseaux'],['🎨','peinture'],['⚽','ballon'],['🧸','peluche']],
+  nature:[['☀️','soleil'],['🌙','lune'],['⭐','étoile'],['🌧️','pluie'],['🌳','arbre'],['🌸','fleur']],
+  transports:[['🚗','voiture'],['🚌','bus'],['🚂','train'],['✈️','avion'],['🚲','vélo']]
+};
+const genRead=()=>{
+  const activeCats=(cfg.cats&&cfg.cats.length)?cfg.cats:ALL_CATS;
+  const pool=activeCats.flatMap(c=>WORDS_BY_CAT[c]||[]);
+  const safePool=pool.length>=4?pool:Object.values(WORDS_BY_CAT).flat();
+  const [e,w]=pickUnique('read',safePool,x=>x[1]);
+  const dist=shuffle(safePool.filter(x=>x[1]!==w)).slice(0,cfg.simple?1:3).map(x=>x[1]);
+  return{show:e,ask:'Quel est le bon mot ?',ans:w,opts:shuffle([w,...dist]).map(v=>({v}))};
+};
+
+const SHAPES=[
+  {id:'cercle',n:'le cercle',svg:c=>`<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="${c}"/></svg>`},
+  {id:'carre',n:'le carré',svg:c=>`<svg width="64" height="64" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="6" fill="${c}"/></svg>`},
+  {id:'triangle',n:'le triangle',svg:c=>`<svg width="64" height="64" viewBox="0 0 64 64"><polygon points="32,7 58,55 6,55" fill="${c}"/></svg>`},
+  {id:'etoile',n:'l’étoile',svg:c=>`<svg width="64" height="64" viewBox="0 0 64 64"><polygon points="32,5 39,23 58,24 43,36 48,55 32,44 16,55 21,36 6,24 25,23" fill="${c}"/></svg>`},
+  {id:'coeur',n:'le cœur',svg:c=>`<svg width="64" height="64" viewBox="0 0 64 64"><path d="M32 56C32 56 8 40 8 22C8 13 15 7 23 7C27.5 7 30.5 9.5 32 12C33.5 9.5 36.5 7 41 7C49 7 56 13 56 22C56 40 32 56 32 56Z" fill="${c}"/></svg>`}
+];
+const COLORS=[
+  {id:'rouge',n:'rouge',hex:'#E63946'},{id:'bleu',n:'bleu',hex:'#2A7DE1'},
+  {id:'vert',n:'vert',hex:'#2E9E5B'},{id:'jaune',n:'jaune',hex:'#F4B400'},{id:'violet',n:'violet',hex:'#8338EC'}
+];
+const genShapes=()=>{
+  const combos=[];
+  SHAPES.forEach(s=>COLORS.forEach(c=>combos.push({s,c,key:`${s.id}-${c.id}`})));
+  const target=pickUnique('shapes',combos,x=>x.key);
+  const k=cfg.simple?2:4;
+  const others=shuffle(combos.filter(x=>x.key!==target.key)).slice(0,k-1);
+  const opts=shuffle([target,...others]).map(x=>({v:x.key,html:x.s.svg(x.c.hex)}));
+  const ask=`Trouve ${target.s.n} ${target.c.n}`;
+  return{show:'🎨',ask,say:ask,ans:target.key,opts};
+};
+
+/* ==========================================================================
+   MODULE 4 : PLANNING VISUEL
+   ========================================================================== */
+const QUICK_STEPS=[
+  ['🪥','Se brosser les dents'],['👕',"S'habiller"],['🥣','Petit-déjeuner'],['🍽️','Manger'],
+  ['🎒','École'],['🗣️','Orthophoniste'],['🧠','Psychomotricité'],['📚','Devoirs'],
+  ['🎧','Temps calme'],['🛝','Parc / Jeux'],['🚿','Douche'],['📺','Écran'],
+  ['👟','Chaussures'],['🧼','Se laver les mains'],['📖','Histoire'],['🌙','Dodo']
+];
+
+function planView(el){
+  const draw=(justCompleted=false)=>{
+    saveAccountAuto();
+    const i=planData.findIndex(s=>!s.d),nx=i>=0?planData[i+1]:null;
+    const allDone=planData.length>0 && i===-1;
+    if(allDone && justCompleted){
+      const name=cfg.childName?` ${cfg.childName}`:'';
+      celebrateFullScreen(`Journée terminée${name} !`, 'Tu as accompli toutes les étapes de ton planning aujourd’hui !');
+    }
+    el.innerHTML=(i>=0?`<div class="now">
+        <div class="tx">Maintenant ${planData[i].h?`(${esc(planData[i].h)})`:''}</div>
+        <div class="big">${planData[i].e}</div>
+        <b class="tx">${esc(planData[i].t)}</b><br>
+        <button class="spk" id="spPlan" style="margin-top:8px">🔊 <span class="tx">Écouter</span></button>
+        ${nx?`<p>➜ ${nx.e} <span class="tx">${esc(nx.t)} ${nx.h?`(${esc(nx.h)})`:''}</span></p>`:''}
+      </div>`
+      :`<div class="now"><div class="big hop">🎉</div><b class="tx">Journée terminée, bravo !</b></div>`)
+      +`<div style="margin-top:14px">`+planData.map((s,k)=>`<button class="step ${s.d?'done':''}" data-k="${k}" aria-label="${esc(s.t)}">
+          <span class="e">${s.e}</span>
+          <span class="tx">${esc(s.t)}</span>
+          ${s.h?`<span class="tm">${esc(s.h)}</span>`:''}
+        </button>`).join('')+`</div>
+      <details class="panel" style="text-align:left">
+        <summary style="font-weight:bold;cursor:pointer">⚙️ Adulte : personnaliser l’emploi du temps</summary>
+        <p style="margin-top:14px"><b>1. Charger un modèle de journée :</b></p>
+        <div>
+          <button class="btn sm alt" data-pr="ecole">🏫 Journée d'école</button>
+          <button class="btn sm alt" data-pr="matin">☀️ Routine matin</button>
+          <button class="btn sm alt" data-pr="soir">🌙 Routine soir</button>
+          <button class="btn sm alt" data-pr="weekend">🏡 Week-end</button>
+        </div>
+        <p style="margin-top:14px"><b>2. Ajout rapide en 1 clic :</b></p>
+        <div class="chips" style="justify-content:flex-start">${QUICK_STEPS.map(([e,t])=>`<button class="chip" data-qe="${e}" data-qt="${esc(t)}">${e} ${esc(t)}</button>`).join('')}</div>
+        <p style="margin-top:14px"><b>3. Créer une étape sur mesure :</b></p>
+        <p style="display:flex;gap:6px;flex-wrap:wrap">
+          <select id="pe">${PLAN_ICONS.map(e=>`<option>${e}</option>`).join('')}</select>
+          <input id="pt" placeholder="Nom de l'activité" maxlength="32" style="flex:1;min-width:140px">
+          <input id="ph" type="time" aria-label="Heure optionnelle">
+          <button class="btn" id="pa" style="margin:0">Ajouter</button>
+        </p>
+        <p style="margin-top:14px"><b>4. Réorganiser ou effacer les étapes :</b></p>
+        <div>${planData.map((s,k)=>`<div style="display:flex;align-items:center;gap:6px;margin:4px 0;background:var(--bg1);padding:6px 10px;border-radius:10px">
+          <span>${s.e} ${esc(s.t)} ${s.h?`<small>(${esc(s.h)})</small>`:''}</span>
+          <span style="margin-left:auto">
+            <button class="btn sm alt" data-up="${k}" ${k===0?'disabled':''}>↑</button>
+            <button class="btn sm alt" data-dn="${k}" ${k===planData.length-1?'disabled':''}>↓</button>
+            <button class="btn sm alt" data-del="${k}">✕</button>
+          </span>
+        </div>`).join('')}</div>
+        <div style="margin-top:14px">
+          <button class="btn alt" id="pr">🔄 Tout décocher</button>
+          <button class="btn alt" id="pclr">🗑️ Vider la liste</button>
+        </div>
+      </details>`;
+
+    if($('#spPlan')) $('#spPlan').onclick=()=>speak(`Maintenant : ${planData[i].t}${nx?`. Ensuite : ${nx.t}`:''}`);
+    el.querySelectorAll('.step').forEach(b=>b.onclick=()=>{
+      const s=planData[b.dataset.k];s.d=s.d?0:1;
+      if(s.d){addStar(false);if(cfg.voice)speak(s.t+' terminé');}
+      draw(!!s.d);
+    });
+    el.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{planData=PLAN_PRESETS[b.dataset.pr].map(([e,t,h])=>({e,t,h,d:0}));draw()});
+    el.querySelectorAll('[data-qe]').forEach(b=>b.onclick=()=>{planData.push({e:b.dataset.qe,t:b.dataset.qt,h:'',d:0});draw()});
+    $('#pa').onclick=()=>{const t=$('#pt').value.trim();if(t){planData.push({e:$('#pe').value,t,h:$('#ph').value||'',d:0});draw()}};
+    el.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const k=+b.dataset.up;[planData[k-1],planData[k]]=[planData[k],planData[k-1]];draw()});
+    el.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{const k=+b.dataset.dn;[planData[k+1],planData[k]]=[planData[k],planData[k+1]];draw()});
+    el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{planData.splice(+b.dataset.del,1);draw()});
+    $('#pr').onclick=()=>{planData.forEach(s=>s.d=0);draw()};
+    $('#pclr').onclick=()=>{planData=[];draw()};
+  };draw();
+}
+
+/* ==========================================================================
+   AUTRES MODULES (Émotions, Minuteur, Coin calme)
+   ========================================================================== */
+const EMO=[
+  ['😊','Content','Je peux sourire et le dire à quelqu’un.'],
+  ['😢','Triste','Je peux demander un câlin ou aller au calme.'],
+  ['😠','En colère','Je respire lentement. Je peux aller au coin calme.'],
+  ['😨','Peur','Je peux demander de l’aide à un adulte.'],
+  ['😖','Trop de bruit','Je peux demander une pause ou mon casque.'],
+  ['😴','Fatigué','Je peux demander une pause.']
+];
+function emoView(el){
+  el.innerHTML=`<p class="tx">Comment je me sens ?</p><div class="grid">${EMO.map((m,k)=>`<button class="mod" data-k="${k}" aria-label="${m[1]}"><span class="ic">${m[0]}</span><b class="tx">${m[1]}</b></button>`).join('')}</div><div id="ed" aria-live="polite"></div>`;
+  tilt(el);
+  el.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{const m=EMO[b.dataset.k];
+    if(cfg.voice) speak(`${m[1]}. ${m[2]}`);
+    $('#ed').innerHTML=`<div class="panel">
+      <div class="big hop">${m[0]}</div><b class="tx">${m[1]}</b><p class="tx">${m[2]}</p>
+      <button class="spk" id="spEmo">🔊 <span class="tx">Écouter</span></button><br>
+      <button class="btn" id="go">🌿 <span class="tx">Aller au calme</span></button>
+    </div>`;
+    $('#spEmo').onclick=()=>speak(`${m[1]}. ${m[2]}`);
+    $('#go').onclick=()=>show('calm')});
+}
+
+function timerView(el){
+  el.innerHTML=`<div class="panel"><div class="opts">${[1,2,5,10,15,20].map(m=>`<button class="opt" data-m="${m}">${m} min</button>`).join('')}</div>
+  <div class="timer" id="tm" role="timer"><span id="tt">--:--</span></div><button class="btn alt" id="ts">⏹</button></div>`;
+  const draw=(l,t)=>{$('#tm').style.background=`conic-gradient(var(--teal) ${360*l/t}deg,var(--teal2) 0deg)`;
+    $('#tt').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0')};
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{clearInterval(timerId);const t=b.dataset.m*60;let l=t;draw(l,t);
+    if(cfg.voice) speak(`Minuteur de ${b.dataset.m} minute${b.dataset.m>1?'s':''}`);
+    timerId=setInterval(()=>{l--;draw(l,t);if(l<=0){clearInterval(timerId);$('#tt').textContent='✅';addStar(false);if(cfg.voice)speak('Le temps est écoulé !')}},1000)});
+  $('#ts').onclick=()=>{clearInterval(timerId);$('#tt').textContent='--:--';$('#tm').style.background=''};
+}
+
+function calmView(el){
+  el.innerHTML=`<div class="panel"><p class="tx">Respire doucement avec la bulle.</p><div class="breath"></div><b id="bt" aria-live="polite">⬆️ <span class="tx">Inspire…</span></b></div>`;
+  let on=1;
+  if(cfg.voice) speak('Inspire doucement');
+  breathId=setInterval(()=>{on=!on;$('#bt').innerHTML=on?'⬆️ <span class="tx">Inspire…</span>':'⬇️ <span class="tx">Souffle…</span>';if(cfg.voice)speak(on?'Inspire':'Souffle')},4000);
+}
+
+const MODS=[
+ {id:'plan',ic:'🗓️',t:'Mon planning',d:'Voir ce qui se passe maintenant et ensuite',f:planView},
+ {id:'talk',ic:'💬',t:"M'exprimer",d:'Transformer des mots-clés ou envoyer un SMS aux parents',f:talkView},
+ {id:'emo',ic:'😊',t:'Mes émotions',d:'Dire comment je me sens',f:emoView},
+ {id:'discover',ic:'🌍',t:'Découvrir le monde',d:'Bonnes nouvelles et confiance en soi',f:discoverView},
+ {id:'games',ic:'🎮',t:'Mini-jeux',d:'Concentration, réflexes doux et mémoire',f:gamesView},
+ {id:'count',ic:'🔢',t:'Compter',d:'Maths : dénombrer les objets',f:el=>quiz(el,genCount)},
+ {id:'read',ic:'📖',t:'Lire',d:'Lecture : associer image et mot',f:el=>quiz(el,genRead)},
+ {id:'shapes',ic:'🎨',t:'Formes & Couleurs',d:'Reconnaître les formes et couleurs',f:el=>quiz(el,genShapes)},
+ {id:'timer',ic:'⏳',t:'Minuteur',d:'Voir le temps qui passe',f:timerView},
+ {id:'calm',ic:'🌿',t:'Coin calme',d:'Respirer et se reposer',f:calmView}
+];
+
+function show(id){
+  if(!currentEmail){renderAuthScreen();return;}
+  clearInterval(timerId);clearInterval(breathId);clearInterval(gameLoopId);
+  const app=$('#app');
+  if(!id){
+    const name=cfg.childName?` ${esc(cfg.childName)}`:'';
+    const greet=`Bienvenue${name}, comment vas-tu aujourd'hui ?`;
+    app.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <h2 class="tx" style="margin:0;font-size:1.25em">${greet}</h2>
+      <button class="spk" id="greetSpk" aria-label="Écouter l'accueil">🔊</button>
+    </div>
+    <div class="grid">${MODS.filter(m=>cfg.mods.includes(m.id)).map(m=>`<button class="mod" data-id="${m.id}" aria-label="${m.t}"><span class="ic" aria-hidden="true">${m.ic}</span><b class="tx">${m.t}</b><small class="tx">${m.d}</small></button>`).join('')}</div>`;
+    $('#greetSpk').onclick=()=>speak(greet.replace(/&[^;]+;/g,''));
+    app.querySelectorAll('.mod').forEach(b=>b.onclick=()=>show(b.dataset.id));
+    tilt(app);return;
+  }
+  const m=MODS.find(x=>x.id===id);
+  app.innerHTML=`<button class="btn alt" id="bk" aria-label="Retour">←<span class="tx"> Retour</span></button><h2>${m.ic} <span class="tx">${m.t}</span></h2><div id="mod"></div>`;
+  $('#bk').onclick=()=>{if('speechSynthesis' in window)window.speechSynthesis.cancel();show()};
+  m.f($('#mod'));
+}
+
+/* ==========================================================================
+   ESPACE PARENTS COMPLET
+   ========================================================================== */
+function modal(h){const d=$('#dlg');d.innerHTML=h;if(!d.open)d.showModal()}
+function gate(){
+  if(cfg.pin && /^\d{4}$/.test(cfg.pin)){
+    modal(`<h2>Espace parents</h2><p>Entre ton code parent à 4 chiffres :</p>
+    <input id="g" type="password" inputmode="numeric" maxlength="4" style="letter-spacing:6px;text-align:center;width:140px">
+    <button class="btn" id="gok">Entrer</button><button class="btn alt" id="gx">Fermer</button>`);
+    $('#gok').onclick=()=>$('#g').value===cfg.pin?parents():$('#g').value='';
+    $('#gx').onclick=()=>$('#dlg').close();return;
+  }
+  const a=12+Math.floor(Math.random()*9),b=13+Math.floor(Math.random()*9);
+  modal(`<h2>Espace parents</h2><p>Pour entrer, combien font ${a} + ${b} ?</p><input id="g" inputmode="numeric"> <button class="btn" id="gok">Entrer</button><button class="btn alt" id="gx">Fermer</button>`);
+  $('#gok').onclick=()=>+$('#g').value===a+b?parents():$('#g').value='';$('#gx').onclick=()=>$('#dlg').close();
+}
+
+const CAT_LABELS={animaux:'🐱 Animaux',nourriture:'🍎 Nourriture',maison:'🏠 Maison',ecole:'🎒 École',nature:'🌳 Nature',transports:'🚗 Transports'};
+
+function parents(){
+  cfg.setup=1;apply();loadVoices();
+  const ck=(k,t)=>`<label><input type="checkbox" data-k="${k}" ${cfg[k]?'checked':''}> ${t}</label>`;
+  const voiceOpts=frVoices.length
+    ? `<option value="">Automatique (meilleure voix)</option>`+frVoices.map(v=>`<option value="${esc(v.voiceURI)}" ${cfg.voiceURI===v.voiceURI?'selected':''}>${esc(v.name)} (${v.lang})</option>`).join('')
+    : `<option value="">Voix par défaut de l'appareil</option>`;
+
+  modal(`<h2>Espace parents</h2>
+  <p class="note">👤 Compte actif : <b>${esc(currentEmail)}</b> (Sauvegarde automatique activée)<br>
+  ⭐ Étoiles du jour : <b>${daily.stars}</b> | Total cumulé : <b>${totalStars}</b></p>
+
+  <h3>📱 Contacts parents (pour l'envoi direct de SMS)</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <label>Nom Contact 1 <input id="p1n" value="${esc(cfg.parent1Name||'Maman')}" placeholder="Ex : Maman"></label>
+    <label>Téléphone 1 <input id="p1p" type="tel" value="${esc(cfg.parent1Phone||'')}" placeholder="06 12 34 56 78"></label>
+    <label>Nom Contact 2 <input id="p2n" value="${esc(cfg.parent2Name||'Papa')}" placeholder="Ex : Papa"></label>
+    <label>Téléphone 2 <input id="p2p" type="tel" value="${esc(cfg.parent2Phone||'')}" placeholder="06 98 76 54 32"></label>
+  </div>
+
+  <h3>🎂 Tranche d'âge (adapte la difficulté et le ton)</h3>
+  <div class="pf">${Object.entries(AGES).map(([k,v])=>`<button class="pfb ${cfg.age===k?'on':''}" data-age="${k}"><b>${v.n}</b><small>${v.d}</small></button>`).join('')}</div>
+
+  <h3>🌿 Profil sensoriel</h3>
+  <div class="pf">${Object.entries(PROF).map(([k,v])=>`<button class="pfb ${cfg.p===k?'on':''}" data-k="${k}"><b>${v.n}</b><small>${v.d}</small></button>`).join('')}</div>
+
+  <h3>👶 Personnalisation & Sécurité</h3>
+  <label>Prénom de l'enfant / ado <input id="fc" placeholder="Ex : Léo" value="${esc(cfg.childName||'')}" maxlength="20"></label>
+  <label>Code PIN parent à 4 chiffres (vide = calcul mental) <input id="fp" inputmode="numeric" maxlength="4" placeholder="Ex : 1234" value="${esc(cfg.pin||'')}"></label>
+
+  <h3>🔊 Voix et sons</h3>
+  ${ck('voice','Lecture vocale automatique des consignes')}
+  <label>Voix française <select id="fv">${voiceOpts}</select></label>
+  <label>Vitesse de la voix <select id="fr">
+    <option value="0.78">Très calme (lent)</option>
+    <option value="0.92">Naturel (recommandé)</option>
+    <option value="1.05">Dynamique</option>
+  </select></label>
+  <button class="btn sm alt" id="vtest">🔊 Tester la voix maintenant</button>
+  ${ck('sound','Petits sons doux harmoniques (marimba)')}
+
+  <h3>🎨 Affichage et rythme</h3>
+  <label>Animations et effets 3D <select id="fa"><option value="0">Aucun mouvement</option><option value="1">Doux</option><option value="2">Riches (couleurs vives, feux d'artifice)</option></select></label>
+  <label>Affichage <select id="fl"><option value="pic">Pictogrammes seuls</option><option value="both">Pictogrammes + mots</option><option value="text">Mots en priorité</option></select></label>
+  <label>Pause conseillée <select id="fb"><option value="0">Jamais</option><option value="10">Toutes les 10 min</option><option value="15">Toutes les 15 min</option><option value="20">Toutes les 20 min</option></select></label>
+  ${ck('big','Texte et boutons plus grands')}${ck('simple','Moins de choix dans les jeux (2 réponses)')}${ck('stars','Étoiles de récompense')}
+
+  <h3>📚 Niveau et thèmes des jeux</h3>
+  <label>Niveau Compter <select id="fn"><option value="5">De 1 à 5 (Petits)</option><option value="10">De 1 à 10</option><option value="20">De 1 à 20</option></select></label>
+  <p style="margin-bottom:4px"><b>Thèmes du module Lecture :</b></p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+    ${ALL_CATS.map(c=>`<label style="margin:4px 0"><input type="checkbox" data-cat="${c}" ${cfg.cats.includes(c)?'checked':''}> ${CAT_LABELS[c]}</label>`).join('')}
+  </div>
+
+  <h3>🧩 Modules affichés sur l'accueil</h3>
+  ${MODS.map(m=>`<label><input type="checkbox" data-m="${m.id}" ${cfg.mods.includes(m.id)?'checked':''}> ${m.ic} ${m.t}</label>`).join('')}
+
+  <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px">
+    <button class="btn alt" id="rs">Remettre les étoiles du jour à 0</button>
+    <button class="btn alt" id="logout">🔄 Changer de compte</button>
+    <button class="btn" id="sv">✅ Enregistrer et fermer</button>
+  </div>`);
+
+  $('#fa').value=cfg.anim;$('#fl').value=cfg.label;$('#fb').value=cfg.brk;$('#fn').value=cfg.maxN||10;$('#fr').value=cfg.voiceRate||0.92;
+  document.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>{Object.assign(cfg,AGES[b.dataset.age].c,{age:b.dataset.age});apply();parents()});
+  document.querySelectorAll('.pfb[data-k]').forEach(b=>b.onclick=()=>{Object.assign(cfg,PROF[b.dataset.k].c,{p:b.dataset.k});apply();parents()});
+  $('#p1n').oninput=e=>{cfg.parent1Name=e.target.value.trim();apply()};
+  $('#p1p').oninput=e=>{cfg.parent1Phone=e.target.value.trim();apply()};
+  $('#p2n').oninput=e=>{cfg.parent2Name=e.target.value.trim();apply()};
+  $('#p2p').oninput=e=>{cfg.parent2Phone=e.target.value.trim();apply()};
+  $('#fc').oninput=e=>{cfg.childName=e.target.value.trim();apply()};
+  $('#fp').oninput=e=>{cfg.pin=e.target.value.replace(/\D/g,'').slice(0,4);apply()};
+  $('#fv').onchange=e=>{cfg.voiceURI=e.target.value;apply()};
+  $('#fr').onchange=e=>{cfg.voiceRate=+e.target.value;apply()};
+  $('#vtest').onclick=()=>speak(cfg.childName?`Bienvenue ${cfg.childName}, comment vas-tu aujourd'hui ?`:'Bienvenue, comment vas-tu aujourd’hui ?');
+  $('#fa').onchange=e=>{cfg.anim=+e.target.value;apply()};
+  $('#fl').onchange=e=>{cfg.label=e.target.value;apply()};
+  $('#fb').onchange=e=>{cfg.brk=+e.target.value;apply()};
+  $('#fn').onchange=e=>{cfg.maxN=+e.target.value;apply()};
+  document.querySelectorAll('input[data-k]').forEach(i=>i.onchange=()=>{cfg[i.dataset.k]=i.checked?1:0;apply()});
+  document.querySelectorAll('input[data-m]').forEach(i=>i.onchange=()=>{cfg.mods=[...document.querySelectorAll('input[data-m]')].filter(x=>x.checked).map(x=>x.dataset.m);apply()});
+  document.querySelectorAll('input[data-cat]').forEach(i=>i.onchange=()=>{
+    const sel=[...document.querySelectorAll('input[data-cat]')].filter(x=>x.checked).map(x=>x.dataset.cat);
+    if(sel.length){cfg.cats=sel;apply();}else i.checked=true;
+  });
+  $('#rs').onclick=()=>{daily.stars=0;daily.streak=0;saveAccountAuto();$('#stars').textContent=0};
+  $('#logout').onclick=()=>{currentEmail='';store.set('activeAccountEmail','');$('#dlg').close();renderAuthScreen()};
+  $('#sv').onclick=()=>{$('#dlg').close();show()};
+}
+
+function takeBreak(){modal(`<h2>🌿 Pause</h2><p>C’est l’heure de se reposer un peu.</p><button class="btn" id="bc">Continuer</button><button class="btn alt" id="bg">Coin calme</button>`);
+  $('#bc').onclick=()=>{$('#dlg').close();apply()};$('#bg').onclick=()=>{$('#dlg').close();apply();show('calm')}}
+
+$('#par').onclick=gate;
+$('#todayDate').textContent=formatFrenchDate();
+$('#stars').textContent=daily.stars;
+if(currentEmail){apply();show();}else{renderAuthScreen();}
+</script>
+</body>
+</html>
