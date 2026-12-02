@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pas à Pas – aide à l'éducation scolaire</title>
+<style>
+:root{--bg1:#DDEBF3;--bg2:#F3EAF7;--card:#fff;--ink:#1d2f36;--teal:#1F6F78;--teal-d:#14515a;--teal2:#D5E9EA;--sun:#F2C14E;--sun-d:#C99A22;--ok:#4E9A6B;--ok-d:#357050;--fs:1.1rem}
+body[data-p=rich]{--bg1:#CFE8FF;--bg2:#FFE3F1;--teal:#6A4CE0;--teal-d:#4B33B0;--teal2:#E4DCFF}
+body[data-p=calm]{--bg1:#E8EEF0;--bg2:#EEF1EA;--teal:#44757c;--teal-d:#315a60;--teal2:#DCE8EA}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:var(--fs)/1.5 Verdana,Tahoma,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed}
+body.big{--fs:1.35rem}
+body::before,body::after{content:"";position:fixed;border-radius:50%;z-index:-1;pointer-events:none}
+body::before{width:340px;height:340px;top:-90px;right:-90px;background:radial-gradient(circle at 30% 30%,#fff,var(--teal2) 55%,transparent 72%)}
+body::after{width:260px;height:260px;bottom:-70px;left:-70px;background:radial-gradient(circle at 30% 30%,#fff,var(--sun) 50%,transparent 72%);opacity:.55}
+body[data-anim="2"]::before{animation:drift 12s ease-in-out infinite alternate}
+body[data-anim="2"]::after{animation:drift 15s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-40px,50px) scale(1.15)}}
+body[data-anim="0"] *,body[data-anim="0"] *::before,body[data-anim="0"] *::after{animation:none!important;transition:none!important}
+body[data-label=pic] .tx{display:none}
+body[data-label=text] .mod .ic{font-size:1.5em}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(255,255,255,.85);border-bottom:3px solid var(--teal2);flex-wrap:wrap}
+h1{margin:0;font-size:1.4em;color:var(--teal)}
+main{max-width:860px;margin:0 auto;padding:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.stars{display:inline-block;background:linear-gradient(#FFE08A,var(--sun));padding:4px 16px;border-radius:99px;font-weight:bold;box-shadow:0 4px 0 var(--sun-d),0 8px 12px rgba(0,0,0,.15)}
+.stars.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.3) rotate(-4deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;perspective:900px}
+.mod{background:var(--card);border:3px solid var(--teal2);border-radius:24px;padding:22px;text-align:left;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 8px 0 var(--teal2),0 20px 30px rgba(31,60,70,.18);transition:transform .15s,box-shadow .15s}
+.mod:hover{border-color:var(--teal)}
+.mod:active{box-shadow:0 2px 0 var(--teal2)}
+.mod .ic{display:block;font-size:2.8em;transform:translateZ(50px);filter:drop-shadow(0 10px 6px rgba(0,0,0,.25))}
+body[data-anim="2"] .mod .ic{animation:fl 3s ease-in-out infinite}
+body[data-anim="2"] .mod:nth-child(2n) .ic{animation-delay:-1.2s}
+@keyframes fl{50%{translate:0 -8px}}
+.mod b{display:block;color:var(--teal);transform:translateZ(20px)}
+.mod small{display:block;font-size:.8em;opacity:.85}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:16px;padding:12px 22px;margin:6px 4px 10px;box-shadow:0 6px 0 var(--teal-d),0 12px 16px rgba(0,0,0,.15);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--teal-d)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 6px 0 #b9d3d6,0 12px 16px rgba(0,0,0,.1)}
+.panel{background:var(--card);border-radius:24px;padding:24px;text-align:center;margin-top:16px;box-shadow:0 8px 0 var(--teal2),0 20px 30px rgba(31,60,70,.14)}
+.big{font-size:4rem;line-height:1.2;filter:drop-shadow(0 8px 5px rgba(0,0,0,.2))}
+.big.sm{font-size:3rem;word-break:break-all}
+.hop{animation:hop .6s}
+@keyframes hop{30%{transform:translateY(-22px) scale(1.15)}60%{transform:translateY(0) scale(.95)}}
+.opts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.opt{background:#fff;border:3px solid var(--teal2);border-radius:18px;padding:14px 28px;min-width:90px;font-size:1.3em;box-shadow:0 6px 0 var(--teal2),0 12px 16px rgba(0,0,0,.1)}
+.opt:active{transform:translateY(5px);box-shadow:0 1px 0 var(--teal2)}
+.opt.good{background:var(--ok);color:#fff;border-color:var(--ok-d);box-shadow:0 6px 0 var(--ok-d)}
+.step{display:flex;align-items:center;gap:14px;background:var(--card);border:3px solid var(--teal2);border-radius:18px;padding:12px 16px;margin:10px 0;width:100%;text-align:left;box-shadow:0 5px 0 var(--teal2)}
+.step.done{opacity:.55;text-decoration:line-through;border-color:var(--ok)}
+.step .e{font-size:2em}
+.now{background:linear-gradient(160deg,var(--teal),var(--teal-d));color:#fff;border-radius:24px;padding:20px;text-align:center;box-shadow:0 8px 0 var(--teal-d),0 20px 30px rgba(0,0,0,.2)}
+.now .big{font-size:3.4rem}
+.timer{width:210px;height:210px;border-radius:50%;margin:16px auto;display:grid;place-items:center;font-size:2rem;background:conic-gradient(var(--teal) 0deg,var(--teal2) 0deg);box-shadow:0 8px 0 var(--teal2),0 18px 24px rgba(0,0,0,.18)}
+.timer span{background:var(--card);border-radius:50%;width:150px;height:150px;display:grid;place-items:center}
+.breath{width:150px;height:150px;border-radius:50%;margin:30px auto;background:radial-gradient(circle at 35% 30%,#fff,var(--teal2) 55%,var(--teal));box-shadow:0 14px 24px rgba(0,0,0,.2);animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.7)}50%{transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.breath{animation:none}}
+.pt{position:fixed;pointer-events:none;font-size:1.5rem;z-index:50;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
+input,select{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--teal2)}
+dialog{border:0;border-radius:24px;padding:24px;width:min(680px,94vw);max-height:90vh;overflow:auto;color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(30,50,60,.5)}
+dialog label{display:block;margin:10px 0}
+.note{background:var(--teal2);padding:10px 14px;border-radius:12px;font-size:.85em}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.pfb{text-align:left;background:#fff;border:3px solid var(--teal2);border-radius:16px;padding:12px}
+.pfb.on{border-color:var(--teal);background:var(--teal2)}
+.pfb small{display:block;font-size:.75em}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pas à Pas</h1>
+  <div style="display:flex;gap:10px;align-items:center">
+    <span class="stars" aria-live="polite">⭐ <span id="stars">0</span></span>
+    <button class="btn alt" id="par" style="margin:0">👨‍👩‍👧 Parents</button>
+  </div>
+</header>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const ALL=['plan','emo','timer','count','read','calm'];
+
+/* ---------- Profils (points de départ pour les parents) ---------- */
+const PROF={
+ calm:{n:'Très sensible aux stimulations',d:'Couleurs douces, aucun mouvement, aucun son, choix réduits',c:{anim:0,sound:0,label:'both',big:0,simple:1,stars:1}},
+ std:{n:'Équilibré',d:'Animations douces, sans son',c:{anim:1,sound:0,label:'both',big:0,simple:0,stars:1}},
+ rich:{n:'Recherche de stimulations',d:'Couleurs vives, effets 3D, confettis, petits sons doux',c:{anim:2,sound:1,label:'both',big:0,simple:0,stars:1}},
+ pic:{n:'Peu ou pas de lecture',d:'Pictogrammes seuls, grands éléments, choix réduits',c:{anim:1,sound:0,label:'pic',big:1,simple:1,stars:1,mods:['plan','emo','timer','count','calm']}},
+ read:{n:'Lecteur à l’aise',d:'Textes complets, tous les choix',c:{anim:1,sound:0,label:'text',big:0,simple:0,stars:1}}
+};
+const DEF={p:'std',anim:matchMedia('(prefers-reduced-motion:reduce)').matches?0:1,sound:0,label:'both',big:0,simple:0,stars:1,brk:0,mods:ALL,setup:0};
+let cfg={...DEF,...store.get('cfg2',{})}, stars=store.get('stars',0), timerId, breathId, brkId, lx=innerWidth/2, ly=80, ac;
+addEventListener('pointerdown',e=>{lx=e.clientX;ly=e.clientY},true);
+
+function apply(){
+  const b=document.body;cfg.anim=+cfg.anim;
+  b.dataset.p=cfg.p;b.dataset.anim=cfg.anim;b.dataset.label=cfg.label;b.classList.toggle('big',!!cfg.big);
+  store.set('cfg2',cfg);clearTimeout(brkId);
+  if(+cfg.brk)brkId=setTimeout(takeBreak,cfg.brk*60000);
+}
+/* ---------- Effets : confettis, son doux, étoiles ---------- */
+function burst(){const n=[0,8,22][cfg.anim];
+  for(let i=0;i<n;i++){const s=document.createElement('span');s.className='pt';s.textContent=rnd(['⭐','✨','💛','🎈']);
+    const a=Math.random()*6.28,d=60+Math.random()*130;
+    s.style.cssText=`left:${lx}px;top:${ly}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-60}px;--r:${Math.random()*360}deg`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+function chime(){if(!cfg.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+  [660,880].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;
+    o.type='sine';o.frequency.value=f;g.gain.value=.0001;o.connect(g);g.connect(ac.destination);
+    g.gain.exponentialRampToValueAtTime(.07,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.start(t);o.stop(t+.4)})}catch(e){}}
+function addStar(){chime();if(!cfg.stars)return;stars++;store.set('stars',stars);
+  const s=$('#stars');s.textContent=stars;const p=s.parentNode;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');burst()}
+function tilt(root){if(cfg.anim<1)return;root.querySelectorAll('.mod').forEach(m=>{
+  m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();
+    m.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*18+'deg');m.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*18+'deg')});
+  m.addEventListener('pointerleave',()=>{m.style.setProperty('--rx','0deg');m.style.setProperty('--ry','0deg')})})}
+
+/* ---------- Jeu à choix (maths, lecture) ---------- */
+function quiz(el,gen){
+  const q=gen();
+  el.innerHTML=`<div class="panel"><div class="big ${q.sm?'sm':''}" aria-hidden="true">${q.show}</div><p class="tx">${q.ask}</p>
+  <div class="opts">${q.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div><p id="fb" aria-live="polite"></p></div>`;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(b.textContent===String(q.ans)){
+      b.classList.add('good');$('.big').classList.add('hop');addStar();
+      $('#fb').innerHTML='<span class="tx">Bravo !</span> <button class="btn" id="nx">Suivant ➜</button>';
+      $('#nx').onclick=()=>quiz(el,gen);$('#nx').focus();
+    }else $('#fb').textContent='Pas tout à fait. Tu peux essayer encore.';
+  });
+}
+const OBJ=['🍎','⭐','🐟','🚗','🌸','🎈'];
+const genCount=()=>{const n=1+Math.floor(Math.random()*10),o=rnd(OBJ),opts=new Set([n]),k=cfg.simple?2:4;
+  while(opts.size<k)opts.add(1+Math.floor(Math.random()*10));
+  return{show:o.repeat(n),sm:1,ask:'Combien y en a-t-il ?',ans:n,opts:shuffle([...opts])}};
+const WORDS=[['🐱','chat'],['🐶','chien'],['🌳','arbre'],['🏠','maison'],['🚗','voiture'],['🍎','pomme'],['☀️','soleil'],['📖','livre'],['🐟','poisson'],['🌸','fleur']];
+const genRead=()=>{const [e,w]=rnd(WORDS),o=shuffle(WORDS.filter(x=>x[1]!==w)).slice(0,cfg.simple?1:2).map(x=>x[1]);
+  return{show:e,ask:'Quel est le bon mot ?',ans:w,opts:shuffle([w,...o])}};
+
+/* ---------- Planning visuel ---------- */
+const PLAN0=[['🎒',"Arriver à l'école"],['📖','Lecture'],['🔢','Maths'],['🍎','Récréation'],['🍽️','Cantine'],['🎨','Arts']].map(([e,t])=>({e,t,d:0}));
+function planView(el){
+  let plan=store.get('plan',PLAN0);
+  const draw=()=>{
+    store.set('plan',plan);
+    const i=plan.findIndex(s=>!s.d),nx=i>=0?plan[i+1]:null;
+    el.innerHTML=(i>=0?`<div class="now"><div class="tx">Maintenant</div><div class="big">${plan[i].e}</div><b class="tx">${esc(plan[i].t)}</b>${nx?`<p>➜ ${nx.e} <span class="tx">${esc(nx.t)}</span></p>`:''}</div>`
+      :`<div class="now"><div class="big hop">🎉</div><b class="tx">Journée terminée, bravo !</b></div>`)
+      +`<div style="margin-top:14px">`+plan.map((s,k)=>`<button class="step ${s.d?'done':''}" data-k="${k}" aria-label="${esc(s.t)}"><span class="e">${s.e}</span><span class="tx">${esc(s.t)}</span></button>`).join('')+`</div>
+      <details class="panel" style="text-align:left"><summary>Adulte : modifier le planning</summary>
+      <p><select id="pe">${['📖','🔢','🎨','⚽','🎵','🍽️','🚌','🧼','😴','🔬'].map(e=>`<option>${e}</option>`).join('')}</select>
+      <input id="pt" placeholder="Activité" maxlength="30"> <button class="btn" id="pa">Ajouter</button></p>
+      <button class="btn alt" id="pr">Recommencer la journée</button><button class="btn alt" id="pd">Effacer le dernier</button></details>`;
+    el.querySelectorAll('.step').forEach(b=>b.onclick=()=>{const s=plan[b.dataset.k];s.d=s.d?0:1;if(s.d)addStar();draw()});
+    $('#pa').onclick=()=>{const t=$('#pt').value.trim();if(t){plan.push({e:$('#pe').value,t,d:0});draw()}};
+    $('#pr').onclick=()=>{plan.forEach(s=>s.d=0);draw()};$('#pd').onclick=()=>{plan.pop();draw()};
+  };draw();
+}
+/* ---------- Émotions ---------- */
+const EMO=[['😊','Content','Je peux sourire et le dire à quelqu’un.'],['😢','Triste','Je peux demander un câlin ou aller au calme.'],['😠','En colère','Je respire lentement. Je peux aller au coin calme.'],['😨','Peur','Je peux demander de l’aide à un adulte.'],['😖','Trop de bruit','Je peux demander une pause ou mon casque.'],['😴','Fatigué','Je peux demander une pause.']];
+function emoView(el){
+  el.innerHTML=`<p class="tx">Comment je me sens ?</p><div class="grid">${EMO.map((m,k)=>`<button class="mod" data-k="${k}" aria-label="${m[1]}"><span class="ic">${m[0]}</span><b class="tx">${m[1]}</b></button>`).join('')}</div><div id="ed" aria-live="polite"></div>`;
+  tilt(el);
+  el.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{const m=EMO[b.dataset.k];
+    $('#ed').innerHTML=`<div class="panel"><div class="big hop">${m[0]}</div><b class="tx">${m[1]}</b><p class="tx">${m[2]}</p><button class="btn" id="go">🌿 <span class="tx">Aller au calme</span></button></div>`;
+    $('#go').onclick=()=>show('calm')});
+}
+/* ---------- Minuteur ---------- */
+function timerView(el){
+  el.innerHTML=`<div class="panel"><div class="opts">${[1,2,5,10].map(m=>`<button class="opt" data-m="${m}">${m} min</button>`).join('')}</div>
+  <div class="timer" id="tm" role="timer"><span id="tt">--:--</span></div><button class="btn alt" id="ts">⏹</button></div>`;
+  const draw=(l,t)=>{$('#tm').style.background=`conic-gradient(var(--teal) ${360*l/t}deg,var(--teal2) 0deg)`;
+    $('#tt').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0')};
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{clearInterval(timerId);const t=b.dataset.m*60;let l=t;draw(l,t);
+    timerId=setInterval(()=>{l--;draw(l,t);if(l<=0){clearInterval(timerId);$('#tt').textContent='✅';addStar()}},1000)});
+  $('#ts').onclick=()=>{clearInterval(timerId);$('#tt').textContent='--:--';$('#tm').style.background=''};
+}
+/* ---------- Coin calme ---------- */
+function calmView(el){
+  el.innerHTML=`<div class="panel"><p class="tx">Respire doucement avec la bulle.</p><div class="breath"></div><b id="bt" aria-live="polite">⬆️ <span class="tx">Inspire…</span></b></div>`;
+  let on=1;breathId=setInterval(()=>{on=!on;$('#bt').innerHTML=on?'⬆️ <span class="tx">Inspire…</span>':'⬇️ <span class="tx">Souffle…</span>'},4000);
+}
+const MODS=[
+ {id:'plan',ic:'🗓️',t:'Mon planning',d:'Voir ce qui se passe maintenant et ensuite',f:planView},
+ {id:'emo',ic:'😊',t:'Mes émotions',d:'Dire comment je me sens',f:emoView},
+ {id:'timer',ic:'⏳',t:'Minuteur',d:'Voir le temps qui passe',f:timerView},
+ {id:'count',ic:'🔢',t:'Compter',d:'Maths : dénombrer de 1 à 10',f:el=>quiz(el,genCount)},
+ {id:'read',ic:'📖',t:'Lire',d:'Lecture : associer image et mot',f:el=>quiz(el,genRead)},
+ {id:'calm',ic:'🌿',t:'Coin calme',d:'Respirer et se reposer',f:calmView}
+];
+function show(id){
+  clearInterval(timerId);clearInterval(breathId);const app=$('#app');
+  if(!id){app.innerHTML=`<h2 class="tx">Que veux-tu faire ?</h2><div class="grid">${MODS.filter(m=>cfg.mods.includes(m.id)).map(m=>`<button class="mod" data-id="${m.id}" aria-label="${m.t}"><span class="ic" aria-hidden="true">${m.ic}</span><b class="tx">${m.t}</b><small class="tx">${m.d}</small></button>`).join('')}</div>`;
+    app.querySelectorAll('.mod').forEach(b=>b.onclick=()=>show(b.dataset.id));tilt(app);return}
+  const m=MODS.find(x=>x.id===id);
+  app.innerHTML=`<button class="btn alt" id="bk" aria-label="Retour">←<span class="tx"> Retour</span></button><h2>${m.ic} <span class="tx">${m.t}</span></h2><div id="mod"></div>`;
+  $('#bk').onclick=()=>show();m.f($('#mod'));
+}
+/* ---------- Espace parents ---------- */
+function modal(h){const d=$('#dlg');d.innerHTML=h;if(!d.open)d.showModal()}
+function gate(){const a=12+Math.floor(Math.random()*9),b=13+Math.floor(Math.random()*9);
+  modal(`<h2>Espace parents</h2><p>Pour entrer, combien font ${a} + ${b} ?</p><input id="g" inputmode="numeric"> <button class="btn" id="gok">Entrer</button><button class="btn alt" id="gx">Fermer</button>`);
+  $('#gok').onclick=()=>+$('#g').value===a+b?parents():$('#g').value='';$('#gx').onclick=()=>$('#dlg').close()}
+function parents(){
+  cfg.setup=1;apply();
+  const ck=(k,t)=>`<label><input type="checkbox" data-k="${k}" ${cfg[k]?'checked':''}> ${t}</label>`;
+  modal(`<h2>Espace parents</h2>
+  <p class="note">L’autisme est un spectre : chaque enfant a ses propres besoins sensoriels, de communication et d’attention. Ces profils sont des points de départ à ajuster, pas des catégories.</p>
+  <div class="pf">${Object.entries(PROF).map(([k,v])=>`<button class="pfb ${cfg.p===k?'on':''}" data-k="${k}"><b>${v.n}</b><small>${v.d}</small></button>`).join('')}</div>
+  <h3>Réglages fins</h3>
+  <label>Animations et effets 3D <select id="fa"><option value="0">Aucun mouvement</option><option value="1">Doux</option><option value="2">Riches (couleurs vives, confettis)</option></select></label>
+  <label>Affichage <select id="fl"><option value="pic">Pictogrammes seuls</option><option value="both">Pictogrammes + mots</option><option value="text">Mots en priorité</option></select></label>
+  <label>Pause conseillée <select id="fb"><option value="0">Jamais</option><option value="10">Toutes les 10 min</option><option value="15">Toutes les 15 min</option><option value="20">Toutes les 20 min</option></select></label>
+  ${ck('sound','Petits sons doux')}${ck('big','Texte et boutons plus grands')}${ck('simple','Moins de choix dans les jeux (2 réponses)')}${ck('stars','Étoiles de récompense')}
+  <h4>Modules affichés</h4>${MODS.map(m=>`<label><input type="checkbox" data-m="${m.id}" ${cfg.mods.includes(m.id)?'checked':''}> ${m.ic} ${m.t}</label>`).join('')}
+  <button class="btn alt" id="rs">Remettre les étoiles à 0</button><br><button class="btn" id="sv">Enregistrer</button>`);
+  $('#fa').value=cfg.anim;$('#fl').value=cfg.label;$('#fb').value=cfg.brk;
+  document.querySelectorAll('.pfb').forEach(b=>b.onclick=()=>{Object.assign(cfg,PROF[b.dataset.k].c,{p:b.dataset.k});if(!PROF[b.dataset.k].c.mods)cfg.mods=ALL;apply();parents()});
+  $('#fa').onchange=e=>{cfg.anim=+e.target.value;apply()};$('#fl').onchange=e=>{cfg.label=e.target.value;apply()};$('#fb').onchange=e=>{cfg.brk=+e.target.value;apply()};
+  document.querySelectorAll('input[data-k]').forEach(i=>i.onchange=()=>{cfg[i.dataset.k]=i.checked?1:0;apply()});
+  document.querySelectorAll('input[data-m]').forEach(i=>i.onchange=()=>{cfg.mods=[...document.querySelectorAll('input[data-m]')].filter(x=>x.checked).map(x=>x.dataset.m);apply()});
+  $('#rs').onclick=()=>{stars=0;store.set('stars',0);$('#stars').textContent=0};
+  $('#sv').onclick=()=>{$('#dlg').close();show()};
+}
+function takeBreak(){modal(`<h2>🌿 Pause</h2><p>C’est l’heure de se reposer un peu.</p><button class="btn" id="bc">Continuer</button><button class="btn alt" id="bg">Coin calme</button>`);
+  $('#bc').onclick=()=>{$('#dlg').close();apply()};$('#bg').onclick=()=>{$('#dlg').close();apply();show('calm')}}
+$('#par').onclick=gate;
+$('#stars').textContent=stars;apply();show();
+if(!cfg.setup)parents();
+</script>
+</body>
+</html>
