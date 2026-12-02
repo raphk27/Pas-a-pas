@@ -13,16 +13,31 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
 <style>
-:root{--bg1:#DDEBF3;--bg2:#F3EAF7;--card:#fff;--ink:#1d2f36;--teal:#1F6F78;--teal-d:#14515a;--teal2:#D5E9EA;--sun:#F2C14E;--sun-d:#C99A22;--ok:#4E9A6B;--ok-d:#357050;--fs:1.08rem}
-body[data-p=rich]{--bg1:#CFE8FF;--bg2:#FFE3F1;--teal:#6A4CE0;--teal-d:#4B33B0;--teal2:#E4DCFF}
-body[data-p=calm]{--bg1:#E8EEF0;--bg2:#EEF1EA;--teal:#44757c;--teal-d:#315a60;--teal2:#DCE8EA}
+:root{--bg1:#DDEBF3;--bg2:#F3EAF7;--card:#fff;--ink:#1d2f36;--teal:#1F6F78;--teal-d:#14515a;--teal2:#D5E9EA;--sun:#F2C14E;--sun-d:#C99A22;--ok:#4E9A6B;--ok-d:#357050;--fs:1.08rem;--bg-pattern:none}
+
+/* Thèmes Enfant */
+body[data-theme=ocean]{--bg1:#DDEBF3;--bg2:#E3F6F5;--card:#fff;--ink:#1d2f36;--teal:#1F6F78;--teal-d:#14515a;--teal2:#D5E9EA}
+body[data-theme=forest]{--bg1:#E3F1E8;--bg2:#F2F6E9;--card:#fff;--ink:#1f3327;--teal:#2E7D5B;--teal-d:#1E563E;--teal2:#D4EAD9}
+body[data-theme=lavender]{--bg1:#EDE7F6;--bg2:#FCE4EC;--card:#fff;--ink:#2c223d;--teal:#6A4CE0;--teal-d:#4B33B0;--teal2:#E4DCFF}
+body[data-theme=sunset]{--bg1:#FFF0E5;--bg2:#FFF8DC;--card:#fff;--ink:#3b271c;--teal:#D96B27;--teal-d:#A64B14;--teal2:#FDE2CF}
+body[data-theme=calm]{--bg1:#E8EEF0;--bg2:#EEF1EA;--card:#fff;--ink:#1d2f36;--teal:#44757c;--teal-d:#315a60;--teal2:#DCE8EA}
+
+/* Thèmes Adulte (Mode Horizon) */
+body[data-mode=horizon]{--bg1:#0f172a;--bg2:#1e293b;--card:#1e293b;--ink:#f1f5f9;--teal:#38bdf8;--teal-d:#0284c7;--teal2:#334155;--sun:#fbbf24;--sun-d:#d97706}
+body[data-mode=horizon][data-htheme=midnight]{--bg1:#0f172a;--bg2:#1e293b;--card:#1e293b;--teal:#38bdf8;--teal-d:#0284c7;--teal2:#334155}
+body[data-mode=horizon][data-htheme=carbon]{--bg1:#121212;--bg2:#232323;--card:#1c1c1c;--teal:#f59e0b;--teal-d:#b45309;--teal2:#333333}
+body[data-mode=horizon][data-htheme=emerald]{--bg1:#06211c;--bg2:#0f3830;--card:#0c2e27;--teal:#34d399;--teal-d:#059669;--teal2:#1b4d42}
+body[data-mode=horizon][data-htheme=aurora]{--bg1:#0b132b;--bg2:#1c2541;--card:#16213e;--teal:#a78bfa;--teal-d:#7c3aed;--teal2:#2b3556;--bg-pattern:radial-gradient(circle at 20% 20%,rgba(52,211,153,.18),transparent 45%),radial-gradient(circle at 80% 30%,rgba(167,139,250,.22),transparent 50%)}
+body[data-mode=horizon][data-htheme=cockpit]{--bg1:#050b14;--bg2:#0a192f;--card:#0d2137;--teal:#00f5d4;--teal-d:#00bbf9;--teal2:#16324f;--bg-pattern:linear-gradient(rgba(0,245,212,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,212,.04) 1px,transparent 1px)}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;color:var(--ink);font:var(--fs)/1.5 Verdana,Tahoma,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+body{margin:0;min-height:100vh;color:var(--ink);font:var(--fs)/1.5 Verdana,Tahoma,sans-serif;background:var(--bg-pattern),linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;background-size:32px 32px,cover;padding-bottom:calc(20px + env(safe-area-inset-bottom));transition:background .3s,color .2s}
 body.big{--fs:1.3rem}
 
 body::before,body::after{content:"";position:fixed;border-radius:50%;z-index:-1;pointer-events:none}
 body::before{width:340px;height:340px;top:-90px;right:-90px;background:radial-gradient(circle at 30% 30%,#fff,var(--teal2) 55%,transparent 72%)}
 body::after{width:260px;height:260px;bottom:-70px;left:-70px;background:radial-gradient(circle at 30% 30%,#fff,var(--sun) 50%,transparent 72%);opacity:.55}
+body[data-mode=horizon]::before,body[data-mode=horizon]::after{opacity:.1}
 body[data-anim="2"]::before{animation:drift 12s ease-in-out infinite alternate}
 body[data-anim="2"]::after{animation:drift 15s ease-in-out infinite alternate-reverse}
 @keyframes drift{to{transform:translate(-40px,50px) scale(1.15)}}
@@ -30,13 +45,14 @@ body[data-anim="0"] *,body[data-anim="0"] *::before,body[data-anim="0"] *::after
 body[data-label=pic] .tx{display:none}
 body[data-label=text] .mod .ic{font-size:1.5em}
 header{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:3px solid var(--teal2);flex-wrap:wrap;position:sticky;top:0;z-index:20}
-h1{margin:0;font-size:1.25em;color:var(--teal);line-height:1.1}
-.date-sub{display:block;font-size:.72em;color:var(--ink);opacity:.75;font-weight:normal;margin-top:2px;text-transform:capitalize}
-.save-badge{font-size:.7em;color:var(--ok-d);background:#e8f5e9;padding:2px 8px;border-radius:99px;font-weight:bold;display:inline-block;margin-left:6px}
-main{max-width:880px;margin:0 auto;padding:18px}
+body[data-mode=horizon] header{background:rgba(15,23,42,.92)}
+h1{margin:0;font-size:1.25em;color:var(--teal);line-height:1.1;user-select:none;-webkit-user-select:none;cursor:pointer}
+.date-sub{display:block;font-size:.75em;color:var(--ink);opacity:.85;font-weight:normal;margin-top:3px;text-transform:capitalize;cursor:pointer}
+.save-badge{font-size:.68em;color:var(--ok-d);background:#e8f5e9;padding:2px 8px;border-radius:99px;font-weight:bold;display:inline-block;margin-left:6px}
+main{max-width:920px;margin:0 auto;padding:18px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:4px solid var(--sun);outline-offset:3px}
-.stars{display:inline-block;background:linear-gradient(#FFE08A,var(--sun));padding:4px 14px;border-radius:99px;font-weight:bold;box-shadow:0 4px 0 var(--sun-d),0 6px 10px rgba(0,0,0,.15)}
+.stars{display:inline-block;background:linear-gradient(#FFE08A,var(--sun));color:#1d2f36;padding:4px 14px;border-radius:99px;font-weight:bold;box-shadow:0 4px 0 var(--sun-d),0 6px 10px rgba(0,0,0,.15);cursor:pointer;user-select:none}
 .stars.pop{animation:pop .5s}
 @keyframes pop{40%{transform:scale(1.3) rotate(-4deg)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;perspective:900px}
@@ -50,11 +66,14 @@ body[data-anim="2"] .mod:nth-child(2n) .ic{animation-delay:-1.2s}
 .mod b{display:block;color:var(--teal);transform:translateZ(15px);margin-top:6px}
 .mod small{display:block;font-size:.78em;opacity:.85}
 .btn{background:var(--teal);color:#fff;border:0;border-radius:16px;padding:12px 20px;margin:6px 4px 10px;box-shadow:0 6px 0 var(--teal-d),0 10px 14px rgba(0,0,0,.15);transition:transform .1s,box-shadow .1s;text-decoration:none;display:inline-block}
+body[data-mode=horizon] .btn{color:#0f172a;font-weight:bold}
 .btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--teal-d)}
-.btn.alt{background:#fff;color:var(--ink);box-shadow:0 6px 0 #b9d3d6,0 10px 14px rgba(0,0,0,.1)}
+.btn.alt{background:#fff;color:#1d2f36;box-shadow:0 6px 0 #b9d3d6,0 10px 14px rgba(0,0,0,.1)}
+body[data-mode=horizon] .btn.alt{background:#334155;color:#f1f5f9;box-shadow:0 6px 0 #0f172a}
 .btn.sms{background:#2E9E5B;color:#fff;box-shadow:0 6px 0 #1e703f,0 10px 14px rgba(0,0,0,.15)}
 .btn.sm{padding:7px 12px;font-size:.85em;border-radius:12px;margin:3px;box-shadow:0 3px 0 #b9d3d6}
 .spk{background:var(--teal2);color:var(--teal-d);border:0;border-radius:99px;padding:7px 15px;font-size:.9em;font-weight:bold;margin:4px;display:inline-flex;align-items:center;gap:6px}
+body[data-mode=horizon] .spk{color:#f1f5f9}
 .spk:active{transform:scale(.95)}
 .panel{background:var(--card);border-radius:24px;padding:22px;text-align:center;margin-top:14px;box-shadow:0 8px 0 var(--teal2),0 18px 26px rgba(31,60,70,.14)}
 .big{font-size:3.8rem;line-height:1.25;filter:drop-shadow(0 8px 5px rgba(0,0,0,.18))}
@@ -62,7 +81,7 @@ body[data-anim="2"] .mod:nth-child(2n) .ic{animation-delay:-1.2s}
 .hop{animation:hop .6s}
 @keyframes hop{30%{transform:translateY(-20px) scale(1.15)}60%{transform:translateY(0) scale(.95)}}
 .opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.opt{background:#fff;border:3px solid var(--teal2);border-radius:18px;padding:13px 24px;min-width:92px;font-size:1.2em;box-shadow:0 6px 0 var(--teal2),0 10px 14px rgba(0,0,0,.1);display:inline-flex;align-items:center;justify-content:center}
+.opt{background:#fff;color:#1d2f36;border:3px solid var(--teal2);border-radius:18px;padding:13px 24px;min-width:92px;font-size:1.2em;box-shadow:0 6px 0 var(--teal2),0 10px 14px rgba(0,0,0,.1);display:inline-flex;align-items:center;justify-content:center}
 .opt:active{transform:translateY(5px);box-shadow:0 1px 0 var(--teal2)}
 .opt.good{background:var(--ok);color:#fff;border-color:var(--ok-d);box-shadow:0 6px 0 var(--ok-d)}
 .opt.bad{border-color:#e07a5f;background:#fff5f2}
@@ -79,9 +98,9 @@ body[data-anim="2"] .mod:nth-child(2n) .ic{animation-delay:-1.2s}
 @media(prefers-reduced-motion:reduce){.breath{animation:none}}
 .pt{position:fixed;pointer-events:none;font-size:1.6rem;z-index:80;animation:fly 1.1s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
-input,select,textarea{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--teal2);background:#fff}
-dialog{border:0;border-radius:24px;padding:22px;width:min(700px,95vw);max-height:88vh;overflow:auto;color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(30,50,60,.5)}
+input,select,textarea{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--teal2);background:#fff;color:#1d2f36}
+dialog{border:0;border-radius:24px;padding:22px;width:min(720px,95vw);max-height:88vh;overflow:auto;background:#fff;color:#1d2f36;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(30,50,60,.55)}
 dialog label{display:block;margin:10px 0}
 dialog h3{margin:20px 0 8px;padding-top:12px;border-top:2px solid var(--teal2);color:var(--teal)}
 .note{background:var(--teal2);padding:10px 14px;border-radius:12px;font-size:.85em}
@@ -92,18 +111,23 @@ dialog h3{margin:20px 0 8px;padding-top:12px;border-top:2px solid var(--teal2);c
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;justify-content:center}
 .chip{background:var(--teal2);border:2px solid transparent;border-radius:99px;padding:8px 14px;font-size:.9em;font-weight:500}
 .chip.sel{background:var(--teal);color:#fff}
+body[data-mode=horizon] .chip.sel{color:#0f172a;font-weight:bold}
 .chip:active{transform:scale(.95)}
 
-/* Écran de connexion / création de compte */
-.auth-box{max-width:480px;margin:20px auto;background:#fff;border:3px solid var(--teal2);border-radius:26px;padding:26px;box-shadow:0 10px 0 var(--teal2),0 20px 35px rgba(31,60,70,.16);text-align:left}
+/* Écran de connexion */
+.auth-box{max-width:480px;margin:20px auto;background:#fff;color:#1d2f36;border:3px solid var(--teal2);border-radius:26px;padding:26px;box-shadow:0 10px 0 var(--teal2),0 20px 35px rgba(31,60,70,.16);text-align:left}
 .auth-box input,.auth-box select{width:100%;margin-top:4px}
 
-/* Célébration Plein Écran */
-#celeb{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at center,rgba(255,255,255,.96),rgba(213,233,234,.96));display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:fadeIn .35s}
+/* Célébration & Toast Succès */
+#celeb{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at center,rgba(255,255,255,.96),rgba(213,233,234,.96));color:#1d2f36;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:fadeIn .35s}
 #celeb.on{display:flex}
 @keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 .fw{position:fixed;font-size:2.4rem;pointer-events:none;animation:fwAnim 1.8s ease-out infinite}
 @keyframes fwAnim{0%{transform:translateY(40px) scale(.3);opacity:0}40%{opacity:1;transform:translateY(-20px) scale(1.2)}100%{transform:translateY(-90px) scale(.8);opacity:0}}
+
+#achToast{position:fixed;bottom:20px;right:20px;z-index:120;background:linear-gradient(135deg,#1e293b,#0f172a);color:#f8fafc;border:2px solid #fbbf24;border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px rgba(0,0,0,.4);display:none;align-items:center;gap:12px;max-width:340px;animation:slideUp .35s}
+#achToast.on{display:flex}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
 
 /* Carte Communication */
 .speech-card{background:linear-gradient(135deg,#fff,var(--teal2));border:4px solid var(--teal);border-radius:24px;padding:22px;margin:16px 0;font-size:1.25em;font-weight:bold;color:var(--teal-d);box-shadow:0 10px 24px rgba(31,111,120,.18)}
@@ -113,28 +137,68 @@ dialog h3{margin:20px 0 8px;padding-top:12px;border-top:2px solid var(--teal2);c
 .fall{position:absolute;font-size:2.4rem;cursor:pointer;padding:8px;transform:translate(-50%,-50%)}
 .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:16px auto}
 .mem-card{aspect-ratio:1;background:var(--teal);color:#fff;border:3px solid var(--teal-d);border-radius:16px;font-size:2rem;display:grid;place-items:center;box-shadow:0 5px 0 var(--teal-d)}
-.mem-card.open,.mem-card.matched{background:#fff;color:var(--ink);border-color:var(--teal2);box-shadow:0 3px 0 var(--teal2)}
+.mem-card.open,.mem-card.matched{background:#fff;color:#1d2f36;border-color:var(--teal2);box-shadow:0 3px 0 var(--teal2)}
 .mem-card.matched{border-color:var(--ok);background:#f0fdf4}
+.ttt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:16px auto}
+.ttt-cell{aspect-ratio:1;background:#fff;color:#1d2f36;border:3px solid var(--teal2);border-radius:16px;font-size:2.4rem;font-weight:bold;display:grid;place-items:center}
 
-/* Découverte du monde */
-.news-card{background:#fff;border:3px solid var(--teal2);border-radius:22px;padding:20px;margin:14px 0;text-align:left;box-shadow:0 6px 0 var(--teal2)}
+/* Atelier Dessin */
+.draw-wrap{background:#fff;border:3px solid var(--teal2);border-radius:20px;overflow:hidden;touch-action:none;margin:12px auto;max-width:100%}
+#drawCanvas{display:block;width:100%;height:340px;cursor:crosshair;background:#fff}
+.swatch{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);display:inline-block}
+.swatch.active{transform:scale(1.2);outline:3px solid var(--teal)}
+
+/* Studio Musique */
+.piano{display:flex;justify-content:center;gap:4px;margin:16px auto;max-width:640px;user-select:none}
+.pkey{flex:1;height:170px;background:linear-gradient(180deg,#fff,#f1f5f9);color:#1d2f36;border:2px solid #cbd5e1;border-radius:0 0 14px 14px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:12px;font-weight:bold;box-shadow:0 6px 0 #94a3b8;transition:transform .05s}
+.pkey:active,.pkey.hit{transform:translateY(5px);box-shadow:0 1px 0 #94a3b8;background:#e0f2fe}
+.xylo-bar{width:100%;max-width:520px;margin:6px auto;padding:14px;border-radius:14px;border:0;color:#fff;font-weight:bold;display:flex;justify-content:space-between;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.xylo-bar:active{transform:scale(.98)}
+.drum-pad{width:120px;height:120px;border-radius:50%;border:4px solid var(--teal2);background:radial-gradient(circle,#fff,#e2e8f0);color:#1d2f36;font-weight:bold;box-shadow:0 6px 0 #94a3b8;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;margin:8px}
+.drum-pad:active{transform:scale(.93)}
+
+/* Chatbot Bien-être (Mode Horizon) */
+.chat-box{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:rgba(0,0,0,.05);border-radius:18px;margin-bottom:12px;text-align:left}
+body[data-mode=horizon] .chat-box{background:rgba(15,23,42,.6)}
+.msg-bot,.msg-user{padding:12px 16px;border-radius:18px;max-width:82%;line-height:1.45;font-size:.95em}
+.msg-bot{background:var(--teal2);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px}
+.msg-user{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+body[data-mode=horizon] .msg-user{color:#0f172a;font-weight:500}
+
+/* Fiches Passions & Savoirs */
+.news-card{background:var(--card);border:3px solid var(--teal2);border-radius:22px;padding:20px;margin:14px 0;text-align:left;box-shadow:0 6px 0 var(--teal2)}
 .news-tag{display:inline-block;background:var(--teal2);color:var(--teal-d);font-size:.78em;font-weight:bold;padding:3px 10px;border-radius:99px;margin-bottom:6px}
+body[data-mode=horizon] .news-tag{color:#f1f5f9}
+.specs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0;background:rgba(0,0,0,.04);padding:12px;border-radius:14px}
+body[data-mode=horizon] .specs-grid{background:rgba(15,23,42,.55)}
+.spec-item small{display:block;font-size:.74em;opacity:.75;text-transform:uppercase;letter-spacing:.5px}
+.spec-item b{font-size:.92em;color:var(--teal)}
+
+/* Succès & Amis */
+.ach-card{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--teal2);border-radius:18px;padding:14px;margin:10px 0;text-align:left}
+.ach-card.unlocked{border-color:#fbbf24;box-shadow:0 4px 14px rgba(251,191,36,.15)}
+.ach-card.locked{opacity:.6}
+.theme-swatch{border:3px solid var(--teal2);border-radius:16px;padding:12px;text-align:left;background:#fff;color:#1d2f36}
+.theme-swatch.active{border-color:var(--teal);background:var(--teal2)}
+.theme-swatch:disabled{opacity:.5;cursor:not-allowed}
 </style>
 </head>
 <body>
 
 <header>
   <div>
-    <h1>Pas à Pas <span class="save-badge" id="saveBadge" style="display:none">☁️ Sauvegardé</span></h1>
-    <span class="date-sub" id="todayDate"></span>
+    <h1 id="appTitle" title="Pas à Pas"><span id="titleText">Pas à Pas</span> <span class="save-badge" id="saveBadge" style="display:none">☁️ Sauvegardé</span></h1>
+    <span class="date-sub" id="todayDate" title="Horloge"></span>
   </div>
-  <div style="display:flex;gap:10px;align-items:center">
-    <span class="stars" aria-live="polite" title="Étoiles gagnées aujourd'hui">⭐ <span id="stars">0</span></span>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <span class="stars" id="starBadge" aria-live="polite" title="Étoiles gagnées aujourd'hui">⭐ <span id="stars">0</span></span>
+    <button class="btn alt" id="themeQuickBtn" style="margin:0;padding:10px 14px" title="Changer l'arrière-plan">🎨 Thèmes</button>
     <button class="btn alt" id="par" style="margin:0">👨‍👩‍👧 Parents</button>
   </div>
 </header>
 <main id="app"></main>
 <div id="celeb" role="dialog" aria-live="assertive"></div>
+<div id="achToast" role="status" aria-live="polite"></div>
 <dialog id="dlg"></dialog>
 
 <script>
@@ -143,24 +207,28 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-const ALL=['plan','talk','emo','discover','games','count','read','shapes','timer','calm'];
+const ALL=['plan','talk','emo','draw','music','write','discover','games','count','read','shapes','timer','calm'];
 const ALL_CATS=['animaux','nourriture','maison','ecole','nature','transports'];
 
-/* Nettoyage d'éventuels anciens Service Workers en cache */
 if('serviceWorker' in navigator){
   navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister())).catch(()=>{});
 }
 
-/* ---------- Gestion de la date ---------- */
+/* ---------- Gestion de la date et de l'heure en direct ---------- */
 function getTodayKey(){
   const d=new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
-function formatFrenchDate(){
-  return new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+function updateDateTimeClock(){
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const timeStr=now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const el=$('#todayDate');
+  if(el) el.textContent=`${dateStr} • ${timeStr}`;
 }
+setInterval(updateDateTimeClock,10000);
 
-/* ---------- Tranches d'âge (3 ans à 18 ans) ---------- */
+/* ---------- Tranches d'âge ---------- */
 const AGES={
   '3-6':{n:'3 – 6 ans (Petits)',d:'Pictogrammes, chiffres 1 à 5, phrases très courtes, jeux doux',c:{maxN:5,simple:1,big:1,voice:1}},
   '7-10':{n:'7 – 10 ans (Enfants)',d:'Chiffres 1 à 20, mini-jeux complets, découvertes illustrées',c:{maxN:20,simple:0,big:0,voice:0}},
@@ -170,17 +238,35 @@ const AGES={
 
 /* ---------- Profils sensoriels ---------- */
 const PROF={
- calm:{n:'Très sensible aux stimulations',d:'Couleurs douces, aucun mouvement, aucun son',c:{anim:0,sound:0,voice:0,label:'both',simple:1,stars:1}},
- std:{n:'Équilibré',d:'Animations douces, sans son',c:{anim:1,sound:0,voice:0,label:'both',simple:0,stars:1}},
- rich:{n:'Recherche de stimulations',d:'Couleurs vives, effets 3D, confettis, sons doux',c:{anim:2,sound:1,voice:0,label:'both',simple:0,stars:1}},
+ calm:{n:'Très sensible aux stimulations',d:'Couleurs douces, aucun mouvement, aucun son',c:{anim:0,sound:0,voice:0,label:'both',simple:1,stars:1,kidTheme:'calm'}},
+ std:{n:'Équilibré',d:'Animations douces, sans son',c:{anim:1,sound:0,voice:0,label:'both',simple:0,stars:1,kidTheme:'ocean'}},
+ rich:{n:'Recherche de stimulations',d:'Couleurs vives, effets 3D, confettis, sons doux',c:{anim:2,sound:1,voice:0,label:'both',simple:0,stars:1,kidTheme:'lavender'}},
  pic:{n:'Non-lecteur / Pictogrammes',d:'Pictogrammes seuls, lecture vocale auto, choix réduits',c:{anim:1,sound:0,voice:1,label:'pic',big:1,simple:1,stars:1}}
 };
+
+/* ---------- Thèmes d'arrière-plan (Enfant & Adulte) ---------- */
+const KID_THEMES=[
+  {id:'ocean',n:'🌊 Océan Doux',d:'Bleu clair apaisant',c1:'#DDEBF3',c2:'#E3F6F5'},
+  {id:'forest',n:'🌿 Forêt Calme',d:'Vert sauge naturel',c1:'#E3F1E8',c2:'#F2F6E9'},
+  {id:'lavender',n:'🪻 Lavande & Rêve',d:'Violet pastel doux',c1:'#EDE7F6',c2:'#FCE4EC'},
+  {id:'sunset',n:'🌅 Soleil Couchant',d:'Pêche et sable chaud',c1:'#FFF0E5',c2:'#FFF8DC'},
+  {id:'calm',n:'🪨 Galet Neutre',d:'Très faible stimulation',c1:'#E8EEF0',c2:'#EEF1EA'}
+];
+
+const HORIZON_THEMES=[
+  {id:'midnight',n:'🌌 Horizon Nuit',d:'Bleu profond & cyan',c1:'#0f172a',c2:'#38bdf8',req:null},
+  {id:'carbon',n:'🏎️ Carbone & Or',d:'Noir mat & ambre mécanique',c1:'#121212',c2:'#f59e0b',req:null},
+  {id:'emerald',n:'🌲 Émeraude Profond',d:'Vert anglais & menthe',c1:'#06211c',c2:'#34d399',req:null},
+  {id:'aurora',n:'✨ Aurore Boréale',d:'Débloqué : 3 fiches passions lues',c1:'#0b132b',c2:'#a78bfa',req:'curious_3'},
+  {id:'cockpit',n:'🛩️ Cockpit Radar',d:'Débloqué : Easter Egg aéronautique',c1:'#050b14',c2:'#00f5d4',req:'easter_hunter'}
+];
 
 const DEF={
   email:'',parent1Name:'Maman',parent1Phone:'',parent2Name:'Papa',parent2Phone:'',
   age:'7-10',p:'std',anim:matchMedia('(prefers-reduced-motion:reduce)').matches?0:1,
-  sound:0,voice:0,voiceURI:'',voiceRate:0.92,
-  childName:'',pin:'',
+  sound:1,voice:0,voiceURI:'',voiceRate:0.92,
+  childName:'',pin:'',horizonMode:false,
+  kidTheme:'ocean',horizonTheme:'midnight',
   label:'both',big:0,simple:0,maxN:10,stars:1,brk:0,
   mods:ALL,cats:ALL_CATS,setup:0
 };
@@ -194,13 +280,28 @@ const PLAN_PRESETS={
   weekend:[['🥣','Petit-déjeuner','08:30'],['🧩','Jeux calmes','09:30'],['🛝','Sortie / Parc','10:30'],['🍽️','Déjeuner','12:15'],['😴','Repos / Temps calme','13:30'],['🎨','Activité créative','15:00']]
 };
 
-/* ---------- Système de Compte & Sauvegarde Automatique par E-mail ---------- */
+/* ---------- Système de Compte, Amis, Succès & Sauvegarde Auto ---------- */
 let currentEmail=store.get('activeAccountEmail','');
 let accountsDB=store.get('accountsDB',{});
 let cfg={...DEF};
 let daily={date:getTodayKey(),stars:0,streak:0,welcomed:false};
 let totalStars=0;
 let planData=[];
+let notesData=[];
+let horizonData={
+  friendCode:'',
+  friends:[],
+  feed:[],
+  readPassions:[],
+  achievements:[],
+  easterFound:[]
+};
+
+function makeFriendCode(name,email){
+  const base=(name||'HRZ').replace(/[^a-zA-Z0-9]/g,'').toUpperCase().slice(0,4).padEnd(3,'X');
+  let h=0;for(const c of email)h=(h*31+c.charCodeAt(0))%9000+1000;
+  return `${base}-${h}`;
+}
 
 function loadAccountData(email){
   const key=email.toLowerCase().trim();
@@ -212,11 +313,29 @@ function loadAccountData(email){
     totalStars=saved.totalStars||0;
     daily=saved.daily||{date:getTodayKey(),stars:0,streak:0,welcomed:false};
     planData=saved.plan||PLAN_PRESETS.ecole.map(([e,t,h])=>({e,t,h,d:0}));
+    notesData=saved.notes||[];
+    horizonData={
+      friendCode:saved.horizon?.friendCode||makeFriendCode(cfg.childName,key),
+      friends:saved.horizon?.friends||[],
+      feed:saved.horizon?.feed||[],
+      readPassions:saved.horizon?.readPassions||[],
+      achievements:saved.horizon?.achievements||[],
+      easterFound:saved.horizon?.easterFound||[]
+    };
   }else{
     cfg={...DEF,email:key};
     totalStars=0;
     daily={date:getTodayKey(),stars:0,streak:0,welcomed:false};
     planData=PLAN_PRESETS.ecole.map(([e,t,h])=>({e,t,h,d:0}));
+    notesData=[];
+    horizonData={
+      friendCode:makeFriendCode('',key),
+      friends:[],
+      feed:[],
+      readPassions:[],
+      achievements:[],
+      easterFound:[]
+    };
   }
   const todayStr=getTodayKey();
   if(daily.date!==todayStr){
@@ -236,6 +355,8 @@ function saveAccountAuto(){
     totalStars,
     daily,
     plan:planData,
+    notes:notesData,
+    horizon:horizonData,
     updatedAt:new Date().toISOString()
   };
   store.set('accountsDB',accountsDB);
@@ -258,10 +379,660 @@ addEventListener('pointerdown',e=>{lx=e.clientX;ly=e.clientY},true);
 
 function apply(){
   const b=document.body;cfg.anim=+cfg.anim;
-  b.dataset.p=cfg.p;b.dataset.anim=cfg.anim;b.dataset.label=cfg.label;b.classList.toggle('big',!!cfg.big);
+  b.dataset.p=cfg.p;b.dataset.anim=cfg.anim;b.dataset.label=cfg.label;
+  b.dataset.mode=cfg.horizonMode?'horizon':'default';
+  b.dataset.theme=cfg.kidTheme||'ocean';
+  b.dataset.htheme=cfg.horizonTheme||'midnight';
+  $('#titleText').textContent=cfg.horizonMode?'Horizon • Espace Libre':'Pas à Pas';
+  $('#par').style.display=cfg.horizonMode?'none':'';
+  b.classList.toggle('big',!!cfg.big && !cfg.horizonMode);
   saveAccountAuto();
   clearTimeout(brkId);
-  if(+cfg.brk)brkId=setTimeout(takeBreak,cfg.brk*60000);
+  if(+cfg.brk && !cfg.horizonMode)brkId=setTimeout(takeBreak,cfg.brk*60000);
+}
+
+/* ==========================================================================
+   SYSTÈME D'ACHIEVEMENTS (SUCCÈS & DÉBLOCAGES MODE ADULTE)
+   ========================================================================== */
+const ACHIEVEMENTS_LIST=[
+  {id:'first_flight',ic:'🛫',t:'Premier Décollage',d:'Accéder à l’Espace Horizon pour la première fois.',reward:'Badge Explorateur'},
+  {id:'curious_3',ic:'📚',t:'Esprit Curieux',d:'Consulter 3 fiches de connaissances approfondies.',reward:'Débloque le thème ✨ Aurore Boréale'},
+  {id:'encyclopedia_8',ic:'🏛️',t:'Érudit Universel',d:'Explorer 8 fiches techniques différentes.',reward:'Débloque le mode secret 📡 Radar & Vol'},
+  {id:'social_share',ic:'🤝',t:'Passeur de Savoirs',d:'Ajouter un ami ou partager une connaissance.',reward:'Statut Ambassadeur'},
+  {id:'insta_vip',ic:'📸',t:'Connexion Créateur',d:'Découvrir l’Easter Egg Instagram @raph_k27.',reward:'Accès VIP Créateur'},
+  {id:'easter_hunter',ic:'🕵️',t:'Chasseur de Secrets',d:'Trouver au moins 2 Easter Eggs cachés dans Horizon.',reward:'Débloque le thème 🛩️ Cockpit Radar'}
+];
+
+function hasAch(id){return horizonData.achievements.includes(id);}
+function unlockAch(id){
+  if(!currentEmail || hasAch(id))return;
+  const item=ACHIEVEMENTS_LIST.find(a=>a.id===id);
+  if(!item)return;
+  horizonData.achievements.push(id);
+  saveAccountAuto();
+  chime(true);
+  const t=$('#achToast');
+  t.innerHTML=`<div style="font-size:2.2rem">${item.ic}</div>
+    <div>
+      <div style="font-size:.75em;color:#fbbf24;font-weight:bold;text-transform:uppercase">🏆 Succès Débloqué !</div>
+      <b>${esc(item.t)}</b>
+      <div style="font-size:.82em;opacity:.9">${esc(item.reward)}</div>
+    </div>`;
+  t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),4500);
+}
+
+function recordEasterEgg(eggId){
+  if(!horizonData.easterFound.includes(eggId)){
+    horizonData.easterFound.push(eggId);
+    saveAccountAuto();
+  }
+  if(eggId==='insta_raph') unlockAch('insta_vip');
+  if(horizonData.easterFound.length>=2) unlockAch('easter_hunter');
+}
+
+/* ==========================================================================
+   EASTER EGGS CACHÉS DANS LE MODE ADULTE
+   ========================================================================== */
+function openInstaEasterEgg(){
+  recordEasterEgg('insta_raph');
+  modal(`<h2>📸 Easter Egg Créateur Débloqué !</h2>
+  <div style="text-align:center;padding:12px">
+    <div style="font-size:3.5rem" class="hop">✨🛩️📸</div>
+    <h3 style="border:0;margin:8px 0;color:var(--teal)">@raph_k27</h3>
+    <p>Tu as découvert le passage secret vers l'Instagram du créateur de l'application !</p>
+    <a class="btn" href="https://www.instagram.com/raph_k27/" target="_blank" rel="noopener noreferrer" style="font-size:1.05em">Ouvrir Instagram (@raph_k27) ↗️</a>
+    <button class="btn alt" id="closeEgg">Fermer</button>
+  </div>`);
+  $('#closeEgg').onclick=()=>$('#dlg').close();
+}
+
+function openTransponderEasterEgg(){
+  recordEasterEgg('squawk_7700');
+  modal(`<h2>📡 Code Transpondeur 7700 • Alerte Cockpit</h2>
+  <div style="text-align:center;padding:10px">
+    <div style="font-size:3.2rem">🛫📟</div>
+    <p><b>Fréquence d'urgence aéronautique détectée !</b></p>
+    <p style="font-size:.92em">En aviation civile, afficher <b>7700</b> sur le transpondeur signale immédiatement une urgence générale aux contrôleurs aériens radar (7600 = panne radio, 7500 = détournement).</p>
+    <button class="btn" id="closeSq">Bien reçu, Tour de Contrôle</button>
+  </div>`);
+  $('#closeSq').onclick=()=>$('#dlg').close();
+}
+
+function openChronoEasterEgg(){
+  recordEasterEgg('chrono_gmt');
+  modal(`<h2>⏱️ Heure Zulu (UTC) & Navigation</h2>
+  <div style="text-align:center;padding:10px">
+    <div style="font-size:3.2rem">🧭⌚</div>
+    <p><b>Le saviez-vous ?</b></p>
+    <p style="font-size:.92em">Dans le monde entier, tous les pilotes, contrôleurs aériens et bulletins météo (METAR/TAF) utilisent exclusivement l'<b>heure UTC (appelée heure Zulu)</b> afin d'éviter toute confusion liée aux fuseaux horaires lors des vols internationaux.</p>
+    <button class="btn" id="closeCh">Compris !</button>
+  </div>`);
+  $('#closeCh').onclick=()=>$('#dlg').close();
+}
+
+// 5 clics rapides sur l'étoile en Mode Adulte -> Instagram @raph_k27
+let starTapCount=0, starTapTimer;
+$('#starBadge').onclick=()=>{
+  if(!cfg.horizonMode)return;
+  starTapCount++;
+  clearTimeout(starTapTimer);
+  starTapTimer=setTimeout(()=>{starTapCount=0;},1800);
+  if(starTapCount>=5){
+    starTapCount=0;
+    openInstaEasterEgg();
+  }
+};
+
+// 3 clics rapides sur l'horloge en Mode Adulte -> Easter Egg Heure Zulu
+let clockTapCount=0, clockTapTimer;
+$('#todayDate').onclick=()=>{
+  if(!cfg.horizonMode)return;
+  clockTapCount++;
+  clearTimeout(clockTapTimer);
+  clockTapTimer=setTimeout(()=>{clockTapCount=0;},1500);
+  if(clockTapCount>=3){
+    clockTapCount=0;
+    openChronoEasterEgg();
+  }
+};
+
+/* ==========================================================================
+   ACCÈS SECRET BIA / PIN POUR ENTRER DANS LE MODE ADULTE
+   ========================================================================== */
+const SECRET_MASTER_PIN='PAIpSaraph_k27';
+
+const BIA_QUESTIONS=[
+  {cat:'Connaissance des aéronefs',q:'Quel aéronef sans moteur utilise les courants aériens ascendants pour voler ?',ok:['planeur'],hint:'Il est remorqué au décollage ou lancé au treuil.'},
+  {cat:'Connaissance des aéronefs',q:'Quel type d’aéronef à voilure tournante est capable de décoller verticalement et de faire du vol stationnaire ?',ok:['helicoptere','helico'],hint:'Il possède un rotor principal au-dessus du fuselage.'},
+  {cat:'Connaissance des aéronefs',q:'Que signifie le sigle ULM en aviation légère française ?',ok:['ultra leger motorise','ultraleger motorise'],hint:'Ultra L... M...'},
+  {cat:'Aérodromes & Navigation',q:'Quel est le nom de l’aéroport parisien dont le code international IATA est CDG (et OACI : LFPG) ?',ok:['charles de gaulle','roissy','roissy charles de gaulle','paris charles de gaulle'],hint:'Situé au nord-est de Paris.'},
+  {cat:'Aérodromes & Navigation',q:'Quel est le nom du deuxième grand aéroport parisien situé au sud de Paris (code IATA : ORY / OACI : LFPO) ?',ok:['orly','paris orly'],hint:'4 lettres, commence par O.'},
+  {cat:'Aérodromes & Navigation',q:'Quel célèbre aérodrome au nord de Paris accueille le Musée de l’Air et de l’Espace ainsi que le Salon de l’Aéronautique ?',ok:['le bourget','bourget'],hint:'Le B...'},
+  {cat:'Trafic aérien mondial',q:'En moyenne dans le monde, combien d’avions commerciaux sont simultanément en vol dans le ciel à un instant T (environ) ?',check:val=>{const n=parseInt(val.replace(/[^\d]/g,''),10);return n>=8000 && n<=16000;},hint:'Entre 10 000 et 13 000 avions en même temps.'},
+  {cat:'Commandes de vol (BIA)',q:'Sur un avion, quelles gouvernes situées au bout des ailes permettent de contrôler le mouvement de roulis (inclinaison gauche/droite) ?',ok:['aileron','ailerons'],hint:'Ils se braquent en sens inverse l’un de l’autre sur chaque aile.'},
+  {cat:'Instruments de bord (BIA)',q:'Quel instrument du tableau de bord indique au pilote l’altitude de l’avion par rapport au niveau de la mer ?',ok:['altimetre'],hint:'Mesure la pression atmosphérique pour afficher les pieds (ft).'},
+  {cat:'Histoire de l’aéronautique (BIA)',q:'Quel aviateur français a réalisé la première traversée de la Manche en avion le 25 juillet 1909 ?',ok:['bleriot','louis bleriot'],hint:'Louis B...'},
+  {cat:'Connaissance des aéronefs',q:'Comment appelle-t-on un ballon dirigeable ou plus léger que l’air gonflé à l’air chaud inventé par deux frères français en 1783 ?',ok:['montgolfiere'],hint:'Inventée par les frères Montgolfier.'},
+  {cat:'Infrastructure aéroportuaire',q:'Quel bâtiment vitré situé sur un aérodrome permet aux contrôleurs aériens de surveiller et guider le trafic aérien ?',ok:['tour de controle','la tour de controle','vigie'],hint:'T... de c...'}
+];
+
+const normTxt=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+
+let lastBiaIdx=-1;
+let titleTapCount=0, titleTapTimer, holdTimer;
+const titleEl=$('#appTitle');
+
+titleEl.addEventListener('pointerdown',()=>{
+  clearTimeout(holdTimer);
+  holdTimer=setTimeout(()=>{titleTapCount=0;openAeroGate();},3000);
+});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>{
+  titleEl.addEventListener(ev,()=>clearTimeout(holdTimer));
+});
+titleEl.onclick=()=>{
+  titleTapCount++;
+  clearTimeout(titleTapTimer);
+  titleTapTimer=setTimeout(()=>{titleTapCount=0;},1800);
+  if(titleTapCount>=5){titleTapCount=0;clearTimeout(holdTimer);openAeroGate();}
+};
+
+function openAeroGate(){
+  if(cfg.horizonMode){
+    modal(`<h2>✈️ Mode Horizon actif</h2>
+    <p>Souhaites-tu revenir à l'interface standard <b>Pas à Pas</b> ?</p>
+    <button class="btn" id="backStd">Revenir à Pas à Pas</button>
+    <button class="btn alt" id="stayH">Rester en mode Horizon</button>`);
+    $('#backStd').onclick=()=>{cfg.horizonMode=false;apply();$('#dlg').close();show();};
+    $('#stayH').onclick=()=>$('#dlg').close();
+    return;
+  }
+
+  let idx=Math.floor(Math.random()*BIA_QUESTIONS.length);
+  if(idx===lastBiaIdx) idx=(idx+1)%BIA_QUESTIONS.length;
+  lastBiaIdx=idx;
+  const item=BIA_QUESTIONS[idx];
+
+  modal(`<h2>🔐 Accès Espace Horizon</h2>
+  <span class="news-tag">${esc(item.cat)}</span>
+  <p style="font-size:.96em;margin-top:8px"><b>Question BIA :</b> ${esc(item.q)}</p>
+  <p style="font-size:.82em;opacity:.8;margin-top:-4px"><i>Ou entre directement le code PIN secret d'accès.</i></p>
+  <input id="aeroAns" placeholder="Réponse BIA ou code PIN..." style="width:100%;max-width:340px;font-weight:bold">
+  <div style="margin-top:12px">
+    <button class="btn" id="aeroGo">Valider 🔓</button>
+    <button class="btn alt" id="aeroNext">🔄 Autre question BIA</button>
+    <button class="btn alt" id="aeroCancel">Annuler</button>
+  </div>
+  <p id="aeroErr" style="color:#d9534f;font-size:.86em;margin-top:8px"></p>`);
+
+  const validate=()=>{
+    const raw=$('#aeroAns').value.trim();
+    if(!raw)return;
+    const isPinMatch=(raw===SECRET_MASTER_PIN);
+    const clean=normTxt(raw);
+    const isBiaMatch=item.check
+      ? item.check(raw)
+      : item.ok.some(ans=>clean===ans || clean.includes(ans));
+    if(isPinMatch || isBiaMatch){
+      cfg.horizonMode=true;
+      apply();
+      $('#dlg').close();
+      unlockAch('first_flight');
+      show();
+    }else{
+      $('#aeroErr').textContent=`Accès refusé. Indice BIA : ${item.hint}`;
+      $('#aeroAns').value='';
+      $('#aeroAns').focus();
+    }
+  };
+
+  $('#aeroGo').onclick=validate;
+  $('#aeroAns').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();validate();}};
+  $('#aeroNext').onclick=()=>openAeroGate();
+  $('#aeroCancel').onclick=()=>$('#dlg').close();
+}
+
+/* ==========================================================================
+   SÉLECTEUR DE THÈMES & ARRIÈRE-PLANS (ENFANT & ADULTE)
+   ========================================================================== */
+function openThemeModal(){
+  if(cfg.horizonMode){
+    modal(`<h2>🎨 Thèmes & Arrière-plans (Mode Horizon)</h2>
+    <p style="font-size:.9em">Personnalise l'ambiance visuelle de ton espace. Débloque de nouveaux arrière-plans grâce aux succès !</p>
+    <div class="pf">
+      ${HORIZON_THEMES.map(t=>{
+        const unlocked=!t.req || hasAch(t.req);
+        const active=(cfg.horizonTheme||'midnight')===t.id;
+        return `<button class="theme-swatch ${active?'active':''}" data-ht="${t.id}" ${unlocked?'':'disabled'}>
+          <div style="height:28px;border-radius:8px;background:linear-gradient(135deg,${t.c1},${t.c2});margin-bottom:6px;border:1px solid rgba(0,0,0,.15)"></div>
+          <b>${t.n} ${unlocked?'':'🔒'}</b>
+          <small style="display:block;font-size:.76em">${t.d}</small>
+        </button>`;
+      }).join('')}
+    </div>
+    <div style="margin-top:14px"><button class="btn" id="closeTh">Fermer</button></div>`);
+    document.querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{
+      cfg.horizonTheme=b.dataset.ht;
+      apply();
+      openThemeModal();
+    });
+    $('#closeTh').onclick=()=>$('#dlg').close();
+    return;
+  }
+
+  modal(`<h2>🎨 Choisir la couleur de fond</h2>
+  <p style="font-size:.9em">Choisis l'ambiance la plus confortable pour les yeux :</p>
+  <div class="pf">
+    ${KID_THEMES.map(t=>{
+      const active=(cfg.kidTheme||'ocean')===t.id;
+      return `<button class="theme-swatch ${active?'active':''}" data-kt="${t.id}">
+        <div style="height:28px;border-radius:8px;background:linear-gradient(135deg,${t.c1},${t.c2});margin-bottom:6px;border:1px solid rgba(0,0,0,.1)"></div>
+        <b>${t.n}</b>
+        <small style="display:block;font-size:.76em">${t.d}</small>
+      </button>`;
+    }).join('')}
+  </div>
+  <div style="margin-top:14px"><button class="btn" id="closeTh">Valider</button></div>`);
+  document.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{
+    cfg.kidTheme=b.dataset.kt;
+    apply();
+    openThemeModal();
+  });
+  $('#closeTh').onclick=()=>$('#dlg').close();
+}
+$('#themeQuickBtn').onclick=openThemeModal;
+
+/* ==========================================================================
+   ENCYCLOPÉDIE DES PASSIONS & SAVOIRS APPROFONDIS (MODE ADULTE)
+   ========================================================================== */
+const PASSIONS_DB=[
+  {
+    id:'concorde',cat:'aviation',ic:'✈️',
+    t:'Aérospatiale / BAC Concorde',
+    sub:'Le seul avion de ligne supersonique à avoir opéré durablement',
+    specs:[
+      {k:'Mise en service',v:'21 janvier 1976'},
+      {k:'Exemplaires produits',v:'20 appareils (dont 14 commerciaux)'},
+      {k:'Vitesse de croisière',v:'Mach 2,02 (2 179 km/h)'},
+      {k:'Plafond opérationnel',v:'18 300 m (60 000 pieds)'}
+    ],
+    fact:'En raison de l’échauffement cinétique dû au frottement de l’air à Mach 2 (jusqu’à 127 °C sur le nez), le fuselage en alliage d’aluminium Hiduminium RR.58 s’allongeait de 15 à 25 cm en vol. La peinture blanche haute réflectivité était indispensable pour dissiper la chaleur.'
+  },
+  {
+    id:'sr71',cat:'aviation',ic:'🛩️',
+    t:'Lockheed SR-71 Blackbird',
+    sub:'L’avion à réaction habité le plus rapide de l’histoire',
+    specs:[
+      {k:'Premier vol',v:'22 décembre 1964'},
+      {k:'Exemplaires produits',v:'32 appareils'},
+      {k:'Record de vitesse',v:'3 529,6 km/h (Mach 3,32)'},
+      {k:'Altitude record',v:'25 929 m (85 069 pieds)'}
+    ],
+    fact:'Construit à 85 % en titane, le SR-71 fuyait du carburant au sol car ses réservoirs n’étaient pas étanches à température ambiante : les panneaux de fuselage ne se dilataient et ne se scellaient hermétiquement qu’une fois chauffés à plus de 300 °C à haute vitesse.'
+  },
+  {
+    id:'bugatti_atlantic',cat:'auto',ic:'🏎️',
+    t:'Bugatti Type 57 SC Atlantic',
+    sub:'Chef-d’œuvre Art déco dessiné par Jean Bugatti',
+    specs:[
+      {k:'Année de création',v:'1936'},
+      {k:'Exemplaires produits',v:'4 exemplaires au monde'},
+      {k:'Motorisation',v:'8 cylindres en ligne 3,3 L compresseur (200 ch)'},
+      {k:'Estimation actuelle',v:'Plus de 100 millions d’euros'}
+    ],
+    fact:'Sa célèbre arête dorsale rivetée de l’avant à l’arrière provient à l’origine du prototype Aérolithe réalisé en Elektron (un alliage de magnésium et d’aluminium très léger mais inflammable au soudage), obligeant les ingénieurs à riveter les tôles par l’extérieur.'
+  },
+  {
+    id:'ferrari_f40',cat:'auto',ic:'🏁',
+    t:'Ferrari F40',
+    sub:'La dernière supercar validée personnellement par Enzo Ferrari',
+    specs:[
+      {k:'Année de création',v:'1987 (40 ans de Ferrari)'},
+      {k:'Exemplaires produits',v:'1 311 unités'},
+      {k:'Prix neuf (1987)',v:'Environ 400 000 $ (≈ 2,4 M Francs)'},
+      {k:'Vitesse maximale',v:'324 km/h (V8 biturbo 478 ch)'}
+    ],
+    fact:'Pour contenir son poids à 1 100 kg à sec, la carrosserie est composée de Kevlar et fibre de carbone si finement peints que l’on peut distinguer la trame du tissage carbone à travers le rouge Rosso Corsa sur les modèles d’origine.'
+  },
+  {
+    id:'mclaren_f1',cat:'auto',ic:'🥇',
+    t:'McLaren F1 (Gordon Murray)',
+    sub:'La référence absolue des supercars atmosphériques',
+    specs:[
+      {k:'Année de création',v:'1992'},
+      {k:'Exemplaires produits',v:'106 unités (toutes versions)'},
+      {k:'Prix neuf (1992)',v:'540 000 £ (≈ 815 000 $)'},
+      {k:'Record atmosphérique',v:'386,4 km/h (V12 BMW 6,1 L, 627 ch)'}
+    ],
+    fact:'Pour isoler thermiquement le compartiment moteur du V12 BMW en fibre de carbone, chaque McLaren F1 utilise environ 16 grammes d’or pur 24 carats sous forme de feuille réfléchissante autour de la baie moteur.'
+  },
+  {
+    id:'bearnaise',cat:'cuisine',ic:'🍳',
+    t:'La Sauce Béarnaise (Collinet, 1836)',
+    sub:'Une émulsion chaude née d’une erreur de réduction',
+    specs:[
+      {k:'Année de création',v:'24 août 1836'},
+      {k:'Créateur',v:'Chef Jean-Louis-François Collinet'},
+      {k:'Lieu d’origine',v:'Pavillon Henri IV, Saint-Germain-en-Laye'},
+      {k:'Température critique',v:'55 °C à 62 °C (émulsion)'}
+    ],
+    fact:'Créée pour l’inauguration du chemin de fer Paris–Saint-Germain, elle tire son nom du Béarn, région natale du roi Henri IV. Chimiquement, c’est une émulsion stable de gras (beurre clarifié) dans l’eau (réduction d’échalotes, estragon, vinaigre) liée par la lécithine des jaunes d’œufs.'
+  },
+  {
+    id:'saffron',cat:'cuisine',ic:'🌺',
+    t:'Le Safran (Crocus sativus)',
+    sub:'L’épice la plus précieuse au monde',
+    specs:[
+      {k:'Rendement',v:'150 000 fleurs pour 1 kg sec'},
+      {k:'Prix moyen',v:'30 000 € à 40 000 € / kg'},
+      {k:'Molécules clés',v:'Crocine (couleur), Safranal (arôme)'},
+      {k:'Culture documentée',v:'Plus de 3 500 ans (Crète / Perse)'}
+    ],
+    fact:'Chaque fleur de Crocus sativus ne produit que trois stigmates rouges et ne fleurit que pendant deux semaines à l’automne. La récolte s’effectue exclusivement à la main à l’aube avant que le soleil ne fasse faner les pétales.'
+  },
+  {
+    id:'speedmaster',cat:'horlogerie',ic:'⌚',
+    t:'Omega Speedmaster Professional',
+    sub:'Le chronographe mécanique certifié par la NASA pour l’espace',
+    specs:[
+      {k:'Création / Qualification',v:'1957 (NASA : 1er mars 1965)'},
+      {k:'Calibre historique',v:'Lemania 321 puis 861 (remontage manuel)'},
+      {k:'Événement majeur',v:'21 juillet 1969 (Apollo 11)'},
+      {k:'Verre d’origine',v:'Hésalite (acrylique anti-éclats)'}
+    ],
+    fact:'En 1970, lors de l’avarie d’Apollo 13, l’équipage privé d’ordinateurs de bord a utilisé la Speedmaster de Jack Swigert pour chronométrer exactement 14 secondes d’allumage moteur manuel afin de corriger la trajectoire de rentrée atmosphérique.'
+  },
+  {
+    id:'saturn_v',cat:'espace',ic:'🚀',
+    t:'Lanceur Saturn V (Programme Apollo)',
+    sub:'La fusée opérationnelle la plus puissante jamais mise en service',
+    specs:[
+      {k:'Vols effectués',v:'13 tirs (1967 – 1973), 100 % de succès'},
+      {k:'Hauteur / Masse',v:'110,6 mètres / 2 970 tonnes au décollage'},
+      {k:'Poussée au décollage',v:'34,02 méganewtons (5 moteurs F-1)'},
+      {k:'Coût par lancement',v:'≈ 185 millions $ (1969)'}
+    ],
+    fact:'Les 5 moteurs Rocketdyne F-1 du premier étage brûlaient 15 tonnes de kérosène RP-1 et d’oxygène liquide par seconde. Chaque turbopompe développait à elle seule une puissance de 55 000 chevaux uniquement pour alimenter la chambre de combustion.'
+  }
+];
+
+function passionsView(el){
+  let activeCat='all', query='';
+  const cats=[
+    {id:'all',n:'🌐 Toutes'},
+    {id:'aviation',n:'✈️ Aviation'},
+    {id:'auto',n:'🏎️ Automobile'},
+    {id:'cuisine',n:'🍳 Gastronomie'},
+    {id:'horlogerie',n:'⌚ Horlogerie'},
+    {id:'espace',n:'🚀 Espace'}
+  ];
+
+  const render=()=>{
+    const list=PASSIONS_DB.filter(p=>{
+      const matchCat=(activeCat==='all'||p.cat===activeCat);
+      const matchQ=!query || (p.t+' '+p.sub+' '+p.fact).toLowerCase().includes(query.toLowerCase());
+      return matchCat && matchQ;
+    });
+
+    el.innerHTML=`<div class="panel" style="text-align:left">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <input id="pasSearch" value="${esc(query)}" placeholder="Rechercher un avion, une voiture, un fait..." style="flex:1;min-width:220px">
+        ${query?`<button class="btn sm alt" id="clrSearch">✕</button>`:''}
+      </div>
+      <div class="chips" style="justify-content:flex-start">
+        ${cats.map(c=>`<button class="chip ${activeCat===c.id?'sel':''}" data-pcat="${c.id}">${c.n}</button>`).join('')}
+      </div>
+      <p style="font-size:.82em;opacity:.75;margin:6px 0 0">Fiches lues : <b>${horizonData.readPassions.length}</b> / ${PASSIONS_DB.length}</p>
+    </div>
+
+    ${list.map(p=>{
+      const isRead=horizonData.readPassions.includes(p.id);
+      return `<article class="news-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <span class="news-tag">${p.ic} ${cats.find(x=>x.id===p.cat)?.n || ''}</span>
+          ${isRead?'<span style="font-size:.78em;color:var(--ok);font-weight:bold">✅ Lu</span>':''}
+        </div>
+        <h3 style="margin:6px 0 2px;color:var(--teal)">${esc(p.t)}</h3>
+        <div style="font-size:.86em;opacity:.85;margin-bottom:10px">${esc(p.sub)}</div>
+        <div class="specs-grid">
+          ${p.specs.map(s=>`<div class="spec-item"><small>${esc(s.k)}</small><b>${esc(s.v)}</b></div>`).join('')}
+        </div>
+        <p style="margin:10px 0;font-size:.95em;line-height:1.55"><b>Fait vérifié :</b> ${esc(p.fact)}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+          <button class="btn sm" data-mark="${p.id}">${isRead?'📖 Relu':'✅ Marquer comme appris'}</button>
+          <button class="btn sm alt" data-share="${p.id}">🤝 Partager avec mes amis</button>
+        </div>
+      </article>`;
+    }).join('')}`;
+
+    $('#pasSearch').oninput=e=>{
+      const val=e.target.value;
+      if(val.trim().toLowerCase()==='raph_k27'){
+        $('#pasSearch').value='';
+        openInstaEasterEgg();
+        return;
+      }
+      if(val.trim()==='7700'){
+        $('#pasSearch').value='';
+        openTransponderEasterEgg();
+        return;
+      }
+      query=val;
+      render();
+      const inp=$('#pasSearch');
+      inp.focus();inp.setSelectionRange(val.length,val.length);
+    };
+    if($('#clrSearch')) $('#clrSearch').onclick=()=>{query='';render();};
+    el.querySelectorAll('[data-pcat]').forEach(b=>b.onclick=()=>{activeCat=b.dataset.pcat;render();});
+
+    el.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{
+      const id=b.dataset.mark;
+      if(!horizonData.readPassions.includes(id)){
+        horizonData.readPassions.push(id);
+        saveAccountAuto();
+        addStar(false);
+        if(horizonData.readPassions.length>=3) unlockAch('curious_3');
+        if(horizonData.readPassions.length>=8) unlockAch('encyclopedia_8');
+      }
+      render();
+    });
+
+    el.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{
+      const item=PASSIONS_DB.find(x=>x.id===b.dataset.share);
+      if(!item)return;
+      sharePassionItem(item);
+    });
+  };
+  render();
+}
+
+function sharePassionItem(item){
+  const summary=`${item.ic} ${item.t} (${item.specs[0].v}) : ${item.fact}`;
+  horizonData.feed.unshift({
+    author:cfg.childName||'Moi',
+    date:formatFrenchDate(),
+    title:item.t,
+    text:item.fact
+  });
+  saveAccountAuto();
+  unlockAch('social_share');
+
+  modal(`<h2>🤝 Partager cette découverte</h2>
+  <p class="note"><b>${esc(item.t)}</b><br>${esc(item.fact)}</p>
+  <p style="font-size:.9em">Cette connaissance a été ajoutée au <b>fil partagé de ton Cercle d'Amis</b> !</p>
+  ${horizonData.friends.length?`<p style="font-size:.86em">Amis notifiés : <b>${horizonData.friends.map(f=>esc(f.name)).join(', ')}</b></p>`:'<p style="font-size:.85em;opacity:.8">Ajoute des amis dans la rubrique <b>Cercle d’Amis</b> pour échanger encore plus de savoirs.</p>'}
+  <div style="margin-top:12px">
+    <button class="btn" id="copyShare">📋 Copier le texte pour l'envoyer</button>
+    <a class="btn sms" href="${buildSmsHref('',summary)}">📱 Envoyer par SMS</a>
+    <button class="btn alt" id="closeSh">Fermer</button>
+  </div>`);
+  $('#copyShare').onclick=()=>{
+    navigator.clipboard?.writeText(summary);
+    $('#copyShare').textContent='✅ Copié !';
+  };
+  $('#closeSh').onclick=()=>$('#dlg').close();
+}
+
+/* ==========================================================================
+   SYSTÈME D'AMITIÉ & PARTAGE DE CONNAISSANCES (MODE ADULTE)
+   ========================================================================== */
+function friendsView(el){
+  const render=()=>{
+    el.innerHTML=`<div class="panel" style="text-align:left">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:rgba(56,189,248,.12);padding:14px;border-radius:16px;margin-bottom:16px">
+        <div>
+          <small style="opacity:.8">Mon code d'invitation ami :</small><br>
+          <b style="font-size:1.2em;letter-spacing:1px;color:var(--teal)">${esc(horizonData.friendCode)}</b>
+        </div>
+        <button class="btn sm" id="copyMyCode">📋 Copier mon code</button>
+      </div>
+
+      <h3 style="margin-top:0;color:var(--teal)">➕ Ajouter un ami</h3>
+      <form id="addFriendForm" style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="frName" placeholder="Prénom ou pseudo de l'ami" required style="flex:1;min-width:160px">
+        <input id="frCode" placeholder="Code ami (ex: LEO-4821)" style="width:170px">
+        <button class="btn" type="submit" style="margin:0">Ajouter</button>
+      </form>
+
+      ${horizonData.friends.length?`<div style="margin-top:16px">
+        <b>Mes amis (${horizonData.friends.length}) :</b>
+        <div class="chips" style="justify-content:flex-start;margin-top:8px">
+          ${horizonData.friends.map((f,i)=>`<span class="chip sel">👤 ${esc(f.name)} ${f.code?`(${esc(f.code)})`:''} <button data-rmfr="${i}" style="background:none;border:0;font-weight:bold;margin-left:4px">✕</button></span>`).join('')}
+        </div>
+      </div>`:'<p style="font-size:.88em;opacity:.8;margin-top:12px">Aucun ami ajouté pour le moment. Ajoute tes proches pour partager vos découvertes !</p>'}
+    </div>
+
+    <div class="panel" style="text-align:left">
+      <h3 style="margin-top:0;color:var(--teal)">💡 Partager une info intéressante avec ses amis</h3>
+      <form id="postKnowledgeForm">
+        <input id="knTitle" placeholder="Sujet (ex: Le moteur rotatif Wankel, Une recette...)" required style="width:100%;margin-bottom:8px">
+        <textarea id="knBody" rows="3" placeholder="Écris l'information vérifiée ou l'anecdote à partager..." required style="width:100%"></textarea>
+        <button class="btn" type="submit">Publier dans le cercle 🚀</button>
+      </form>
+
+      <h3 style="color:var(--teal)">📰 Fil des connaissances partagées</h3>
+      ${horizonData.feed.length?horizonData.feed.map((post,idx)=>`<div class="news-card" style="padding:14px">
+        <div style="display:flex;justify-content:space-between;font-size:.8em;opacity:.75">
+          <span>👤 Partagé par <b>${esc(post.author)}</b></span>
+          <span>${esc(post.date)}</span>
+        </div>
+        <h4 style="margin:6px 0;color:var(--teal)">${esc(post.title)}</h4>
+        <p style="margin:4px 0 8px;font-size:.94em">${esc(post.text)}</p>
+        <button class="btn sm alt" data-delpost="${idx}">Supprimer</button>
+      </div>`).join(''):'<p style="font-size:.88em;opacity:.8">Aucune publication pour l’instant. Partage une fiche depuis <b>Passions & Savoirs</b> ou écris ci-dessus !</p>'}
+    </div>`;
+
+    $('#copyMyCode').onclick=()=>{
+      navigator.clipboard?.writeText(`Rejoins mon cercle sur Horizon avec mon code ami : ${horizonData.friendCode}`);
+      $('#copyMyCode').textContent='✅ Copié !';
+    };
+
+    $('#addFriendForm').onsubmit=e=>{
+      e.preventDefault();
+      const name=$('#frName').value.trim();
+      const code=$('#frCode').value.trim().toUpperCase();
+      if(!name)return;
+      horizonData.friends.push({name,code,added:getTodayKey()});
+      saveAccountAuto();
+      unlockAch('social_share');
+      render();
+    };
+
+    el.querySelectorAll('[data-rmfr]').forEach(b=>b.onclick=()=>{
+      horizonData.friends.splice(+b.dataset.rmfr,1);
+      saveAccountAuto();
+      render();
+    });
+
+    $('#postKnowledgeForm').onsubmit=e=>{
+      e.preventDefault();
+      const title=$('#knTitle').value.trim();
+      const text=$('#knBody').value.trim();
+      if(!title||!text)return;
+      horizonData.feed.unshift({
+        author:cfg.childName||'Moi',
+        date:formatFrenchDate(),
+        title,
+        text
+      });
+      saveAccountAuto();
+      unlockAch('social_share');
+      addStar(false);
+      render();
+    };
+
+    el.querySelectorAll('[data-delpost]').forEach(b=>b.onclick=()=>{
+      horizonData.feed.splice(+b.dataset.delpost,1);
+      saveAccountAuto();
+      render();
+    });
+  };
+  render();
+}
+
+/* ==========================================================================
+   SUCCÈS & TROPHÉES (MODE ADULTE)
+   ========================================================================== */
+function achievementsView(el){
+  const unlockedCount=horizonData.achievements.length;
+  el.innerHTML=`<div class="panel" style="text-align:left">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+      <div>
+        <h3 style="margin:0;color:var(--teal)">🏆 Progression des Succès</h3>
+        <small>Débloque des arrière-plans exclusifs et des modes cachés.</small>
+      </div>
+      <span class="stars">🏅 ${unlockedCount} / ${ACHIEVEMENTS_LIST.length}</span>
+    </div>
+
+    ${ACHIEVEMENTS_LIST.map(a=>{
+      const ok=hasAch(a.id);
+      return `<div class="ach-card ${ok?'unlocked':'locked'}">
+        <div style="font-size:2.4rem">${ok?a.ic:'🔒'}</div>
+        <div style="flex:1">
+          <b>${esc(a.t)}</b>
+          <div style="font-size:.86em;opacity:.85">${esc(a.d)}</div>
+          <div style="font-size:.8em;color:var(--teal);margin-top:4px;font-weight:bold">🎁 ${esc(a.reward)}</div>
+        </div>
+        <div>${ok?'<span style="color:var(--ok);font-weight:bold">Débloqué</span>':'<span style="opacity:.6">Verrouillé</span>'}</div>
+      </div>`;
+    }).join('')}
+
+    <div style="margin-top:16px;text-align:center">
+      <button class="btn" id="openThemesFromAch">🎨 Voir mes arrière-plans débloqués</button>
+    </div>
+  </div>`;
+  $('#openThemesFromAch').onclick=openThemeModal;
+}
+
+/* ==========================================================================
+   MODE SECRET DÉBLOQUÉ : SIMULATEUR RADAR & INSTRUMENT DE VOL
+   ========================================================================== */
+function radarSimView(el){
+  let heading=270, alt=35000, spd=485;
+  const render=()=>{
+    el.innerHTML=`<div class="panel">
+      <span class="news-tag">📡 Mode Débloqué • Érudit Universel</span>
+      <h3 style="color:var(--teal);margin:8px 0">Tableau de Bord & Calculateur Aéronautique</h3>
+      <div class="specs-grid">
+        <div class="spec-item"><small>Cap Magnétique (HDG)</small><b>${String(heading).padStart(3,'0')}°</b></div>
+        <div class="spec-item"><small>Niveau de Vol (FL)</small><b>FL${Math.round(alt/100)} (${alt.toLocaleString('fr-FR')} ft)</b></div>
+        <div class="spec-item"><small>Vitesse Sol (GS)</small><b>${spd} kt (${Math.round(spd*1.852)} km/h)</b></div>
+        <div class="spec-item"><small>Heure Zulu (UTC)</small><b>${new Date().toISOString().slice(11,16)}Z</b></div>
+      </div>
+      <div style="margin-top:14px">
+        <button class="btn sm alt" id="hdgL">↺ Cap -15°</button>
+        <button class="btn sm alt" id="hdgR">↻ Cap +15°</button>
+        <button class="btn sm alt" id="altU">⬆️ +2 000 ft</button>
+        <button class="btn sm alt" id="altD">⬇️ -2 000 ft</button>
+      </div>
+      <p style="font-size:.84em;opacity:.8;margin-top:12px">Astuce BIA : 1 nœud (kt) = 1 mille nautique par heure = 1,852 km/h.</p>
+    </div>`;
+    $('#hdgL').onclick=()=>{heading=(heading+345)%360;render();};
+    $('#hdgR').onclick=()=>{heading=(heading+15)%360;render();};
+    $('#altU').onclick=()=>{alt=Math.min(45000,alt+2000);render();};
+    $('#altD').onclick=()=>{alt=Math.max(1000,alt-2000);render();};
+  };
+  render();
 }
 
 /* ---------- Synthèse vocale réaliste ---------- */
@@ -296,9 +1067,8 @@ function speak(txt){
   }catch(e){}
 }
 
-/* ---------- Message de bienvenue vocal du jour ---------- */
 function triggerWelcomeOnce(){
-  if(!currentEmail || daily.welcomed)return;
+  if(!currentEmail || daily.welcomed || cfg.horizonMode)return;
   daily.welcomed=true;
   saveAccountAuto();
   const name=cfg.childName?` ${cfg.childName}`:'';
@@ -306,7 +1076,12 @@ function triggerWelcomeOnce(){
 }
 addEventListener('pointerdown',triggerWelcomeOnce);
 
-/* ---------- Effets visuels, sons doux et célébration plein écran ---------- */
+function getAudioCtx(){
+  ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+  if(ac.state==='suspended') ac.resume();
+  return ac;
+}
+
 function burst(){const n=[0,8,22][cfg.anim];
   for(let i=0;i<n;i++){const s=document.createElement('span');s.className='pt';s.textContent=rnd(['⭐','✨','💛','🎈']);
     const a=Math.random()*6.28,d=60+Math.random()*130;
@@ -316,16 +1091,15 @@ function burst(){const n=[0,8,22][cfg.anim];
 function chime(fanfare=false){
   if(!cfg.sound)return;
   try{
-    ac=ac||new(window.AudioContext||window.webkitAudioContext)();
-    if(ac.state==='suspended') ac.resume();
+    const ctx=getAudioCtx();
     const notes=fanfare?[523.25,659.25,783.99,1046.5]:[523.25,659.25,783.99];
     notes.forEach((f,i)=>{
-      const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;
+      const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.1;
       o.type='triangle';o.frequency.setValueAtTime(f,t);
       g.gain.setValueAtTime(.0001,t);
       g.gain.exponentialRampToValueAtTime(.06,t+.02);
       g.gain.exponentialRampToValueAtTime(.0001,t+.6);
-      o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.65);
+      o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.65);
     });
   }catch(e){}
 }
@@ -372,7 +1146,6 @@ function tilt(root){if(cfg.anim<1)return;root.querySelectorAll('.mod').forEach(m
     m.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*16+'deg');m.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*16+'deg')});
   m.addEventListener('pointerleave',()=>{m.style.setProperty('--rx','0deg');m.style.setProperty('--ry','0deg')})})}
 
-/* ---------- Historique anti-répétition ---------- */
 const recent={};
 function pickUnique(key, pool, idFn){
   recent[key]=recent[key]||[];
@@ -384,17 +1157,18 @@ function pickUnique(key, pool, idFn){
 }
 
 /* ==========================================================================
-   ÉCRAN DE CONNEXION / PREMIÈRE CONFIGURATION DU COMPTE
+   ÉCRAN DE CONNEXION
    ========================================================================== */
 function renderAuthScreen(){
   $('#par').style.display='none';
+  $('#themeQuickBtn').style.display='none';
   $('#stars').parentNode.style.display='none';
   const existingEmails=Object.keys(accountsDB);
   $('#app').innerHTML=`<div class="auth-box">
     <div style="text-align:center;margin-bottom:16px">
       <div style="font-size:3rem">🧩</div>
       <h2 style="margin:6px 0;color:var(--teal)">Bienvenue sur Pas à Pas</h2>
-      <p style="margin:0;font-size:.9em;opacity:.85">Connecte-toi pour sauvegarder automatiquement les progrès, les étoiles et les réglages.</p>
+      <p style="margin:0;font-size:.9em;opacity:.85">Connecte-toi pour sauvegarder automatiquement les progrès, les créations et les réglages.</p>
     </div>
 
     ${existingEmails.length?`<div style="margin-bottom:18px;padding:12px;background:var(--bg1);border-radius:16px">
@@ -408,10 +1182,10 @@ function renderAuthScreen(){
       <label><b>Adresse e-mail (parent ou élève) *</b>
         <input id="auEmail" type="email" required placeholder="exemple@email.com">
       </label>
-      <label><b>Prénom de l'enfant / ado *</b>
+      <label><b>Prénom *</b>
         <input id="auName" required placeholder="Ex : Léo" maxlength="20">
       </label>
-      <label><b>Tranche d'âge (paramètre l'application automatiquement)</b>
+      <label><b>Tranche d'âge (adapte l'application automatiquement)</b>
         <select id="auAge">
           ${Object.entries(AGES).map(([k,v])=>`<option value="${k}" ${k==='7-10'?'selected':''}>${v.n}</option>`).join('')}
         </select>
@@ -426,6 +1200,7 @@ function renderAuthScreen(){
   document.querySelectorAll('[data-login]').forEach(b=>b.onclick=()=>{
     loadAccountData(b.dataset.login);
     $('#par').style.display='';
+    $('#themeQuickBtn').style.display='';
     $('#stars').parentNode.style.display='';
     $('#stars').textContent=daily.stars;
     apply();show();
@@ -441,11 +1216,13 @@ function renderAuthScreen(){
     loadAccountData(em);
     if(!accountsDB[em]?.cfg?.setup){
       Object.assign(cfg, AGES[ag].c, {email:em, childName:nm, age:ag, parent1Phone:ph, setup:1});
+      horizonData.friendCode=makeFriendCode(nm,em);
     }else{
       if(nm) cfg.childName=nm;
       if(ph) cfg.parent1Phone=ph;
     }
     $('#par').style.display='';
+    $('#themeQuickBtn').style.display='';
     $('#stars').parentNode.style.display='';
     $('#stars').textContent=daily.stars;
     apply();show();
@@ -453,7 +1230,337 @@ function renderAuthScreen(){
 }
 
 /* ==========================================================================
-   MODULE 1 : M'EXPRIMER + ENVOI DIRECT AUX PARENTS PAR MESSAGERIE (SMS)
+   ATELIER DESSIN INTERACTIF
+   ========================================================================== */
+function drawView(el){
+  const palette=['#1d2f36','#E63946','#2A7DE1','#2E9E5B','#F4B400','#8338EC','#FF7F50','#8B5A2B','#FFFFFF'];
+  let color=palette[0], size=8, drawing=false;
+
+  el.innerHTML=`<div class="panel">
+    <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      ${palette.map((c,i)=>`<button class="swatch ${i===0?'active':''}" data-col="${c}" style="background:${c}" aria-label="Couleur ${i+1}"></button>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">
+      <button class="btn sm alt" data-sz="4">Fin</button>
+      <button class="btn sm alt" data-sz="10">Moyen</button>
+      <button class="btn sm alt" data-sz="22">Épais</button>
+      <button class="btn sm alt" id="eraseBtn">🧽 Gomme</button>
+      <button class="btn sm alt" id="clearCanvas">🗑️ Tout effacer</button>
+      <button class="btn sm" id="saveCanvas">💾 Enregistrer le dessin</button>
+    </div>
+    <div class="draw-wrap"><canvas id="drawCanvas"></canvas></div>
+  </div>`;
+
+  const canvas=$('#drawCanvas');
+  const ctx=canvas.getContext('2d');
+  const resize=()=>{
+    const rect=canvas.getBoundingClientRect();
+    const img=ctx.getImageData(0,0,canvas.width||1,canvas.height||1);
+    canvas.width=rect.width;
+    canvas.height=340;
+    ctx.fillStyle='#FFFFFF';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    if(img.width>1) ctx.putImageData(img,0,0);
+    ctx.lineCap='round';
+    ctx.lineJoin='round';
+  };
+  setTimeout(resize,20);
+
+  const getPos=e=>{
+    const r=canvas.getBoundingClientRect();
+    return {x:e.clientX-r.left, y:e.clientY-r.top};
+  };
+
+  canvas.onpointerdown=e=>{
+    drawing=true;
+    const p=getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x,p.y);
+    ctx.strokeStyle=color;
+    ctx.lineWidth=size;
+    ctx.lineTo(p.x+0.1,p.y);
+    ctx.stroke();
+  };
+  canvas.onpointermove=e=>{
+    if(!drawing)return;
+    const p=getPos(e);
+    ctx.strokeStyle=color;
+    ctx.lineWidth=size;
+    ctx.lineTo(p.x,p.y);
+    ctx.stroke();
+  };
+  const stop=()=>{drawing=false;};
+  canvas.onpointerup=stop;
+  canvas.onpointerleave=stop;
+
+  el.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{
+    el.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+    b.classList.add('active');
+    color=b.dataset.col;
+  });
+  el.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>{size=+b.dataset.sz;});
+  $('#eraseBtn').onclick=()=>{color='#FFFFFF';size=24;};
+  $('#clearCanvas').onclick=()=>{ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,canvas.width,canvas.height);};
+  $('#saveCanvas').onclick=()=>{
+    const a=document.createElement('a');
+    a.download=`dessin-${getTodayKey()}.png`;
+    a.href=canvas.toDataURL('image/png');
+    a.click();
+    addStar(false);
+  };
+}
+
+/* ==========================================================================
+   STUDIO DE MUSIQUE
+   ========================================================================== */
+function playRealisticNote(freq, inst='piano'){
+  try{
+    const ctx=getAudioCtx();
+    const now=ctx.currentTime;
+    const master=ctx.createGain();
+    master.connect(ctx.destination);
+
+    if(inst==='piano'){
+      const partials=[1, 2, 3, 4];
+      const amps=[0.35, 0.16, 0.07, 0.03];
+      master.gain.setValueAtTime(0.0001,now);
+      master.gain.linearRampToValueAtTime(0.45,now+0.012);
+      master.gain.exponentialRampToValueAtTime(0.08,now+0.45);
+      master.gain.exponentialRampToValueAtTime(0.0001,now+1.8);
+
+      partials.forEach((p,idx)=>{
+        const osc=ctx.createOscillator();
+        const g=ctx.createGain();
+        osc.type=idx===0?'triangle':'sine';
+        osc.frequency.setValueAtTime(freq*p,now);
+        g.gain.setValueAtTime(amps[idx],now);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(now);
+        osc.stop(now+1.85);
+      });
+    }else if(inst==='xylophone'){
+      master.gain.setValueAtTime(0.0001,now);
+      master.gain.linearRampToValueAtTime(0.5,now+0.004);
+      master.gain.exponentialRampToValueAtTime(0.0001,now+0.65);
+
+      const osc1=ctx.createOscillator();
+      const osc2=ctx.createOscillator();
+      const g2=ctx.createGain();
+      osc1.type='sine'; osc1.frequency.setValueAtTime(freq,now);
+      osc2.type='sine'; osc2.frequency.setValueAtTime(freq*3.98,now);
+      g2.gain.setValueAtTime(0.14,now);
+      g2.gain.exponentialRampToValueAtTime(0.0001,now+0.09);
+
+      osc1.connect(master);
+      osc2.connect(g2); g2.connect(master);
+      osc1.start(now); osc1.stop(now+0.7);
+      osc2.start(now); osc2.stop(now+0.12);
+    }else if(inst==='kick'){
+      const osc=ctx.createOscillator();
+      osc.type='sine';
+      osc.frequency.setValueAtTime(145,now);
+      osc.frequency.exponentialRampToValueAtTime(42,now+0.16);
+      master.gain.setValueAtTime(0.7,now);
+      master.gain.exponentialRampToValueAtTime(0.0001,now+0.35);
+      osc.connect(master);osc.start(now);osc.stop(now+0.38);
+    }else if(inst==='snare'){
+      const buf=ctx.createBuffer(1,ctx.sampleRate*0.2,ctx.sampleRate);
+      const data=buf.getChannelData(0);
+      for(let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
+      const noise=ctx.createBufferSource();
+      noise.buffer=buf;
+      const filt=ctx.createBiquadFilter();
+      filt.type='highpass'; filt.frequency.value=900;
+      master.gain.setValueAtTime(0.45,now);
+      master.gain.exponentialRampToValueAtTime(0.0001,now+0.2);
+      noise.connect(filt);filt.connect(master);noise.start(now);
+    }else if(inst==='hihat'){
+      const buf=ctx.createBuffer(1,ctx.sampleRate*0.09,ctx.sampleRate);
+      const data=buf.getChannelData(0);
+      for(let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
+      const noise=ctx.createBufferSource();
+      noise.buffer=buf;
+      const filt=ctx.createBiquadFilter();
+      filt.type='highpass'; filt.frequency.value=5500;
+      master.gain.setValueAtTime(0.3,now);
+      master.gain.exponentialRampToValueAtTime(0.0001,now+0.09);
+      noise.connect(filt);filt.connect(master);noise.start(now);
+    }
+  }catch(e){}
+}
+
+function musicView(el){
+  let inst='piano';
+  const notes=[
+    {n:'Do',f:261.63,c:'#E63946'},
+    {n:'Ré',f:293.66,c:'#F77F00'},
+    {n:'Mi',f:329.63,c:'#FCBF49'},
+    {n:'Fa',f:349.23,c:'#2E9E5B'},
+    {n:'Sol',f:392.00,c:'#2A7DE1'},
+    {n:'La',f:440.00,c:'#6A4CE0'},
+    {n:'Si',f:493.88,c:'#D63384'},
+    {n:'Do+',f:523.25,c:'#1F6F78'}
+  ];
+
+  const render=()=>{
+    el.innerHTML=`<div class="panel">
+      <div class="chips">
+        <button class="chip ${inst==='piano'?'sel':''}" data-i="piano">🎹 Piano acoustique</button>
+        <button class="chip ${inst==='xylophone'?'sel':''}" data-i="xylophone">🎶 Xylophone</button>
+        <button class="chip ${inst==='drums'?'sel':''}" data-i="drums">🥁 Batterie</button>
+      </div>
+      ${inst==='piano'?`<div class="piano">
+        ${notes.map(k=>`<button class="pkey" data-f="${k.f}">${k.n}</button>`).join('')}
+      </div>`:''}
+      ${inst==='xylophone'?`<div style="margin-top:14px">
+        ${notes.map((k,idx)=>`<button class="xylo-bar" data-f="${k.f}" style="background:${k.c};width:${95-idx*4}%"><span>${k.n}</span><span>🎵</span></button>`).join('')}
+      </div>`:''}
+      ${inst==='drums'?`<div style="margin-top:18px">
+        <button class="drum-pad" data-d="kick"><span style="font-size:2em">🥁</span>Grosse caisse</button>
+        <button class="drum-pad" data-d="snare"><span style="font-size:2em">🪘</span>Caisse claire</button>
+        <button class="drum-pad" data-d="hihat"><span style="font-size:2em">📀</span>Cymbale</button>
+      </div>`:''}
+      <div style="margin-top:14px">
+        <button class="btn sm alt" id="playMelody">✨ Écouter une petite mélodie</button>
+      </div>
+    </div>`;
+
+    el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{inst=b.dataset.i;render();});
+    el.querySelectorAll('[data-f]').forEach(b=>b.onpointerdown=()=>playRealisticNote(+b.dataset.f,inst));
+    el.querySelectorAll('[data-d]').forEach(b=>b.onpointerdown=()=>playRealisticNote(0,b.dataset.d));
+    $('#playMelody').onclick=()=>{
+      const seq=[261.63,293.66,329.63,261.63,329.63,349.23,392.00];
+      seq.forEach((f,i)=>setTimeout(()=>playRealisticNote(f,inst==='drums'?'piano':inst),i*320));
+    };
+  };
+  render();
+}
+
+/* ==========================================================================
+   CARNET D'ÉCRITURE LIBRE & VOCAL
+   ========================================================================== */
+function writeView(el){
+  const prompts=[
+    'Aujourd’hui, ce que j’ai préféré faire c’est...',
+    'Si je pouvais inventer une machine magique, elle ferait...',
+    'Trois choses qui me rendent calme ou heureux :',
+    'Mon endroit préféré dans le monde ressemble à...'
+  ];
+  const draw=()=>{
+    el.innerHTML=`<div class="panel" style="text-align:left">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <b>Mon cahier d'écriture</b>
+        <button class="btn sm alt" id="ideaBtn">💡 Idée pour écrire</button>
+      </div>
+      <textarea id="writeArea" rows="6" style="width:100%;resize:vertical" placeholder="Écris une histoire, tes pensées ou une liste..."></textarea>
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
+        <button class="btn" id="readAloudBtn">🔊 Écouter mon texte</button>
+        <button class="btn alt" id="saveNoteBtn">💾 Garder dans mon cahier</button>
+      </div>
+      ${notesData.length?`<h3 style="margin-top:20px;color:var(--teal)">Mes textes sauvegardés :</h3>
+        ${notesData.map((n,idx)=>`<div class="news-card" style="padding:14px">
+          <small style="opacity:.7">${esc(n.date)}</small>
+          <p style="margin:6px 0;white-space:pre-wrap">${esc(n.txt)}</p>
+          <button class="btn sm alt" data-spn="${idx}">🔊 Écouter</button>
+          <button class="btn sm alt" data-deln="${idx}">✕ Supprimer</button>
+        </div>`).join('')}`:''}
+    </div>`;
+
+    $('#ideaBtn').onclick=()=>{$('#writeArea').value=rnd(prompts)+' '; $('#writeArea').focus();};
+    $('#readAloudBtn').onclick=()=>speak($('#writeArea').value);
+    $('#saveNoteBtn').onclick=()=>{
+      const txt=$('#writeArea').value.trim();
+      if(!txt)return;
+      notesData.unshift({date:formatFrenchDate(),txt});
+      saveAccountAuto();
+      addStar(false);
+      draw();
+    };
+    el.querySelectorAll('[data-spn]').forEach(b=>b.onclick=()=>speak(notesData[b.dataset.spn].txt));
+    el.querySelectorAll('[data-deln]').forEach(b=>b.onclick=()=>{notesData.splice(+b.dataset.deln,1);saveAccountAuto();draw();});
+  };
+  draw();
+}
+
+function formatFrenchDate(){
+  return new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+}
+
+/* ==========================================================================
+   COMPAGNON D'ÉCOUTE & BIEN-ÊTRE (RUBRIQUE HORIZON)
+   ========================================================================== */
+function coachView(el){
+  let messages=[
+    {from:'bot',txt:"Bonjour, je suis ton espace d'écoute et de réflexion. Ici, tu peux parler librement de ta journée, de ce qui te préoccupe ou simplement faire le point. Comment te sens-tu en ce moment ?"}
+  ];
+
+  const getReply=(input)=>{
+    const t=input.toLowerCase();
+    if(t.includes('stress')||t.includes('angoiss')||t.includes('pression')||t.includes('examen')||t.includes('travail'))
+      return "Je comprends que la pression puisse peser lourd. Quand tout semble s'accumuler, quelle est la toute première petite chose sur laquelle tu as le contrôle aujourd'hui ?";
+    if(t.includes('triste')||t.includes('seul')||t.includes('mal')||t.includes('déprim')||t.includes('pleur'))
+      return "Merci de me le confier. Traverser des moments plus gris demande beaucoup d'énergie. Qu'est-ce qui, habituellement, t'apporte ne serait-ce qu'un peu de réconfort ou d'apaisement ?";
+    if(t.includes('colère')||t.includes('énerv')||t.includes('injuste')||t.includes('disput'))
+      return "La colère est souvent le signal qu'une limite importante pour toi a été franchie. Si tu pouvais exprimer calmement ce dont tu avais besoin dans cette situation, que dirais-tu ?";
+    if(t.includes('fatigu')||t.includes('épuis')||t.includes('dormir'))
+      return "La fatigue mentale et physique change notre perception des problèmes. Est-ce que tu t'es accordé un vrai moment sans écran ni obligation récemment ?";
+    if(t.includes('merci')||t.includes('bien')||t.includes('super')||t.includes('content'))
+      return "C'est une belle énergie ! Prendre le temps de savourer ce qui fonctionne bien renforce l'équilibre sur le long terme. Qu'est-ce qui a contribué à ce bon moment ?";
+    return rnd([
+      "Je t'écoute. Qu'est-ce que cette situation te fait ressentir intérieurement ?",
+      "C'est intéressant ce que tu partages. Si un ami vivait exactement la même chose, quel conseil bienveillant lui donnerais-tu ?",
+      "Prends le temps de développer si tu en as envie. Quel aspect de cette situation te semble le plus important aujourd'hui ?",
+      "Je vois. Et dans tout cela, qu'est-ce qui te ferait le plus de bien dans les prochaines heures ?"
+    ]);
+  };
+
+  const render=()=>{
+    el.innerHTML=`<div class="panel">
+      <div class="chat-box" id="chatBox">
+        ${messages.map(m=>`<div class="${m.from==='bot'?'msg-bot':'msg-user'}">${esc(m.txt)}</div>`).join('')}
+      </div>
+      <div class="chips">
+        <button class="chip" data-q="J'ai besoin de vider mon sac">🗣️ Vider mon sac</button>
+        <button class="chip" data-q="Je me sens stressé par mes obligations">⚡ Trop de pression</button>
+        <button class="chip" data-q="J'aimerais prendre du recul sur ma journée">🧭 Prendre du recul</button>
+      </div>
+      <form id="chatForm" style="display:flex;gap:8px;margin-top:10px">
+        <input id="chatIn" placeholder="Écris ce que tu ressens..." style="flex:1" required>
+        <button class="btn" type="submit" style="margin:0">Envoyer</button>
+      </form>
+    </div>`;
+    const box=$('#chatBox');
+    box.scrollTop=box.scrollHeight;
+
+    el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+      const txt=b.dataset.q;
+      messages.push({from:'user',txt});
+      messages.push({from:'bot',txt:getReply(txt)});
+      render();
+    });
+    $('#chatForm').onsubmit=e=>{
+      e.preventDefault();
+      const txt=$('#chatIn').value.trim();
+      if(!txt)return;
+      if(txt==='7700' || txt.toLowerCase()==='mayday'){
+        openTransponderEasterEgg();
+        return;
+      }
+      if(txt.toLowerCase()==='raph_k27'){
+        openInstaEasterEgg();
+        return;
+      }
+      messages.push({from:'user',txt});
+      messages.push({from:'bot',txt:getReply(txt)});
+      render();
+    };
+  };
+  render();
+}
+
+/* ==========================================================================
+   MODULE M'EXPRIMER + ENVOI DIRECT SMS AUX PARENTS
    ========================================================================== */
 const TALK_KEYWORDS=[
   {ic:'🔊',k:'Trop de bruit',
@@ -571,7 +1678,7 @@ function talkView(el){
 }
 
 /* ==========================================================================
-   MODULE 2 : DÉCOUVRIR LE MONDE & BONNES NOUVELLES
+   DÉCOUVRIR LE MONDE & BONNES NOUVELLES (MODE ENFANT)
    ========================================================================== */
 const ARTICLES=[
   {cat:'bonnes-nouvelles',ic:'🐢',t:'Les tortues marines reviennent en force',
@@ -583,53 +1690,32 @@ const ARTICLES=[
   {cat:'bonnes-nouvelles',ic:'🐋',t:'Les baleines à bosse sont sauvées',
     kid:'Autrefois très rares, les grandes baleines à bosse sont aujourd’hui beaucoup plus nombreuses et chantent à nouveau dans les océans.',
     teen:'Protégées depuis l’arrêt de la chasse commerciale, les baleines à bosse ont vu leur population passer de quelques milliers à plus de 80 000 individus.'},
-  {cat:'bonnes-nouvelles',ic:'☀️',t:'L’énergie du soleil grandit vite',
-    kid:'De plus en plus de maisons et d’écoles utilisent la lumière du soleil pour fabriquer une électricité propre qui respecte la planète.',
-    teen:'L’énergie solaire est devenue la source d’électricité la moins chère de l’histoire et connaît une croissance record chaque année.'},
   {cat:'confiance',ic:'🧠',t:'Ton cerveau est un super-explorateur',
     kid:'Voir et ressentir le monde différemment est une force : beaucoup de grands inventeurs, artistes et scientifiques pensaient autrement.',
     teen:'La neurodiversité est une richesse : la capacité à remarquer les détails, à se passionner profondément ou à penser hors du cadre est un atout précieux.'},
   {cat:'confiance',ic:'🌱',t:'Chaque petit pas compte',
     kid:'Tu n’as pas besoin de tout réussir du premier coup. Chaque essai fait grandir ton cerveau comme un muscle qui s’entraîne.',
     teen:'L’apprentissage n’est jamais une ligne droite. Chaque effort, même discret, renforce tes connexions neuronales et ta confiance en toi.'},
-  {cat:'confiance',ic:'🎧',t:'Écouter ses besoins est une qualité',
-    kid:'Dire quand il y a trop de bruit ou demander une pause montre que tu te connais bien. C’est très intelligent !',
-    teen:'Savoir identifier ses limites sensorielles ou émotionnelles et demander un ajustement est une véritable compétence d’autonomie.'},
-  {cat:'confiance',ic:'🤝',t:'La gentillesse change la journée',
-    kid:'Un simple sourire, partager un crayon ou dire un mot gentil rend les autres heureux et fait du bien à ton propre cœur.',
-    teen:'Les recherches en psychologie montrent que les petits gestes de bienveillance réduisent le stress aussi bien chez celui qui reçoit que chez celui qui donne.'},
   {cat:'nature',ic:'🐙',t:'Le poulpe a trois cœurs !',
     kid:'Le poulpe est un animal marin très malin : il a trois cœurs, neuf cerveaux et peut changer de couleur en une seconde pour se cacher.',
     teen:'Doté de trois cœurs et d’un système nerveux réparti dans ses bras, le poulpe est capable de résoudre des énigmes complexes et d’utiliser des outils.'},
-  {cat:'nature',ic:'🐝',t:'Les abeilles dansent pour se parler',
-    kid:'Quand une abeille trouve de belles fleurs, elle rentre à la ruche et fait une petite danse en rond pour montrer le chemin à ses amies.',
-    teen:'Les abeilles communiquent la direction et la distance exacte des sources de nectar grâce à une « danse frétillante » orientée par rapport au soleil.'},
-  {cat:'nature',ic:'🌲',t:'Les arbres s’entraident sous la terre',
-    kid:'Sous la terre, les racines des arbres sont reliées par de petits fils invisibles qui leur permettent de partager de l’eau et de la nourriture.',
-    teen:'Grâce aux réseaux mycorhiziens (champignons souterrains), les arbres d’une forêt échangent des nutriments et s’avertissent en cas d’attaque d’insectes.'},
   {cat:'science',ic:'🚀',t:'La Station Spatiale Internationale',
     kid:'Tout là-haut dans le ciel, des astronautes de plusieurs pays vivent et travaillent ensemble dans une grande maison qui tourne autour de la Terre.',
-    teen:'À 400 km d’altitude, l’ISS fait le tour de la Terre toutes les 90 minutes et prouve que la coopération scientifique internationale permet de grands exploits.'},
-  {cat:'science',ic:'🌈',t:'Comment naît un arc-en-ciel ?',
-    kid:'Quand un rayon de soleil traverse une goutte de pluie, la lumière blanche se sépare en sept magnifiques couleurs dans le ciel.',
-    teen:'Un arc-en-ciel apparaît lorsque la lumière solaire est réfractée puis réfléchie à l’intérieur des gouttes d’eau en suspension dans l’atmosphère.'},
-  {cat:'histoire',ic:'👩‍🚀',t:'Temple Grandin : penser en images',
-    kid:'Temple Grandin, une scientifique autiste, a utilisé sa façon unique de voir les choses en images pour inventer des fermes plus douces pour les animaux.',
-    teen:'Diagnostiquée autiste dans son enfance, Temple Grandin est devenue professeure d’université et pionnière mondiale du bien-être animal grâce à sa pensée visuelle.'}
+    teen:'À 400 km d’altitude, l’ISS fait le tour de la Terre toutes les 90 minutes et prouve que la coopération scientifique internationale permet de grands exploits.'}
 ];
 
 function discoverView(el){
-  const isTeen=(cfg.age==='11-14'||cfg.age==='15-18');
+  const isTeen=(cfg.age==='11-14'||cfg.age==='15-18'||cfg.horizonMode);
   let filter='all';
   const cats=[
     {id:'all',n:'🌍 Tout voir'},
     {id:'bonnes-nouvelles',n:'☀️ Bonnes nouvelles'},
     {id:'confiance',n:'💛 Confiance en soi'},
     {id:'nature',n:'🌿 Nature & Animaux'},
-    {id:'science',n:'🚀 Science & Génies'}
+    {id:'science',n:'🚀 Science'}
   ];
   const draw=()=>{
-    const list=filter==='all'?ARTICLES:ARTICLES.filter(a=>a.cat===filter||(filter==='science'&&a.cat==='histoire'));
+    const list=filter==='all'?ARTICLES:ARTICLES.filter(a=>a.cat===filter);
     el.innerHTML=`<div class="chips">${cats.map(c=>`<button class="chip ${filter===c.id?'sel':''}" data-c="${c.id}">${c.n}</button>`).join('')}</div>
       ${list.map((a,idx)=>{
         const body=isTeen?a.teen:a.kid;
@@ -650,22 +1736,28 @@ function discoverView(el){
 }
 
 /* ==========================================================================
-   MODULE 3 : MINI-JEUX ÉDUCATIFS
+   MINI-JEUX & ARCADE
    ========================================================================== */
 function gamesView(el){
   el.innerHTML=`<div class="grid">
-    <button class="mod" id="gStars"><span class="ic">🌠</span><b>Attrape les étoiles</b><small>Concentration et réflexes doux : touche les étoiles, évite les nuages</small></button>
-    <button class="mod" id="gMem"><span class="ic">🃏</span><b>Mémo des paires</b><small>Mémoire visuelle : retrouve les deux cartes identiques</small></button>
+    <button class="mod" id="gStars"><span class="ic">🌠</span><b>Attrape les étoiles</b><small>Concentration et réflexes</small></button>
+    <button class="mod" id="gMem"><span class="ic">🃏</span><b>Mémo des paires</b><small>Mémoire visuelle rapide</small></button>
+    <button class="mod" id="gTTT"><span class="ic">⭕</span><b>Morpion (Tic-Tac-Toe)</b><small>Stratégie contre l'ordinateur</small></button>
+    <button class="mod" id="gReflex"><span class="ic">⚡</span><b>Test de Réflexes</b><small>Chronomètre ta vitesse de réaction</small></button>
+    ${cfg.horizonMode?`<button class="mod" id="gSnake"><span class="ic">🐍</span><b>Snake Arcade</b><small>Dirige le serpent et mange les pommes</small></button>`:''}
   </div><div id="gStage"></div>`;
   tilt(el);
   $('#gStars').onclick=()=>startCatchGame($('#gStage'));
   $('#gMem').onclick=()=>startMemoryGame($('#gStage'));
+  $('#gTTT').onclick=()=>startTTTGame($('#gStage'));
+  $('#gReflex').onclick=()=>startReflexGame($('#gStage'));
+  if($('#gSnake')) $('#gSnake').onclick=()=>startSnakeGame($('#gStage'));
 }
 
 function startCatchGame(stage){
   clearInterval(gameLoopId);
   let score=0, active=true;
-  const speed=(cfg.age==='3-6'||cfg.anim===0)?1.8:(cfg.age==='15-18'?3.6:2.6);
+  const speed=(cfg.age==='3-6'||cfg.anim===0)?1.8:(cfg.age==='15-18'||cfg.horizonMode?3.8:2.6);
   stage.innerHTML=`<div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;font-weight:bold">
       <span>Score : <b id="cScore">0</b> / 10</span>
@@ -695,7 +1787,7 @@ function startCatchGame(stage){
         if(score>=10){
           active=false; clearInterval(gameLoopId);
           addStar(true);
-          stage.innerHTML=`<div class="panel"><div class="big hop">🎉</div><h3>Bravo ! Tu as attrapé 10 étoiles !</h3><button class="btn" id="cReplay">Rejouer</button></div>`;
+          stage.innerHTML=`<div class="panel"><div class="big hop">🎉</div><h3>Bravo ! 10 étoiles attrapées !</h3><button class="btn" id="cReplay">Rejouer</button></div>`;
           $('#cReplay').onclick=()=>startCatchGame(stage);
         }
       }else{
@@ -710,7 +1802,7 @@ function startCatchGame(stage){
       item.style.top=y+'%';
       if(y>105){clearInterval(fallStep);item.remove();}
     },35);
-  },950);
+  },900);
 }
 
 function startMemoryGame(stage){
@@ -724,7 +1816,7 @@ function startMemoryGame(stage){
     stage.innerHTML=`<div class="panel">
       <p style="margin:0 0 8px"><b>Retrouve toutes les paires !</b></p>
       <div class="mem-grid">
-        ${deck.map((c,i)=>`<button class="mem-card ${c.open?'open':''} ${c.matched?'matched':''}" data-i="${i}" aria-label="Carte ${i+1}">${c.open||c.matched?c.ic:'❓'}</button>`).join('')}
+        ${deck.map((c,i)=>`<button class="mem-card ${c.open?'open':''} ${c.matched?'matched':''}" data-i="${i}">${c.open||c.matched?c.ic:'❓'}</button>`).join('')}
       </div>
     </div>`;
     stage.querySelectorAll('.mem-card').forEach(b=>b.onclick=()=>{
@@ -744,7 +1836,7 @@ function startMemoryGame(stage){
             },400);
           }
         }else{
-          setTimeout(()=>{a.open=c2.open=false;flipped=[];lock=false;render();},850);
+          setTimeout(()=>{a.open=c2.open=false;flipped=[];lock=false;render();},800);
         }
       }
     });
@@ -752,8 +1844,116 @@ function startMemoryGame(stage){
   render();
 }
 
+function startTTTGame(stage){
+  clearInterval(gameLoopId);
+  let board=Array(9).fill(''), over=false, status='À toi de jouer (❌)';
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const check=b=>{
+    for(const [a,c,d] of wins) if(b[a]&&b[a]===b[c]&&b[a]===b[d]) return b[a];
+    return b.includes('')?null:'tie';
+  };
+  const render=()=>{
+    stage.innerHTML=`<div class="panel">
+      <p><b>${status}</b></p>
+      <div class="ttt-grid">${board.map((v,i)=>`<button class="ttt-cell" data-i="${i}">${v}</button>`).join('')}</div>
+      <button class="btn sm alt" id="tttReset">Nouvelle partie</button>
+    </div>`;
+    $('#tttReset').onclick=()=>startTTTGame(stage);
+    stage.querySelectorAll('.ttt-cell').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i;
+      if(over||board[i])return;
+      board[i]='❌';
+      let res=check(board);
+      if(!res){
+        const empty=board.map((v,idx)=>v===''?idx:-1).filter(x=>x>=0);
+        if(empty.length) board[rnd(empty)]='⭕';
+        res=check(board);
+      }
+      if(res){
+        over=true;
+        if(res==='❌'){status='Victoire ! 🎉';addStar(true);}
+        else if(res==='⭕') status='L’ordinateur a gagné !';
+        else status='Match nul !';
+      }
+      render();
+    });
+  };
+  render();
+}
+
+function startReflexGame(stage){
+  clearInterval(gameLoopId);
+  let state='wait', startTime=0, tOut;
+  const render=(bg,msg)=>{
+    stage.innerHTML=`<div class="panel" id="refBox" style="background:${bg};color:#1d2f36;min-height:220px;display:grid;place-items:center;cursor:pointer">
+      <h3>${msg}</h3>
+    </div>`;
+    $('#refBox').onpointerdown=()=>{
+      if(state==='wait'){
+        state='ready';
+        render('#fef08a','Attends que l’écran devienne VERT...');
+        tOut=setTimeout(()=>{
+          state='go';
+          startTime=performance.now();
+          render('#86efac','CLIQUE MAINTENANT ! ⚡');
+        },1200+Math.random()*2500);
+      }else if(state==='ready'){
+        clearTimeout(tOut); state='wait';
+        render('#fecaca','Trop tôt ! Clique pour recommencer.');
+      }else if(state==='go'){
+        const ms=Math.round(performance.now()-startTime);
+        state='wait';
+        addStar(false);
+        render('#e0f2fe',`Temps de réaction : ${ms} ms ! 🚀 (Clique pour rejouer)`);
+      }
+    };
+  };
+  render('#e0f2fe','Clique ici pour tester tes réflexes ⚡');
+}
+
+function startSnakeGame(stage){
+  clearInterval(gameLoopId);
+  const size=15;
+  let snake=[{x:7,y:7}], dir={x:1,y:0}, food={x:11,y:7}, score=0;
+  stage.innerHTML=`<div class="panel">
+    <p><b>Snake Arcade — Score : <span id="snScore">0</span></b></p>
+    <canvas id="snCanvas" width="300" height="300" style="background:#0f172a;border-radius:16px;border:3px solid var(--teal)"></canvas>
+    <div style="margin-top:10px">
+      <button class="btn sm alt" data-dir="0,-1">⬆️</button><br>
+      <button class="btn sm alt" data-dir="-1,0">⬅️</button>
+      <button class="btn sm alt" data-dir="0,1">⬇️</button>
+      <button class="btn sm alt" data-dir="1,0">➡️</button>
+    </div>
+  </div>`;
+  const ctx=$('#snCanvas').getContext('2d');
+  stage.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{
+    const [dx,dy]=b.dataset.dir.split(',').map(Number);
+    if(dx!==-dir.x||dy!==-dir.y) dir={x:dx,y:dy};
+  });
+  gameLoopId=setInterval(()=>{
+    if(!$('#snCanvas')){clearInterval(gameLoopId);return;}
+    const head={x:(snake[0].x+dir.x+size)%size, y:(snake[0].y+dir.y+size)%size};
+    if(snake.some(s=>s.x===head.x&&s.y===head.y)){
+      clearInterval(gameLoopId);
+      stage.innerHTML=`<div class="panel"><h3>Partie terminée ! Score : ${score}</h3><button class="btn" id="snRe">Rejouer</button></div>`;
+      $('#snRe').onclick=()=>startSnakeGame(stage);
+      return;
+    }
+    snake.unshift(head);
+    if(head.x===food.x&&head.y===food.y){
+      score++; $('#snScore').textContent=score; chime();
+      if(score%5===0) addStar(true);
+      food={x:Math.floor(Math.random()*size),y:Math.floor(Math.random()*size)};
+    }else snake.pop();
+
+    ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,300,300);
+    ctx.fillStyle='#ef4444'; ctx.fillRect(food.x*20+2,food.y*20+2,16,16);
+    ctx.fillStyle='#38bdf8'; snake.forEach(s=>ctx.fillRect(s.x*20+1,s.y*20+1,18,18));
+  },180);
+}
+
 /* ==========================================================================
-   MODULES ÉDUCATIFS (Quiz anti-répétition)
+   MODULES ÉDUCATIFS (Quiz)
    ========================================================================== */
 function quiz(el,gen){
   const q=gen();
@@ -840,7 +2040,7 @@ const genShapes=()=>{
 };
 
 /* ==========================================================================
-   MODULE 4 : PLANNING VISUEL
+   PLANNING VISUEL
    ========================================================================== */
 const QUICK_STEPS=[
   ['🪥','Se brosser les dents'],['👕',"S'habiller"],['🥣','Petit-déjeuner'],['🍽️','Manger'],
@@ -872,8 +2072,8 @@ function planView(el){
           ${s.h?`<span class="tm">${esc(s.h)}</span>`:''}
         </button>`).join('')+`</div>
       <details class="panel" style="text-align:left">
-        <summary style="font-weight:bold;cursor:pointer">⚙️ Adulte : personnaliser l’emploi du temps</summary>
-        <p style="margin-top:14px"><b>1. Charger un modèle de journée :</b></p>
+        <summary style="font-weight:bold;cursor:pointer">⚙️ Personnaliser l’emploi du temps</summary>
+        <p style="margin-top:14px"><b>1. Charger un modèle :</b></p>
         <div>
           <button class="btn sm alt" data-pr="ecole">🏫 Journée d'école</button>
           <button class="btn sm alt" data-pr="matin">☀️ Routine matin</button>
@@ -889,7 +2089,7 @@ function planView(el){
           <input id="ph" type="time" aria-label="Heure optionnelle">
           <button class="btn" id="pa" style="margin:0">Ajouter</button>
         </p>
-        <p style="margin-top:14px"><b>4. Réorganiser ou effacer les étapes :</b></p>
+        <p style="margin-top:14px"><b>4. Réorganiser ou effacer :</b></p>
         <div>${planData.map((s,k)=>`<div style="display:flex;align-items:center;gap:6px;margin:4px 0;background:var(--bg1);padding:6px 10px;border-radius:10px">
           <span>${s.e} ${esc(s.t)} ${s.h?`<small>(${esc(s.h)})</small>`:''}</span>
           <span style="margin-left:auto">
@@ -922,7 +2122,7 @@ function planView(el){
 }
 
 /* ==========================================================================
-   AUTRES MODULES (Émotions, Minuteur, Coin calme)
+   ÉMOTIONS, MINUTEUR, COIN CALME
    ========================================================================== */
 const EMO=[
   ['😊','Content','Je peux sourire et le dire à quelqu’un.'],
@@ -966,34 +2166,64 @@ function calmView(el){
 
 const MODS=[
  {id:'plan',ic:'🗓️',t:'Mon planning',d:'Voir ce qui se passe maintenant et ensuite',f:planView},
- {id:'talk',ic:'💬',t:"M'exprimer",d:'Transformer des mots-clés ou envoyer un SMS aux parents',f:talkView},
+ {id:'talk',ic:'💬',t:"M'exprimer",d:'Mots-clés ou SMS rapide aux parents',f:talkView},
+ {id:'draw',ic:'🎨',t:'Dessiner',d:'Toile de dessin libre et couleurs',f:drawView},
+ {id:'music',ic:'🎹',t:'Musique',d:'Piano, xylophone et batterie réalistes',f:musicView},
+ {id:'write',ic:'✍️',t:'Écrire',d:'Cahier d’écriture avec lecture vocale',f:writeView},
  {id:'emo',ic:'😊',t:'Mes émotions',d:'Dire comment je me sens',f:emoView},
  {id:'discover',ic:'🌍',t:'Découvrir le monde',d:'Bonnes nouvelles et confiance en soi',f:discoverView},
- {id:'games',ic:'🎮',t:'Mini-jeux',d:'Concentration, réflexes doux et mémoire',f:gamesView},
+ {id:'games',ic:'🎮',t:'Mini-jeux',d:'Concentration, réflexes et mémoire',f:gamesView},
  {id:'count',ic:'🔢',t:'Compter',d:'Maths : dénombrer les objets',f:el=>quiz(el,genCount)},
  {id:'read',ic:'📖',t:'Lire',d:'Lecture : associer image et mot',f:el=>quiz(el,genRead)},
- {id:'shapes',ic:'🎨',t:'Formes & Couleurs',d:'Reconnaître les formes et couleurs',f:el=>quiz(el,genShapes)},
+ {id:'shapes',ic:'🔷',t:'Formes & Couleurs',d:'Reconnaître les formes et couleurs',f:el=>quiz(el,genShapes)},
  {id:'timer',ic:'⏳',t:'Minuteur',d:'Voir le temps qui passe',f:timerView},
  {id:'calm',ic:'🌿',t:'Coin calme',d:'Respirer et se reposer',f:calmView}
 ];
+
+function getHorizonMods(){
+  const base=[
+    {id:'passions',ic:'🏛️',t:'Passions & Savoirs',d:'Aviation, auto, gastronomie, horlogerie, espace...',f:passionsView},
+    {id:'friends',ic:'🤝',t:'Cercle d’Amis',d:'Ajouter des amis et partager ses découvertes',f:friendsView},
+    {id:'achievements',ic:'🏆',t:'Succès & Trophées',d:'Débloquer des thèmes et modes cachés',f:achievementsView},
+    {id:'coach',ic:'🧭',t:'Compagnon d’écoute',d:'Échanger, vider son sac et prendre du recul',f:coachView},
+    {id:'games',ic:'🕹️',t:'Arcade & Jeux',d:'Snake, Morpion, Réflexes, Mémo et Étoiles',f:gamesView},
+    {id:'music',ic:'🎹',t:'Studio Musique',d:'Piano acoustique, xylophone et batterie',f:musicView},
+    {id:'draw',ic:'🎨',t:'Atelier Dessin',d:'Croquis libre et palette numérique',f:drawView},
+    {id:'write',ic:'✍️',t:'Journal & Notes',d:'Écrire librement ses idées',f:writeView},
+    {id:'timer',ic:'⏱️',t:'Minuteur Focus',d:'Gestion du temps et concentration',f:timerView},
+    {id:'calm',ic:'🌬️',t:'Respiration',d:'Cohérence cardiaque et détente',f:calmView}
+  ];
+  if(hasAch('encyclopedia_8')){
+    base.splice(1,0,{id:'radar',ic:'📡',t:'Radar & Vol (Débloqué)',d:'Tableau de bord aéronautique & heure Zulu',f:radarSimView});
+  }
+  return base;
+}
 
 function show(id){
   if(!currentEmail){renderAuthScreen();return;}
   clearInterval(timerId);clearInterval(breathId);clearInterval(gameLoopId);
   const app=$('#app');
+  const activeList=cfg.horizonMode?getHorizonMods():MODS.filter(m=>cfg.mods.includes(m.id));
+
   if(!id){
     const name=cfg.childName?` ${esc(cfg.childName)}`:'';
-    const greet=`Bienvenue${name}, comment vas-tu aujourd'hui ?`;
+    const greet=cfg.horizonMode
+      ? `Espace Horizon${name} — Explore tes passions et partage tes savoirs`
+      : `Bienvenue${name}, comment vas-tu aujourd'hui ?`;
     app.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
       <h2 class="tx" style="margin:0;font-size:1.25em">${greet}</h2>
-      <button class="spk" id="greetSpk" aria-label="Écouter l'accueil">🔊</button>
+      <div style="display:flex;gap:6px">
+        ${cfg.horizonMode?`<button class="btn sm alt" id="exitHorizon">↩️ Mode Pas à Pas</button>`:''}
+        <button class="spk" id="greetSpk" aria-label="Écouter l'accueil">🔊</button>
+      </div>
     </div>
-    <div class="grid">${MODS.filter(m=>cfg.mods.includes(m.id)).map(m=>`<button class="mod" data-id="${m.id}" aria-label="${m.t}"><span class="ic" aria-hidden="true">${m.ic}</span><b class="tx">${m.t}</b><small class="tx">${m.d}</small></button>`).join('')}</div>`;
+    <div class="grid">${activeList.map(m=>`<button class="mod" data-id="${m.id}" aria-label="${m.t}"><span class="ic" aria-hidden="true">${m.ic}</span><b class="tx">${m.t}</b><small class="tx">${m.d}</small></button>`).join('')}</div>`;
+    if($('#exitHorizon')) $('#exitHorizon').onclick=()=>{cfg.horizonMode=false;apply();show();};
     $('#greetSpk').onclick=()=>speak(greet.replace(/&[^;]+;/g,''));
     app.querySelectorAll('.mod').forEach(b=>b.onclick=()=>show(b.dataset.id));
     tilt(app);return;
   }
-  const m=MODS.find(x=>x.id===id);
+  const m=activeList.find(x=>x.id===id)||MODS.find(x=>x.id===id);
   app.innerHTML=`<button class="btn alt" id="bk" aria-label="Retour">←<span class="tx"> Retour</span></button><h2>${m.ic} <span class="tx">${m.t}</span></h2><div id="mod"></div>`;
   $('#bk').onclick=()=>{if('speechSynthesis' in window)window.speechSynthesis.cancel();show()};
   m.f($('#mod'));
@@ -1029,6 +2259,14 @@ function parents(){
   <p class="note">👤 Compte actif : <b>${esc(currentEmail)}</b> (Sauvegarde automatique activée)<br>
   ⭐ Étoiles du jour : <b>${daily.stars}</b> | Total cumulé : <b>${totalStars}</b></p>
 
+  <h3>🎨 Thème & Arrière-plan</h3>
+  <div class="pf">
+    ${KID_THEMES.map(t=>`<button class="theme-swatch ${(cfg.kidTheme||'ocean')===t.id?'active':''}" data-pkt="${t.id}">
+      <div style="height:22px;border-radius:6px;background:linear-gradient(135deg,${t.c1},${t.c2});margin-bottom:4px"></div>
+      <b>${t.n}</b>
+    </button>`).join('')}
+  </div>
+
   <h3>📱 Contacts parents (pour l'envoi direct de SMS)</h3>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
     <label>Nom Contact 1 <input id="p1n" value="${esc(cfg.parent1Name||'Maman')}" placeholder="Ex : Maman"></label>
@@ -1044,7 +2282,7 @@ function parents(){
   <div class="pf">${Object.entries(PROF).map(([k,v])=>`<button class="pfb ${cfg.p===k?'on':''}" data-k="${k}"><b>${v.n}</b><small>${v.d}</small></button>`).join('')}</div>
 
   <h3>👶 Personnalisation & Sécurité</h3>
-  <label>Prénom de l'enfant / ado <input id="fc" placeholder="Ex : Léo" value="${esc(cfg.childName||'')}" maxlength="20"></label>
+  <label>Prénom <input id="fc" placeholder="Ex : Léo" value="${esc(cfg.childName||'')}" maxlength="20"></label>
   <label>Code PIN parent à 4 chiffres (vide = calcul mental) <input id="fp" inputmode="numeric" maxlength="4" placeholder="Ex : 1234" value="${esc(cfg.pin||'')}"></label>
 
   <h3>🔊 Voix et sons</h3>
@@ -1056,9 +2294,9 @@ function parents(){
     <option value="1.05">Dynamique</option>
   </select></label>
   <button class="btn sm alt" id="vtest">🔊 Tester la voix maintenant</button>
-  ${ck('sound','Petits sons doux harmoniques (marimba)')}
+  ${ck('sound','Sons des instruments et récompenses')}
 
-  <h3>🎨 Affichage et rythme</h3>
+  <h3>✨ Affichage et rythme</h3>
   <label>Animations et effets 3D <select id="fa"><option value="0">Aucun mouvement</option><option value="1">Doux</option><option value="2">Riches (couleurs vives, feux d'artifice)</option></select></label>
   <label>Affichage <select id="fl"><option value="pic">Pictogrammes seuls</option><option value="both">Pictogrammes + mots</option><option value="text">Mots en priorité</option></select></label>
   <label>Pause conseillée <select id="fb"><option value="0">Jamais</option><option value="10">Toutes les 10 min</option><option value="15">Toutes les 15 min</option><option value="20">Toutes les 20 min</option></select></label>
@@ -1081,6 +2319,7 @@ function parents(){
   </div>`);
 
   $('#fa').value=cfg.anim;$('#fl').value=cfg.label;$('#fb').value=cfg.brk;$('#fn').value=cfg.maxN||10;$('#fr').value=cfg.voiceRate||0.92;
+  document.querySelectorAll('[data-pkt]').forEach(b=>b.onclick=()=>{cfg.kidTheme=b.dataset.pkt;apply();parents()});
   document.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>{Object.assign(cfg,AGES[b.dataset.age].c,{age:b.dataset.age});apply();parents()});
   document.querySelectorAll('.pfb[data-k]').forEach(b=>b.onclick=()=>{Object.assign(cfg,PROF[b.dataset.k].c,{p:b.dataset.k});apply();parents()});
   $('#p1n').oninput=e=>{cfg.parent1Name=e.target.value.trim();apply()};
@@ -1111,7 +2350,7 @@ function takeBreak(){modal(`<h2>🌿 Pause</h2><p>C’est l’heure de se repose
   $('#bc').onclick=()=>{$('#dlg').close();apply()};$('#bg').onclick=()=>{$('#dlg').close();apply();show('calm')}}
 
 $('#par').onclick=gate;
-$('#todayDate').textContent=formatFrenchDate();
+updateDateTimeClock();
 $('#stars').textContent=daily.stars;
 if(currentEmail){apply();show();}else{renderAuthScreen();}
 </script>
