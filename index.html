@@ -146,6 +146,11 @@ const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])
 const ALL=['plan','talk','emo','discover','games','count','read','shapes','timer','calm'];
 const ALL_CATS=['animaux','nourriture','maison','ecole','nature','transports'];
 
+/* Nettoyage d'éventuels anciens Service Workers en cache */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister())).catch(()=>{});
+}
+
 /* ---------- Gestion de la date ---------- */
 function getTodayKey(){
   const d=new Date();
