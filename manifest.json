@@ -1,0 +1,16 @@
+{
+  "name": "Pas à Pas",
+  "short_name": "Pas à Pas",
+  "start_url": "/Pas-a-pas/",
+  "scope": "/Pas-a-pas/",
+  "display": "standalone",
+  "background_color": "#DDEBF3",
+  "theme_color": "#1F6F78",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
