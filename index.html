@@ -176,15 +176,29 @@ body[data-mode=horizon] .chip.sel{color:#0f172a;font-weight:bold}
 /* Carte Communication */
 .speech-card{background:linear-gradient(135deg,#fff,var(--teal2));border:4px solid var(--teal);border-radius:24px;padding:22px;margin:16px 0;font-size:1.22em;font-weight:bold;color:var(--teal-d);box-shadow:0 10px 24px rgba(31,111,120,.18)}
 
-/* Mini-jeux */
+/* Mini-jeux détaillés */
 .game-area{position:relative;width:100%;height:340px;background:linear-gradient(180deg,#e0f2fe,#f8fafc);border:3px solid var(--teal2);border-radius:22px;overflow:hidden;touch-action:none;margin-top:12px;user-select:none}
 .fall{position:absolute;font-size:2.4rem;cursor:pointer;padding:8px;transform:translate(-50%,-50%)}
-.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:16px auto}
-.mem-card{aspect-ratio:1;background:var(--teal);color:#fff;border:3px solid var(--teal-d);border-radius:16px;font-size:2rem;display:grid;place-items:center;box-shadow:0 5px 0 var(--teal-d)}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px;margin:16px auto}
+.mem-card{aspect-ratio:1;background:var(--teal);color:#fff;border:3px solid var(--teal-d);border-radius:16px;font-size:1.9rem;display:grid;place-items:center;box-shadow:0 5px 0 var(--teal-d);transition:transform .15s}
 .mem-card.open,.mem-card.matched{background:#fff;color:#1d2f36;border-color:var(--teal2);box-shadow:0 3px 0 var(--teal2)}
 .mem-card.matched{border-color:var(--ok);background:#f0fdf4}
 .ttt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:16px auto}
 .ttt-cell{aspect-ratio:1;background:#fff;color:#1d2f36;border:3px solid var(--teal2);border-radius:16px;font-size:2.4rem;font-weight:bold;display:grid;place-items:center}
+.simon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:320px;margin:18px auto}
+.simon-pad{aspect-ratio:1;border-radius:24px;border:4px solid rgba(255,255,255,.35);opacity:.65;transition:transform .1s,opacity .15s,filter .15s;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.simon-pad.lit{opacity:1;transform:scale(1.05);filter:brightness(1.3);box-shadow:0 0 24px rgba(255,255,255,.7)}
+.flight-canvas{display:block;width:100%;height:320px;background:linear-gradient(180deg,#0284c7,#38bdf8 70%,#bae6fd);border-radius:18px;border:3px solid var(--teal2);touch-action:none;cursor:pointer;margin-top:10px}
+
+/* Réseau Social */
+.social-post{background:var(--card);border:2px solid var(--teal2);border-radius:20px;padding:16px;margin:12px 0;text-align:left;box-shadow:0 5px 0 var(--teal2)}
+.avatar-badge{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;font-weight:bold;display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;flex-shrink:0}
+body[data-mode=horizon] .avatar-badge{color:#0f172a}
+.react-btn{background:rgba(0,0,0,.05);border:1px solid var(--teal2);border-radius:99px;padding:5px 11px;font-size:.85em;display:inline-flex;align-items:center;gap:4px;margin-right:5px}
+body[data-mode=horizon] .react-btn{background:rgba(255,255,255,.07)}
+.react-btn.active{background:var(--teal2);border-color:var(--teal);font-weight:bold}
+.comment-box{background:rgba(0,0,0,.035);border-radius:12px;padding:10px;margin-top:10px;font-size:.88em}
+body[data-mode=horizon] .comment-box{background:rgba(15,23,42,.5)}
 
 /* Atelier Dessin */
 .draw-wrap{background:#fff;border:3px solid var(--teal2);border-radius:20px;overflow:hidden;touch-action:none;margin:12px auto;max-width:100%}
@@ -266,30 +280,23 @@ const $=s=>document.querySelector(s);
 
 /* ---------- BOUCLIER ANTI-ZOOM DÉFINITIF (iOS & ANDROID) ---------- */
 (function lockMobileZoom(){
-  // 1. Bloque le pincement Safari iOS (gesturestart / gesturechange / gestureend)
   ['gesturestart','gesturechange','gestureend'].forEach(ev=>{
     document.addEventListener(ev, e=>e.preventDefault(), {passive:false});
   });
-
-  // 2. Bloque tout mouvement multi-doigts (pinch-to-zoom)
   document.addEventListener('touchmove', e=>{
     if(e.touches && e.touches.length > 1) e.preventDefault();
   }, {passive:false});
-
-  // 3. Bloque le zoom double-tap rapide (notamment les 5 taps rapides sur le titre)
   let lastTouchEnd = 0;
   document.addEventListener('touchend', e=>{
     const now = Date.now();
     if(now - lastTouchEnd <= 320){
-      if(!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){
+      if(!['INPUT','TEXTAREA','SELECT','CANVAS'].includes(e.target.tagName)){
         e.preventDefault();
         e.target.click?.();
       }
     }
     lastTouchEnd = now;
   }, {passive:false});
-
-  // 4. Bloque le zoom clavier / molette Ctrl+Molette
   document.addEventListener('wheel', e=>{
     if(e.ctrlKey) e.preventDefault();
   }, {passive:false});
@@ -421,12 +428,10 @@ const DEF={
 };
 
 /* ---------- Presets Planning & Sac ---------- */
-const PLAN_ICONS=['🎒','📖','🔢','🎨','⚽','🎵','🍽️','🚌','🧼','😴','🔬','🧩','🏊','🪥','👕','🥣','🗣️','🧠','🛝','📺','📚','🧸','🚿','🌙','👟','🏠','🥪','🍎','🎧','🚶'];
 const PLAN_PRESETS={
   ecole:[['🎒',"Arriver à l'école",'08:30'],['📖','Lecture','09:00'],['🍎','Récréation','10:15'],['🔢','Maths','10:45'],['🍽️','Cantine','12:00'],['🎨','Arts / Jeux','14:00'],['🏠','Retour maison','16:30']],
   matin:[['☀️','Se réveiller','07:30'],['🥣','Petit-déjeuner','07:45'],['🪥','Se brosser les dents','08:00'],['👕',"S'habiller",'08:10'],['👟','Mettre ses chaussures','08:20'],['🎒','Prendre son sac','08:25']],
-  soir:[['🍽️','Dîner','19:00'],['🚿','Douche / Bain','19:30'],['🪥','Se brosser les dents','19:50'],['🧸','Temps calme','20:00'],['📚','Histoire du soir','20:15'],['🌙','Dormir','20:30']],
-  weekend:[['🥣','Petit-déjeuner','08:30'],['🧩','Jeux calmes','09:30'],['🛝','Sortie / Parc','10:30'],['🍽️','Déjeuner','12:15'],['😴','Repos / Temps calme','13:30'],['🎨','Activité créative','15:00']]
+  soir:[['🍽️','Dîner','19:00'],['🚿','Douche / Bain','19:30'],['🪥','Se brosser les dents','19:50'],['🧸','Temps calme','20:00'],['📚','Histoire du soir','20:15'],['🌙','Dormir','20:30']]
 };
 
 const BAG_PRESETS={
@@ -434,6 +439,42 @@ const BAG_PRESETS={
   sport:[['👟','Baskets propres',0],['👕','Tenue de sport',0],['💧','Gourde d’eau',0],['🧖','Petite serviette',0]],
   sortie:[['🧸','Objet rassurant / Doudou',0],['🎧','Casque / Écouteurs',0],['💧','Gourde',0],['🕶️','Lunettes de soleil / Casquette',0]]
 };
+
+const DEFAULT_SOCIAL_POSTS=[
+  {
+    id:'seed_1',
+    author:'Capt. Léa (Pilote A320)',
+    tag:'✈️ Aviation',
+    date:'Aujourd’hui • 09:42',
+    title:'Approche ILS par vent traversier à Orly',
+    text:'Vent de travers 24 kt en rafales ce matin sur LFPO. La stabilisation à 1 000 ft sol reste la règle d’or pour un atterrissage souple !',
+    reactions:{'🔥':14,'👏':9,'💡':6,'❤️':11},
+    userReacted:{},
+    comments:[{author:'Marc_Aero',text:'Toujours impressionnant de gérer le décrabage au dernier moment !'}]
+  },
+  {
+    id:'seed_2',
+    author:'Thomas • Atelier 3D',
+    tag:'🧊 Conception 3D',
+    date:'Hier • 18:15',
+    title:'Rendu PBR d’un chronographe mécanique',
+    text:'J’ai passé 3 heures à affiner la carte Roughness du verre saphir et les reflets brossés du boîtier titane dans Blender. Le résultat est ultra propre.',
+    reactions:{'🔥':21,'👏':15,'💡':8,'❤️':17},
+    userReacted:{},
+    comments:[{author:'Hugo_Design',text:'L’éclairage trois points fait toute la différence sur le métal !'}]
+  },
+  {
+    id:'seed_3',
+    author:'Clara • Stratégie & Focus',
+    tag:'🧠 Bien-être',
+    date:'Hier • 14:20',
+    title:'Technique Pomodoro + Bruit Brun',
+    text:'25 minutes de concentration pure avec le bruit brun du studio audio, suivies de 5 minutes de respiration : zéro surcharge cognitive.',
+    reactions:{'🔥':12,'👏':18,'💡':14,'❤️':25},
+    userReacted:{},
+    comments:[]
+  }
+];
 
 /* ---------- Base de données locale & Sauvegarde Auto ---------- */
 let currentEmail=store.get('activeAccountEmail','');
@@ -450,7 +491,8 @@ let horizonData={
   friendCode:'',friends:[],feed:[],readPassions:[],customPassions:[],
   achievements:[],easterFound:[],courses:[],
   trading:{cash:10000,portfolio:{},history:[]},
-  completedLessons:[],spoons:12
+  completedLessons:[],spoons:12,
+  gameRecords:{flight:0,simon:0,stars:0,tttWins:0}
 };
 
 function logChildEvent(type, detail){
@@ -483,7 +525,7 @@ function loadAccountData(email){
     horizonData={
       friendCode:saved.horizon?.friendCode||makeFriendCode(cfg.childName,key),
       friends:saved.horizon?.friends||[],
-      feed:saved.horizon?.feed||[],
+      feed:saved.horizon?.feed?.length?saved.horizon.feed:JSON.parse(JSON.stringify(DEFAULT_SOCIAL_POSTS)),
       readPassions:saved.horizon?.readPassions||[],
       customPassions:saved.horizon?.customPassions||[],
       achievements:saved.horizon?.achievements||[],
@@ -491,7 +533,8 @@ function loadAccountData(email){
       courses:saved.horizon?.courses||[],
       trading:saved.horizon?.trading||{cash:10000,portfolio:{},history:[]},
       completedLessons:saved.horizon?.completedLessons||[],
-      spoons:saved.horizon?.spoons??12
+      spoons:saved.horizon?.spoons??12,
+      gameRecords:saved.horizon?.gameRecords||{flight:0,simon:0,stars:0,tttWins:0}
     };
   }else{
     cfg={...DEF,email:key};
@@ -500,7 +543,13 @@ function loadAccountData(email){
     planData=PLAN_PRESETS.ecole.map(([e,t,h])=>({e,t,h,d:0}));
     bagData={list:BAG_PRESETS.ecole.map(([e,t,d])=>({e,t,d})),mode:'ecole'};
     batteryLevel=0;logsData=[];notesData=[];
-    horizonData={friendCode:makeFriendCode('',key),friends:[],feed:[],readPassions:[],customPassions:[],achievements:[],easterFound:[],courses:[],trading:{cash:10000,portfolio:{},history:[]},completedLessons:[],spoons:12};
+    horizonData={
+      friendCode:makeFriendCode('',key),friends:[],
+      feed:JSON.parse(JSON.stringify(DEFAULT_SOCIAL_POSTS)),
+      readPassions:[],customPassions:[],achievements:[],easterFound:[],courses:[],
+      trading:{cash:10000,portfolio:{},history:[]},completedLessons:[],spoons:12,
+      gameRecords:{flight:0,simon:0,stars:0,tttWins:0}
+    };
   }
   const todayStr=getTodayKey();
   if(daily.date!==todayStr){
@@ -543,7 +592,7 @@ function apply(){
 }
 
 /* ==========================================================================
-   SUCCÈS & EASTER EGGS (MODE ADULTE)
+   SUCCÈS & EASTER EGGS
    ========================================================================== */
 const ACHIEVEMENTS_LIST=[
   {id:'first_flight',ic:'🛫',t:'Premier Décollage',d:'Accéder à l’Espace Horizon pour la première fois.',reward:'Badge Explorateur'},
@@ -552,7 +601,8 @@ const ACHIEVEMENTS_LIST=[
   {id:'trader_pro',ic:'📈',t:'Stratège des Marchés',d:'Réaliser une transaction gagnante dans le Trading Simulator.',reward:'Badge Analyste Financier'},
   {id:'closer_biz',ic:'💼',t:'Négociateur Élite',d:'Réussir un closing de vente dans le module Business.',reward:'Badge Entrepreneur'},
   {id:'scholar_ai',ic:'🎓',t:'Maître des Révisions',d:'Générer et réviser un jeu de flashcards depuis un cours.',reward:'Badge Mémoire Active'},
-  {id:'social_share',ic:'🤝',t:'Passeur de Savoirs',d:'Ajouter un ami ou partager une connaissance.',reward:'Statut Ambassadeur'},
+  {id:'social_share',ic:'🤝',t:'Passeur de Savoirs',d:'Publier, commenter ou ajouter un ami sur le réseau social.',reward:'Statut Ambassadeur'},
+  {id:'ace_pilot',ic:'🛩️',t:'As du Pilotage',d:'Atteindre un score de 100 pts dans Vol & Radar ou Niveau 6 au Simon.',reward:'Badge Commandeur'},
   {id:'insta_vip',ic:'📸',t:'Connexion Créateur',d:'Découvrir l’Easter Egg Instagram @raph_k27.',reward:'Accès VIP Créateur'},
   {id:'easter_hunter',ic:'🕵️',t:'Chasseur de Secrets',d:'Trouver au moins 2 Easter Eggs cachés dans Horizon.',reward:'Débloque le thème 🛩️ Cockpit Radar'}
 ];
@@ -585,13 +635,13 @@ function openInstaEasterEgg(){
 
 function openTransponderEasterEgg(){
   recordEasterEgg('squawk_7700');
-  modal(`<h2>📡 Code Transpondeur 7700 • Alerte Cockpit</h2><div style="text-align:center;padding:10px"><div style="font-size:3.2rem">🛫📟</div><p><b>Fréquence d'urgence aéronautique détectée !</b></p><p style="font-size:.92em">En aviation civile, afficher <b>7700</b> sur le transpondeur signale immédiatement une urgence générale aux contrôleurs aériens radar (7600 = panne radio, 7500 = détournement).</p><button class="btn" id="closeSq">Bien reçu, Tour de Contrôle</button></div>`);
+  modal(`<h2>📡 Code Transpondeur 7700 • Alerte Cockpit</h2><div style="text-align:center;padding:10px"><div style="font-size:3.2rem">🛫📟</div><p><b>Fréquence d'urgence aéronautique détectée !</b></p><p style="font-size:.92em">En aviation civile, afficher <b>7700</b> sur le transpondeur signale immédiatement une urgence générale aux contrôleurs aériens radar.</p><button class="btn" id="closeSq">Bien reçu, Tour de Contrôle</button></div>`);
   $('#closeSq').onclick=()=>$('#dlg').close();
 }
 
 function openChronoEasterEgg(){
   recordEasterEgg('chrono_gmt');
-  modal(`<h2>⏱️ Heure Zulu (UTC) & Navigation</h2><div style="text-align:center;padding:10px"><div style="font-size:3.2rem">🧭⌚</div><p><b>Le saviez-vous ?</b></p><p style="font-size:.92em">Dans le monde entier, tous les pilotes et contrôleurs aériens utilisent exclusivement l'<b>heure UTC (heure Zulu)</b> afin d'éviter toute confusion liée aux fuseaux horaires.</p><button class="btn" id="closeCh">Compris !</button></div>`);
+  modal(`<h2>⏱️ Heure Zulu (UTC) & Navigation</h2><div style="text-align:center;padding:10px"><div style="font-size:3.2rem">🧭⌚</div><p><b>Le saviez-vous ?</b></p><p style="font-size:.92em">Dans le monde entier, tous les pilotes et contrôleurs aériens utilisent exclusivement l'<b>heure UTC (heure Zulu)</b>.</p><button class="btn" id="closeCh">Compris !</button></div>`);
   $('#closeCh').onclick=()=>$('#dlg').close();
 }
 
@@ -601,7 +651,7 @@ let clockTapCount=0, clockTapTimer;
 $('#todayDate').onclick=()=>{if(!cfg.horizonMode)return;clockTapCount++;clearTimeout(clockTapTimer);clockTapTimer=setTimeout(()=>{clockTapCount=0;},1500);if(clockTapCount>=3){clockTapCount=0;openChronoEasterEgg();}};
 
 /* ==========================================================================
-   ACCÈS SECRET BIA / PIN POUR ENTRER DANS LE MODE ADULTE (5 CLICS SUR TITRE)
+   ACCÈS SECRET BIA / PIN (5 CLICS SUR TITRE)
    ========================================================================== */
 const SECRET_MASTER_PIN='PAIpSaraph_k27';
 const BIA_QUESTIONS=[
@@ -610,8 +660,6 @@ const BIA_QUESTIONS=[
   {cat:'Connaissance des aéronefs',q:'Que signifie le sigle ULM en aviation légère française ?',ok:['ultra leger motorise','ultraleger motorise'],hint:'Ultra L... M...'},
   {cat:'Aérodromes & Navigation',q:'Quel est le nom de l’aéroport parisien dont le code international IATA est CDG (et OACI : LFPG) ?',ok:['charles de gaulle','roissy','roissy charles de gaulle','paris charles de gaulle'],hint:'Situé au nord-est de Paris.'},
   {cat:'Aérodromes & Navigation',q:'Quel est le nom du deuxième grand aéroport parisien situé au sud de Paris (code IATA : ORY / OACI : LFPO) ?',ok:['orly','paris orly'],hint:'4 lettres, commence par O.'},
-  {cat:'Aérodromes & Navigation',q:'Quel célèbre aérodrome au nord de Paris accueille le Musée de l’Air et de l’Espace ainsi que le Salon de l’Aéronautique ?',ok:['le bourget','bourget'],hint:'Le B...'},
-  {cat:'Trafic aérien mondial',q:'En moyenne dans le monde, combien d’avions commerciaux sont simultanément en vol dans le ciel à un instant T (environ) ?',check:val=>{const n=parseInt(val.replace(/[^\d]/g,''),10);return n>=8000 && n<=16000;},hint:'Entre 10 000 et 13 000 avions en même temps.'},
   {cat:'Commandes de vol (BIA)',q:'Sur un avion, quelles gouvernes situées au bout des ailes permettent de contrôler le mouvement de roulis ?',ok:['aileron','ailerons'],hint:'Ils se braquent en sens inverse l’un de l’autre sur chaque aile.'},
   {cat:'Instruments de bord (BIA)',q:'Quel instrument du tableau de bord indique au pilote l’altitude de l’avion par rapport au niveau de la mer ?',ok:['altimetre'],hint:'Mesure la pression atmosphérique.'},
   {cat:'Histoire de l’aéronautique (BIA)',q:'Quel aviateur français a réalisé la première traversée de la Manche en avion le 25 juillet 1909 ?',ok:['bleriot','louis bleriot'],hint:'Louis B...'}
@@ -668,7 +716,520 @@ function openThemeModal(){
 $('#themeQuickBtn').onclick=openThemeModal;
 
 /* ==========================================================================
-   MODULES ENFANT & ADULTES
+   RÉSEAU SOCIAL COMPLET (FIL D'ACTUALITÉ, RÉACTIONS, COMMENTAIRES & AMIS)
+   ========================================================================== */
+function sharePassionItem(item){
+  const summary=`${item.ic} ${item.t} : ${item.fact}`;
+  horizonData.feed.unshift({
+    id:'post_'+Date.now(),
+    author:cfg.childName||'Moi',
+    tag:`${item.ic} Découverte`,
+    date:`Aujourd’hui • ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`,
+    title:item.t,
+    text:item.fact,
+    reactions:{'🔥':1,'👏':0,'💡':1,'❤️':0},
+    userReacted:{},
+    comments:[]
+  });
+  saveAccountAuto();unlockAch('social_share');
+  modal(`<h2>🤝 Publié dans ton Cercle Social !</h2><p class="note"><b>${esc(item.t)}</b><br>${esc(item.fact)}</p><button class="btn" id="copyShare">📋 Copier</button><a class="btn sms" href="${buildSmsHref('',summary)}">📱 Envoyer par SMS</a><button class="btn alt" id="closeSh">Fermer</button>`);
+  $('#copyShare').onclick=()=>navigator.clipboard?.writeText(summary);
+  $('#closeSh').onclick=()=>$('#dlg').close();
+}
+
+function friendsView(el){
+  let activeTab='feed', filterTag='all';
+  if(!horizonData.feed || !horizonData.feed.length){
+    horizonData.feed=JSON.parse(JSON.stringify(DEFAULT_SOCIAL_POSTS));
+    saveAccountAuto();
+  }
+
+  const render=()=>{
+    const posts=horizonData.feed.filter(p=>filterTag==='all' || (p.tag||'').includes(filterTag));
+    el.innerHTML=`<div class="panel" style="text-align:left">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <div class="chips" style="margin:0">
+          <button class="chip ${activeTab==='feed'?'sel':''}" data-stab="feed">📰 Fil Social (${horizonData.feed.length})</button>
+          <button class="chip ${activeTab==='friends'?'sel':''}" data-stab="friends">👥 Mes Amis (${horizonData.friends.length})</button>
+          <button class="chip ${activeTab==='profile'?'sel':''}" data-stab="profile">🪪 Mon Profil</button>
+        </div>
+        <span class="news-tag">Code : ${esc(horizonData.friendCode)}</span>
+      </div>
+
+      ${activeTab==='feed'?`
+        <form id="newPostForm" style="background:rgba(0,0,0,.04);padding:14px;border-radius:18px;margin-bottom:14px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <input id="postTitle" type="text" placeholder="Titre de ton post..." style="flex:1;min-width:180px">
+            <select id="postTag">
+              <option value="✈️ Aviation">✈️ Aviation</option>
+              <option value="🏎️ Auto & Méca">🏎️ Auto & Méca</option>
+              <option value="🏆 Réussite">🏆 Réussite</option>
+              <option value="💡 Idée / Projet">💡 Idée / Projet</option>
+              <option value="💬 Pensée du jour">💬 Pensée du jour</option>
+            </select>
+          </div>
+          <textarea id="postBody" rows="2" placeholder="Partage une avancée, une passion ou un score avec ton cercle..." required style="width:100%;margin-bottom:8px"></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <button class="btn" type="submit" style="margin:0">📤 Publier sur le fil</button>
+            <div class="chips" style="margin:0">
+              <button type="button" class="chip ${filterTag==='all'?'sel':''}" data-ftag="all">Tout</button>
+              <button type="button" class="chip ${filterTag==='Aviation'?'sel':''}" data-ftag="Aviation">✈️ Aviation</button>
+              <button type="button" class="chip ${filterTag==='Conception'?'sel':''}" data-ftag="Conception">🧊 3D</button>
+            </div>
+          </div>
+        </form>
+
+        ${posts.map(p=>{
+          const reacts=p.reactions||{'🔥':0,'👏':0,'💡':0,'❤️':0};
+          const uReact=p.userReacted||{};
+          const comments=p.comments||[];
+          return `<article class="social-post">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="avatar-badge">${esc((p.author||'U')[0].toUpperCase())}</div>
+                <div>
+                  <b>${esc(p.author)}</b>
+                  <div style="font-size:.76em;opacity:.75">${esc(p.date||'')}</div>
+                </div>
+              </div>
+              <span class="news-tag">${esc(p.tag||'💬 Post')}</span>
+            </div>
+            ${p.title?`<h4 style="margin:6px 0;color:var(--teal)">${esc(p.title)}</h4>`:''}
+            <p style="margin:6px 0 12px;font-size:.95em;line-height:1.5">${esc(p.text)}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">
+              ${Object.entries(reacts).map(([emo,cnt])=>`<button type="button" class="react-btn ${uReact[emo]?'active':''}" data-pid="${esc(p.id)}" data-emo="${emo}">${emo} <span>${cnt}</span></button>`).join('')}
+              <a class="btn sm alt" style="margin-left:auto" href="${buildSmsHref('',`${p.author} : ${p.title||''} - ${p.text}`)}">📱 SMS</a>
+            </div>
+            <div class="comment-box">
+              ${comments.map(c=>`<div style="margin-bottom:6px"><b>${esc(c.author)} :</b> ${esc(c.text)}</div>`).join('')}
+              <form class="cmtForm" data-cpid="${esc(p.id)}" style="display:flex;gap:6px;margin-top:6px">
+                <input type="text" placeholder="Écrire un commentaire..." style="flex:1;padding:7px 10px">
+                <button class="btn sm" type="submit" style="margin:0">💬</button>
+              </form>
+            </div>
+          </article>`;
+        }).join('')}
+      `:''}
+
+      ${activeTab==='friends'?`
+        <div style="background:rgba(56,189,248,.12);padding:14px;border-radius:16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div><small>Ton identifiant d'invitation :</small><br><b style="font-size:1.15em;color:var(--teal)">${esc(horizonData.friendCode)}</b></div>
+          <div style="display:flex;gap:6px">
+            <button class="btn sm" id="copyMyCode">📋 Copier</button>
+            <a class="btn sm sms" href="${buildSmsHref('',`Rejoins-moi sur Horizon ! Mon code ami est : ${horizonData.friendCode}`)}">📱 Inviter</a>
+          </div>
+        </div>
+        <form id="addFriendForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <input id="frName" type="text" placeholder="Prénom ou pseudo de l'ami" required style="flex:1;min-width:160px">
+          <input id="frCode" type="text" placeholder="Code (ex: LEO-4821)" style="width:165px">
+          <select id="frSpec">
+            <option value="✈️ Passion Aviation">✈️ Aviation</option>
+            <option value="🏎️ Passion Auto">🏎️ Auto</option>
+            <option value="💻 Tech & 3D">💻 Tech & 3D</option>
+            <option value="🎓 Études / Révisions">🎓 Études</option>
+          </select>
+          <button class="btn" type="submit" style="margin:0">➕ Ajouter</button>
+        </form>
+        ${horizonData.friends.length?horizonData.friends.map((f,i)=>`<div class="ach-card" style="justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="avatar-badge">${esc((f.name||'A')[0].toUpperCase())}</div>
+            <div>
+              <b>${esc(f.name)}</b> <span style="color:#10b981;font-size:.8em">● En ligne</span>
+              <div style="font-size:.82em;opacity:.8">${esc(f.spec||'Membre Horizon')} ${f.code?`• Code : ${esc(f.code)}`:''}</div>
+            </div>
+          </div>
+          <button class="btn sm alt" data-rmfr="${i}">✕</button>
+        </div>`).join(''):`<p class="note">Aucun ami ajouté pour le moment. Utilise le formulaire ci-dessus pour créer ton cercle !</p>`}
+      `:''}
+
+      ${activeTab==='profile'?`
+        <div class="news-card" style="text-align:center">
+          <div class="avatar-badge" style="width:68px;height:68px;font-size:1.8em;margin:0 auto 10px">${esc((cfg.childName||'M')[0].toUpperCase())}</div>
+          <h3 style="margin:0;color:var(--teal)">${esc(cfg.childName||'Explorateur Horizon')}</h3>
+          <p style="font-size:.86em;opacity:.8;margin:4px 0 12px">Identifiant : <b>${esc(horizonData.friendCode)}</b></p>
+          <div class="specs-grid">
+            <div class="spec-item"><small>Publications</small><b>${horizonData.feed.filter(x=>x.author===(cfg.childName||'Moi')).length}</b></div>
+            <div class="spec-item"><small>Amis</small><b>${horizonData.friends.length}</b></div>
+            <div class="spec-item"><small>Succès</small><b>${horizonData.achievements.length} / ${ACHIEVEMENTS_LIST.length}</b></div>
+            <div class="spec-item"><small>Étoiles Total</small><b>⭐ ${totalStars}</b></div>
+          </div>
+        </div>
+      `:''}
+    </div>`;
+
+    el.querySelectorAll('[data-stab]').forEach(b=>b.onclick=()=>{activeTab=b.dataset.stab;render();});
+    el.querySelectorAll('[data-ftag]').forEach(b=>b.onclick=()=>{filterTag=b.dataset.ftag;render();});
+
+    if($('#newPostForm')) $('#newPostForm').onsubmit=e=>{
+      e.preventDefault();
+      const txt=$('#postBody').value.trim();if(!txt)return;
+      horizonData.feed.unshift({
+        id:'post_'+Date.now(),
+        author:cfg.childName||'Moi',
+        tag:$('#postTag').value,
+        date:`Aujourd’hui • ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`,
+        title:$('#postTitle').value.trim(),
+        text:txt,
+        reactions:{'🔥':1,'👏':0,'💡':0,'❤️':0},
+        userReacted:{'🔥':true},
+        comments:[]
+      });
+      saveAccountAuto();unlockAch('social_share');addStar(false);render();
+    };
+
+    el.querySelectorAll('.react-btn').forEach(b=>b.onclick=()=>{
+      const post=horizonData.feed.find(x=>x.id===b.dataset.pid);if(!post)return;
+      const emo=b.dataset.emo;
+      post.reactions=post.reactions||{'🔥':0,'👏':0,'💡':0,'❤️':0};
+      post.userReacted=post.userReacted||{};
+      if(post.userReacted[emo]){post.reactions[emo]=Math.max(0,(post.reactions[emo]||1)-1);delete post.userReacted[emo];}
+      else{post.reactions[emo]=(post.reactions[emo]||0)+1;post.userReacted[emo]=true;chime();}
+      saveAccountAuto();render();
+    });
+
+    el.querySelectorAll('.cmtForm').forEach(f=>f.onsubmit=e=>{
+      e.preventDefault();
+      const inp=f.querySelector('input'), txt=inp.value.trim();if(!txt)return;
+      const post=horizonData.feed.find(x=>x.id===f.dataset.cpid);if(!post)return;
+      post.comments=post.comments||[];
+      post.comments.push({author:cfg.childName||'Moi',text:txt});
+      saveAccountAuto();unlockAch('social_share');render();
+    });
+
+    if($('#copyMyCode')) $('#copyMyCode').onclick=()=>{navigator.clipboard?.writeText(horizonData.friendCode);sendAppNotification('Code copié',horizonData.friendCode);};
+    if($('#addFriendForm')) $('#addFriendForm').onsubmit=e=>{
+      e.preventDefault();
+      horizonData.friends.push({name:$('#frName').value.trim(),code:$('#frCode').value.trim().toUpperCase(),spec:$('#frSpec').value});
+      saveAccountAuto();unlockAch('social_share');render();
+    };
+    el.querySelectorAll('[data-rmfr]').forEach(b=>b.onclick=()=>{horizonData.friends.splice(+b.dataset.rmfr,1);saveAccountAuto();render();});
+  };
+  render();
+}
+
+/* ==========================================================================
+   JEUX DÉTAILLÉS (VOL RADAR, SIMON SÉQUENCE, MÉMO NIVEAUX, MORPION IA, ÉTOILES)
+   ========================================================================== */
+function gamesView(el){
+  const rec=horizonData.gameRecords||{flight:0,simon:0,stars:0,tttWins:0};
+  el.innerHTML=`<div class="grid">
+    <button class="mod" id="gFlight"><span class="ic">🛩️</span><b class="tx">Vol & Radar</b><small class="tx">Record : ${rec.flight} pts</small></button>
+    <button class="mod" id="gSimon"><span class="ic">🧠</span><b class="tx">Simon Mémoire</b><small class="tx">Record : Niv. ${rec.simon}</small></button>
+    <button class="mod" id="gMem"><span class="ic">🃏</span><b class="tx">Mémo Duo</b><small class="tx">3 niveaux + chrono</small></button>
+    <button class="mod" id="gTTT"><span class="ic">⭕</span><b class="tx">Morpion Pro</b><small class="tx">IA Futée ou 2 Joueurs</small></button>
+    <button class="mod" id="gStars"><span class="ic">🌠</span><b class="tx">Pluie d'Étoiles</b><small class="tx">Record : ${rec.stars} pts</small></button>
+    <button class="mod" id="gReflex"><span class="ic">⚡</span><b class="tx">Réflexes Chrono</b><small class="tx">Vitesse de réaction</small></button>
+  </div><div id="gStage"></div>`;
+
+  $('#gFlight').onclick=()=>startFlightGame($('#gStage'));
+  $('#gSimon').onclick=()=>startSimonGame($('#gStage'));
+  $('#gMem').onclick=()=>startMemoryGame($('#gStage'));
+  $('#gTTT').onclick=()=>startTTTGame($('#gStage'));
+  $('#gStars').onclick=()=>startCatchGame($('#gStage'));
+  $('#gReflex').onclick=()=>startReflexGame($('#gStage'));
+}
+
+/* 1. Jeu Vol & Radar (Arcade Aéronautique complet) */
+function startFlightGame(stage){
+  clearInterval(gameLoopId);
+  let playing=true, score=0, fuel=100, planeY=160, velY=0, obstacles=[], rings=[], frame=0;
+  stage.innerHTML=`<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-weight:bold">
+      <span>🛩️ Score : <b id="flScore">0</b></span>
+      <span>⛽ Carburant : <b id="flFuel">100%</b></span>
+      <button class="btn sm alt" id="flStop">⏹️ Quitter</button>
+    </div>
+    <canvas id="flightCanvas" class="flight-canvas" width="640" height="320"></canvas>
+    <p style="font-size:.84em;margin:8px 0 0;opacity:.85">Maintiens le doigt ou clique pour monter • Passe dans les anneaux dorés (+15 pts & +carburant) et évite les orages ⛈️</p>
+  </div>`;
+
+  const canvas=$('#flightCanvas'), ctx=canvas.getContext('2d');
+  let thrust=false;
+  canvas.onpointerdown=e=>{e.preventDefault();thrust=true;};
+  canvas.onpointerup=()=>thrust=false;
+  canvas.onpointerleave=()=>thrust=false;
+  $('#flStop').onclick=()=>{playing=false;clearInterval(gameLoopId);stage.innerHTML='';};
+
+  gameLoopId=setInterval(()=>{
+    if(!playing || !$('#flightCanvas')){clearInterval(gameLoopId);return;}
+    frame++;
+    if(thrust && fuel>0){velY-=0.85;fuel=Math.max(0,fuel-0.18);}
+    else{velY+=0.42;fuel=Math.max(0,fuel-0.05);}
+    velY=Math.max(-6.5,Math.min(6.5,velY));
+    planeY+=velY;
+    if(planeY<18){planeY=18;velY=0;}
+    if(planeY>302){planeY=302;velY=0;}
+
+    if(frame%65===0) obstacles.push({x:660,y:30+Math.random()*260,r:22});
+    if(frame%95===0) rings.push({x:660,y:45+Math.random()*230,r:24,taken:false});
+    if(frame%25===0){score+=1;$('#flScore').textContent=score;}
+    $('#flFuel').textContent=Math.round(fuel)+'%';
+
+    ctx.clearRect(0,0,640,320);
+    // Nuages décoratifs
+    ctx.fillStyle='rgba(255,255,255,0.28)';
+    ctx.beginPath();ctx.arc((640-(frame*1.5)%700),60,28,0,Math.PI*2);ctx.arc((665-(frame*1.5)%700),60,22,0,Math.PI*2);ctx.fill();
+
+    // Anneaux bonus
+    rings.forEach(rg=>{
+      rg.x-=4.2;
+      if(!rg.taken){
+        ctx.strokeStyle='#fbbf24';ctx.lineWidth=5;
+        ctx.beginPath();ctx.ellipse(rg.x,rg.y,10,rg.r,0,0,Math.PI*2);ctx.stroke();
+        if(Math.hypot(95-rg.x,planeY-rg.y)<30){
+          rg.taken=true;score+=15;fuel=Math.min(100,fuel+20);chime();
+          $('#flScore').textContent=score;
+        }
+      }
+    });
+    rings=rings.filter(rg=>rg.x>-40 && !rg.taken);
+
+    // Orages obstacles
+    let crashed=false;
+    obstacles.forEach(ob=>{
+      ob.x-=4.8;
+      ctx.font='34px serif';ctx.fillText('⛈️',ob.x-17,ob.y+12);
+      if(Math.hypot(95-ob.x,planeY-ob.y)<24) crashed=true;
+    });
+    obstacles=obstacles.filter(ob=>ob.x>-40);
+
+    // Avion joueur
+    ctx.save();
+    ctx.translate(95,planeY);
+    ctx.rotate(velY*0.045);
+    ctx.font='34px serif';
+    ctx.fillText('🛩️',-17,11);
+    ctx.restore();
+
+    if(crashed || fuel<=0){
+      playing=false;clearInterval(gameLoopId);
+      if(score>(horizonData.gameRecords.flight||0)){horizonData.gameRecords.flight=score;saveAccountAuto();}
+      if(score>=100) unlockAch('ace_pilot');
+      if(score>=30) addStar(true);
+      stage.innerHTML=`<div class="panel"><div class="big hop">🛬</div><h3>Vol terminé ! Score : ${score} pts</h3><p>Record personnel : <b>${horizonData.gameRecords.flight} pts</b></p><button class="btn" id="flRe">🔄 Redécoller</button></div>`;
+      $('#flRe').onclick=()=>startFlightGame(stage);
+    }
+  },30);
+}
+
+/* 2. Jeu Simon Séquence (Mémoire visuelle & sonore) */
+function startSimonGame(stage){
+  clearInterval(gameLoopId);
+  const pads=[
+    {id:0,c:'#ef4444',f:261.63,n:'Rouge'},
+    {id:1,c:'#3b82f6',f:329.63,n:'Bleu'},
+    {id:2,c:'#10b981',f:392.00,n:'Vert'},
+    {id:3,c:'#f59e0b',f:523.25,n:'Or'}
+  ];
+  let seq=[], userIdx=0, locked=true, level=0;
+
+  stage.innerHTML=`<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b>🧠 Niveau : <span id="simLvl">1</span></b>
+      <span id="simStatus" class="news-tag">Observe la séquence...</span>
+    </div>
+    <div class="simon-grid">${pads.map(p=>`<button class="simon-pad" data-spad="${p.id}" style="background:${p.c}"></button>`).join('')}</div>
+  </div>`;
+
+  const flashPad=(id,dur=420)=>{
+    const btn=stage.querySelector(`[data-spad="${id}"]`);
+    if(!btn)return;
+    btn.classList.add('lit');
+    playRealisticNote(pads[id].f,'xylophone');
+    setTimeout(()=>btn.classList.remove('lit'),dur);
+  };
+
+  const nextRound=()=>{
+    level++;userIdx=0;locked=true;
+    if($('#simLvl')) $('#simLvl').textContent=level;
+    if($('#simStatus')) $('#simStatus').textContent='👀 Observe...';
+    seq.push(Math.floor(Math.random()*4));
+    seq.forEach((padId,idx)=>{
+      setTimeout(()=>{
+        flashPad(padId,380);
+        if(idx===seq.length-1){
+          setTimeout(()=>{locked=false;if($('#simStatus'))$('#simStatus').textContent='👆 À toi !';},450);
+        }
+      },600*(idx+1));
+    });
+  };
+
+  stage.querySelectorAll('[data-spad]').forEach(b=>b.onclick=()=>{
+    if(locked)return;
+    const id=+b.dataset.spad;
+    flashPad(id,260);
+    if(id===seq[userIdx]){
+      userIdx++;
+      if(userIdx===seq.length){
+        locked=true;
+        if(level>(horizonData.gameRecords.simon||0)){horizonData.gameRecords.simon=level;saveAccountAuto();}
+        if(level>=6) unlockAch('ace_pilot');
+        if(level%2===0) addStar(true);
+        setTimeout(nextRound,700);
+      }
+    }else{
+      locked=true;
+      stage.innerHTML=`<div class="panel"><div class="big">🧠</div><h3>Séquence interrompue au niveau ${level}</h3><p>Record : <b>Niveau ${horizonData.gameRecords.simon}</b></p><button class="btn" id="simRe">🔄 Rejouer</button></div>`;
+      $('#simRe').onclick=()=>startSimonGame(stage);
+    }
+  });
+  setTimeout(nextRound,400);
+}
+
+/* 3. Jeu Mémo Duo avec 3 niveaux & Chrono */
+function startMemoryGame(stage){
+  clearInterval(gameLoopId);
+  let pairsCount=(cfg.age==='3-6'||cfg.simple)?3:6;
+  const launch=()=>{
+    clearInterval(gameLoopId);
+    const allIcons=['🐱','🐶','🦊','🐢','🦋','🚀','🍎','🌈','🛩️','⌚','🏎️','⚡'];
+    const icons=shuffle(allIcons).slice(0,pairsCount);
+    const deck=shuffle([...icons,...icons]).map((ic,id)=>({id,ic,open:false,matched:false}));
+    let flipped=[], lock=false, moves=0, sec=0;
+    gameLoopId=setInterval(()=>{sec++;const t=$('#memTime');if(t)t.textContent=sec+'s';},1000);
+
+    const render=()=>{
+      const cols=pairsCount===8?4:(pairsCount===3?3:4);
+      stage.innerHTML=`<div class="panel">
+        <div class="chips">
+          <button class="chip ${pairsCount===3?'sel':''}" data-mp="3">Facile (6)</button>
+          <button class="chip ${pairsCount===6?'sel':''}" data-mp="6">Moyen (12)</button>
+          <button class="chip ${pairsCount===8?'sel':''}" data-mp="8">Expert (16)</button>
+        </div>
+        <div style="display:flex;justify-content:center;gap:16px;font-size:.9em;margin:6px 0">
+          <span>🔄 Coups : <b>${moves}</b></span>
+          <span>⏱️ Temps : <b id="memTime">${sec}s</b></span>
+        </div>
+        <div class="mem-grid" style="grid-template-columns:repeat(${cols},1fr)">${deck.map((c,i)=>`<button class="mem-card ${c.open?'open':''} ${c.matched?'matched':''}" data-i="${i}">${c.open||c.matched?c.ic:'❓'}</button>`).join('')}</div>
+      </div>`;
+
+      stage.querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{pairsCount=+b.dataset.mp;launch();});
+      stage.querySelectorAll('.mem-card').forEach(b=>b.onclick=()=>{
+        const card=deck[+b.dataset.i];if(lock||card.open||card.matched)return;
+        card.open=true;flipped.push(card);render();
+        if(flipped.length===2){
+          lock=true;moves++;
+          const [a,c2]=flipped;
+          if(a.ic===c2.ic){
+            a.matched=c2.matched=true;flipped=[];lock=false;chime();render();
+            if(deck.every(x=>x.matched)){
+              clearInterval(gameLoopId);addStar(true);
+              setTimeout(()=>{stage.innerHTML=`<div class="panel"><div class="big hop">🏆</div><h3>Bravo ! Terminé en ${moves} coups (${sec}s)</h3><button class="btn" id="mReplay">🔄 Rejouer</button></div>`;$('#mReplay').onclick=()=>launch();},350);
+            }
+          }else setTimeout(()=>{a.open=c2.open=false;flipped=[];lock=false;render();},700);
+        }
+      });
+    };
+    render();
+  };
+  launch();
+}
+
+/* 4. Morpion Pro (IA Stratégique ou 2 Joueurs) */
+function startTTTGame(stage){
+  clearInterval(gameLoopId);
+  let board=Array(9).fill(''), over=false, vsAI=true, turn='❌', statusMsg='À ton tour (❌)';
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const check=b=>{for(const [a,c,d] of wins) if(b[a]&&b[a]===b[c]&&b[a]===b[d]) return b[a];return b.includes('')?null:'tie';};
+
+  const smartAIMove=b=>{
+    // 1. Gagner si possible
+    for(let i=0;i<9;i++){if(!b[i]){b[i]='⭕';if(check(b)==='⭕'){b[i]='';return i;}b[i]='';}}
+    // 2. Bloquer le joueur
+    for(let i=0;i<9;i++){if(!b[i]){b[i]='❌';if(check(b)==='❌'){b[i]='';return i;}b[i]='';}}
+    // 3. Centre ou coins
+    if(!b[4]) return 4;
+    const corners=[0,2,6,8].filter(i=>!b[i]);
+    if(corners.length) return rnd(corners);
+    const empty=b.map((v,i)=>v===''?i:-1).filter(x=>x>=0);
+    return empty.length?rnd(empty):-1;
+  };
+
+  const render=()=>{
+    stage.innerHTML=`<div class="panel">
+      <div class="chips">
+        <button class="chip ${vsAI?'sel':''}" id="tttAI">🤖 Contre IA</button>
+        <button class="chip ${!vsAI?'sel':''}" id="ttt2P">👥 2 Joueurs</button>
+      </div>
+      <p><b>${esc(statusMsg)}</b> • Victoires : <b>${horizonData.gameRecords.tttWins||0}</b></p>
+      <div class="ttt-grid">${board.map((v,i)=>`<button class="ttt-cell" data-i="${i}">${v}</button>`).join('')}</div>
+      <button class="btn sm alt" id="tttReset">🔄 Nouvelle partie</button>
+    </div>`;
+
+    $('#tttAI').onclick=()=>{vsAI=true;board=Array(9).fill('');over=false;turn='❌';statusMsg='À ton tour (❌)';render();};
+    $('#ttt2P').onclick=()=>{vsAI=false;board=Array(9).fill('');over=false;turn='❌';statusMsg='Joueur 1 (❌)';render();};
+    $('#tttReset').onclick=()=>{board=Array(9).fill('');over=false;turn='❌';statusMsg=vsAI?'À ton tour (❌)':'Joueur 1 (❌)';render();};
+
+    stage.querySelectorAll('.ttt-cell').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i;if(over||board[i])return;
+      board[i]=turn;
+      let res=check(board);
+      if(!res && vsAI){
+        const aiIdx=smartAIMove(board);
+        if(aiIdx>=0) board[aiIdx]='⭕';
+        res=check(board);
+      }else if(!res && !vsAI){
+        turn=turn==='❌'?'⭕':'❌';
+        statusMsg=turn==='❌'?'Joueur 1 (❌)':'Joueur 2 (⭕)';
+      }
+      if(res){
+        over=true;
+        if(res==='❌'){
+          horizonData.gameRecords.tttWins=(horizonData.gameRecords.tttWins||0)+1;
+          saveAccountAuto();addStar(true);statusMsg='🎉 Victoire ❌ !';
+        }else if(res==='⭕') statusMsg=vsAI?'🤖 L’IA a gagné cette manche !':'🎉 Victoire ⭕ !';
+        else statusMsg='🤝 Match nul !';
+      }
+      render();
+    });
+  };
+  render();
+}
+
+/* 5. Pluie d'Étoiles (Vies & Combos) */
+function startCatchGame(stage){
+  clearInterval(gameLoopId);let score=0, lives=3, combo=0, active=true;
+  const speed=(cfg.age==='3-6'||cfg.anim===0)?1.8:2.8;
+  stage.innerHTML=`<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-weight:bold;flex-wrap:wrap;gap:6px">
+      <span>⭐ <b id="cScore">0</b> pts</span>
+      <span id="cLives">❤️❤️❤️</span>
+      <button class="btn sm alt" id="cStop">⏹️</button>
+    </div>
+    <div class="game-area" id="arena"></div>
+  </div>`;
+  const arena=$('#arena');$('#cStop').onclick=()=>{active=false;clearInterval(gameLoopId);stage.innerHTML='';};
+  gameLoopId=setInterval(()=>{
+    if(!active||!$('#arena'))return;
+    const isGood=Math.random()>0.26, item=document.createElement('div');item.className='fall';item.textContent=isGood?rnd(['⭐','🌟','💫']):'⛈️';
+    let x=12+Math.random()*76, y=-5;item.style.left=x+'%';item.style.top=y+'%';arena.appendChild(item);
+    item.onpointerdown=()=>{
+      if(!active)return;item.remove();
+      if(isGood){
+        combo++;score+=1+(combo>=4?1:0);$('#cScore').textContent=score;chime();
+        if(score>(horizonData.gameRecords.stars||0)){horizonData.gameRecords.stars=score;saveAccountAuto();}
+        if(score>=15){active=false;clearInterval(gameLoopId);addStar(true);stage.innerHTML=`<div class="panel"><div class="big hop">🎉</div><h3>Score : ${score} pts !</h3><button class="btn" id="cReplay">🔄 Rejouer</button></div>`;$('#cReplay').onclick=()=>startCatchGame(stage);}
+      }else{
+        combo=0;lives--;$('#cLives').textContent='❤️'.repeat(Math.max(0,lives))||'💔';
+        if(lives<=0){active=false;clearInterval(gameLoopId);stage.innerHTML=`<div class="panel"><div class="big">🌧️</div><h3>Partie terminée (${score} pts)</h3><button class="btn" id="cReplay">🔄 Rejouer</button></div>`;$('#cReplay').onclick=()=>startCatchGame(stage);}
+      }
+    };
+    const fallStep=setInterval(()=>{if(!active||!item.parentNode){clearInterval(fallStep);return;}y+=speed;item.style.top=y+'%';if(y>105){clearInterval(fallStep);item.remove();}},35);
+  },850);
+}
+
+/* 6. Réflexes Chrono */
+function startReflexGame(stage){
+  clearInterval(gameLoopId);let state='wait', startTime=0, tOut;
+  const render=(bg,msg)=>{
+    stage.innerHTML=`<div class="panel" id="refBox" style="background:${bg};color:#1d2f36;min-height:220px;display:grid;place-items:center;cursor:pointer"><h3>${msg}</h3></div>`;
+    $('#refBox').onpointerdown=()=>{if(state==='wait'){state='ready';render('#fef08a','⏳ Attends le vert...');tOut=setTimeout(()=>{state='go';startTime=performance.now();render('#86efac','⚡ CLIQUE MAINTENANT !');},1200+Math.random()*2200);}else if(state==='ready'){clearTimeout(tOut);state='wait';render('#fecaca','Trop tôt ! Clique pour réessayer 🔄');}else if(state==='go'){const ms=Math.round(performance.now()-startTime);state='wait';addStar(false);render('#e0f2fe',`${ms} ms 🚀 (Clique pour rejouer)`);}};
+  };
+  render('#e0f2fe','⚡ Clique pour démarrer le test de réflexes');
+}
+
+/* ==========================================================================
+   AUTRES MODULES (PLANNING, SAC, COURS, TRADING, BUSINESS, ETC.)
    ========================================================================== */
 function bagView(el){
   const render=()=>{
@@ -793,7 +1354,7 @@ function sleepView(el){
   $('#storyNight').onclick=()=>speak(`Bonne nuit${cfg.childName?' '+cfg.childName:''}. Tout est calme et paisible autour de toi.`);
 }
 
-/* ---------- Réviser mes cours (Flashcards & QCM depuis texte importé) ---------- */
+/* ---------- Réviser mes cours ---------- */
 function studyView(el){
   let activeCourseIdx=horizonData.courses.length?0:-1, mode='flashcards', cardIdx=0, flipped=false, qcmScore=0, qcmDone=0;
   const parseCourseText=(title, rawText)=>{
@@ -1014,35 +1575,13 @@ function passionsView(el){
       ${showAddForm?`<form id="addPasForm" style="background:rgba(0,0,0,.05);padding:12px;border-radius:14px;margin-bottom:10px"><input id="cpTitle" type="text" placeholder="Titre" required style="width:100%;margin-bottom:6px"><input id="cpSpec1" type="text" placeholder="Chiffre clé" style="width:100%;margin-bottom:6px"><textarea id="cpFact" rows="2" placeholder="Fait technique..." required style="width:100%"></textarea><button class="btn" type="submit">Enregistrer</button></form>`:''}
       <div class="chips" style="justify-content:flex-start">${cats.map(c=>`<button class="chip ${activeCat===c.id?'sel':''}" data-pcat="${c.id}">${c.n}</button>`).join('')}</div>
     </div>
-    ${list.map(p=>{const isRead=horizonData.readPassions.includes(p.id);return `<article class="news-card"><div style="display:flex;justify-content:space-between"><span class="news-tag">${p.ic}</span>${isRead?'<span style="color:var(--ok);font-weight:bold">✅ Lu</span>':''}</div><h3 style="margin:6px 0;color:var(--teal)">${esc(p.t)}</h3><div class="specs-grid">${p.specs.map(s=>`<div class="spec-item"><small>${esc(s.k)}</small><b>${esc(s.v)}</b></div>`).join('')}</div><p style="font-size:.94em">${esc(p.fact)}</p><button class="btn sm" data-mark="${p.id}">✅ Appris</button> <button class="btn sm alt" data-share="${p.id}">🤝 Partager</button></article>`;}).join('')}`;
+    ${list.map(p=>{const isRead=horizonData.readPassions.includes(p.id);return `<article class="news-card"><div style="display:flex;justify-content:space-between"><span class="news-tag">${p.ic}</span>${isRead?'<span style="color:var(--ok);font-weight:bold">✅ Lu</span>':''}</div><h3 style="margin:6px 0;color:var(--teal)">${esc(p.t)}</h3><div class="specs-grid">${p.specs.map(s=>`<div class="spec-item"><small>${esc(s.k)}</small><b>${esc(s.v)}</b></div>`).join('')}</div><p style="font-size:.94em">${esc(p.fact)}</p><button class="btn sm" data-mark="${p.id}">✅ Appris</button> <button class="btn sm alt" data-share="${p.id}">🤝 Partager sur le fil</button></article>`;}).join('')}`;
     $('#toggleAddPas').onclick=()=>{showAddForm=!showAddForm;render();};
     if($('#addPasForm')) $('#addPasForm').onsubmit=e=>{e.preventDefault();horizonData.customPassions.unshift({id:'custom_'+Date.now(),cat:'perso',ic:'⭐',t:$('#cpTitle').value.trim(),sub:'Fiche perso',specs:[{k:'Donnée',v:$('#cpSpec1').value.trim()||'N/A'}],fact:$('#cpFact').value.trim()});saveAccountAuto();showAddForm=false;render();};
     $('#pasSearch').oninput=e=>{const val=e.target.value;if(val.trim().toLowerCase()==='raph_k27'){openInstaEasterEgg();return;}if(val.trim()==='7700'){openTransponderEasterEgg();return;}query=val;render();const inp=$('#pasSearch');inp.focus();inp.setSelectionRange(val.length,val.length);};
     el.querySelectorAll('[data-pcat]').forEach(b=>b.onclick=()=>{activeCat=b.dataset.pcat;render();});
     el.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{const id=b.dataset.mark;if(!horizonData.readPassions.includes(id)){horizonData.readPassions.push(id);saveAccountAuto();addStar(false);if(horizonData.readPassions.length>=3)unlockAch('curious_3');if(horizonData.readPassions.length>=6)unlockAch('encyclopedia_8');}render();});
     el.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{const item=allItems.find(x=>x.id===b.dataset.share);if(item)sharePassionItem(item);});
-  };
-  render();
-}
-
-function sharePassionItem(item){
-  const summary=`${item.ic} ${item.t} : ${item.fact}`;
-  horizonData.feed.unshift({author:cfg.childName||'Moi',date:formatFrenchDate(),title:item.t,text:item.fact});
-  saveAccountAuto();unlockAch('social_share');
-  modal(`<h2>🤝 Partager</h2><p class="note"><b>${esc(item.t)}</b><br>${esc(item.fact)}</p><button class="btn" id="copyShare">📋 Copier</button><a class="btn sms" href="${buildSmsHref('',summary)}">📱 SMS</a><button class="btn alt" id="closeSh">Fermer</button>`);
-  $('#copyShare').onclick=()=>navigator.clipboard?.writeText(summary);$('#closeSh').onclick=()=>$('#dlg').close();
-}
-
-function friendsView(el){
-  const render=()=>{
-    el.innerHTML=`<div class="panel" style="text-align:left">
-      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(56,189,248,.12);padding:12px;border-radius:14px;margin-bottom:12px"><div><small>Code ami :</small><br><b style="color:var(--teal)">${esc(horizonData.friendCode)}</b></div><button class="btn sm" id="copyMyCode">📋 Copier</button></div>
-      <form id="addFriendForm" style="display:flex;gap:8px;flex-wrap:wrap"><input id="frName" type="text" placeholder="Prénom ami" required style="flex:1"><input id="frCode" type="text" placeholder="Code ami" style="width:140px"><button class="btn" type="submit" style="margin:0">➕</button></form>
-      <div class="chips" style="justify-content:flex-start;margin-top:8px">${horizonData.friends.map((f,i)=>`<span class="chip sel">👤 ${esc(f.name)} <button data-rmfr="${i}" style="background:none;border:0">✕</button></span>`).join('')}</div>
-    </div>`;
-    $('#copyMyCode').onclick=()=>navigator.clipboard?.writeText(horizonData.friendCode);
-    $('#addFriendForm').onsubmit=e=>{e.preventDefault();horizonData.friends.push({name:$('#frName').value.trim(),code:$('#frCode').value.trim()});saveAccountAuto();unlockAch('social_share');render();};
-    el.querySelectorAll('[data-rmfr]').forEach(b=>b.onclick=()=>{horizonData.friends.splice(+b.dataset.rmfr,1);saveAccountAuto();render();});
   };
   render();
 }
@@ -1143,9 +1682,6 @@ function renderAuthScreen(){
   };
 }
 
-/* ==========================================================================
-   MODULES COMMUNS
-   ========================================================================== */
 function drawView(el){
   const palette=['#1d2f36','#E63946','#2A7DE1','#2E9E5B','#F4B400','#8338EC','#FF7F50','#8B5A2B','#FFFFFF'];
   let color=palette[0], size=8, drawing=false;
@@ -1243,62 +1779,6 @@ function discoverView(el){
   ];
   el.innerHTML=items.map((a,idx)=>`<article class="news-card"><h3 style="margin:0 0 6px;color:var(--teal)">${a.ic} ${esc(a.t)}</h3><p style="margin:0 0 8px;font-size:.94em">${esc(a.b)}</p><button class="spk" data-say="${idx}">🔊</button></article>`).join('');
   el.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{const a=items[b.dataset.say];speak(`${a.t}. ${a.b}`);});
-}
-
-function gamesView(el){
-  el.innerHTML=`<div class="grid"><button class="mod" id="gStars"><span class="ic">🌠</span><b class="tx">Étoiles</b></button><button class="mod" id="gMem"><span class="ic">🃏</span><b class="tx">Mémo</b></button><button class="mod" id="gTTT"><span class="ic">⭕</span><b class="tx">Morpion</b></button><button class="mod" id="gReflex"><span class="ic">⚡</span><b class="tx">Réflexes</b></button></div><div id="gStage"></div>`;
-  $('#gStars').onclick=()=>startCatchGame($('#gStage'));$('#gMem').onclick=()=>startMemoryGame($('#gStage'));$('#gTTT').onclick=()=>startTTTGame($('#gStage'));$('#gReflex').onclick=()=>startReflexGame($('#gStage'));
-}
-
-function startCatchGame(stage){
-  clearInterval(gameLoopId);let score=0, active=true;
-  const speed=(cfg.age==='3-6'||cfg.anim===0)?1.8:2.8;
-  stage.innerHTML=`<div class="panel"><div style="display:flex;justify-content:space-between;font-weight:bold"><span>⭐ <b id="cScore">0</b> / 10</span><button class="btn sm alt" id="cStop">⏹️</button></div><div class="game-area" id="arena"></div></div>`;
-  const arena=$('#arena');$('#cStop').onclick=()=>{active=false;clearInterval(gameLoopId);stage.innerHTML='';};
-  gameLoopId=setInterval(()=>{
-    if(!active||!$('#arena'))return;
-    const isGood=Math.random()>0.25, item=document.createElement('div');item.className='fall';item.textContent=isGood?rnd(['⭐','🌟','✨']):'🌧️';
-    let x=12+Math.random()*76, y=-5;item.style.left=x+'%';item.style.top=y+'%';arena.appendChild(item);
-    item.onpointerdown=()=>{if(!active)return;item.remove();if(isGood){score++;$('#cScore').textContent=score;chime();if(score>=10){active=false;clearInterval(gameLoopId);addStar(true);stage.innerHTML=`<div class="panel"><div class="big hop">🎉</div><button class="btn" id="cReplay">🔄</button></div>`;$('#cReplay').onclick=()=>startCatchGame(stage);}}else{score=Math.max(0,score-1);$('#cScore').textContent=score;}};
-    const fallStep=setInterval(()=>{if(!active||!item.parentNode){clearInterval(fallStep);return;}y+=speed;item.style.top=y+'%';if(y>105){clearInterval(fallStep);item.remove();}},35);
-  },900);
-}
-
-function startMemoryGame(stage){
-  clearInterval(gameLoopId);
-  const pairsCount=(cfg.age==='3-6'||cfg.simple)?3:6;
-  const icons=shuffle(['🐱','🐶','🦊','🐢','🦋','🚀','🍎','🌈']).slice(0,pairsCount);
-  const deck=shuffle([...icons,...icons]).map((ic,id)=>({id,ic,open:false,matched:false}));
-  let flipped=[], lock=false;
-  const render=()=>{
-    stage.innerHTML=`<div class="panel"><div class="mem-grid">${deck.map((c,i)=>`<button class="mem-card ${c.open?'open':''} ${c.matched?'matched':''}" data-i="${i}">${c.open||c.matched?c.ic:'❓'}</button>`).join('')}</div></div>`;
-    stage.querySelectorAll('.mem-card').forEach(b=>b.onclick=()=>{
-      const card=deck[+b.dataset.i];if(lock||card.open||card.matched)return;card.open=true;flipped.push(card);render();
-      if(flipped.length===2){lock=true;const [a,c2]=flipped;if(a.ic===c2.ic){a.matched=c2.matched=true;flipped=[];lock=false;chime();render();if(deck.every(x=>x.matched)){addStar(true);setTimeout(()=>{stage.innerHTML=`<div class="panel"><div class="big hop">🏆</div><button class="btn" id="mReplay">🔄</button></div>`;$('#mReplay').onclick=()=>startMemoryGame(stage);},400);}}else setTimeout(()=>{a.open=c2.open=false;flipped=[];lock=false;render();},750);}
-    });
-  };
-  render();
-}
-
-function startTTTGame(stage){
-  clearInterval(gameLoopId);let board=Array(9).fill(''), over=false;
-  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  const check=b=>{for(const [a,c,d] of wins) if(b[a]&&b[a]===b[c]&&b[a]===b[d]) return b[a];return b.includes('')?null:'tie';};
-  const render=()=>{
-    stage.innerHTML=`<div class="panel"><div class="ttt-grid">${board.map((v,i)=>`<button class="ttt-cell" data-i="${i}">${v}</button>`).join('')}</div><button class="btn sm alt" id="tttReset">🔄</button></div>`;
-    $('#tttReset').onclick=()=>startTTTGame(stage);
-    stage.querySelectorAll('.ttt-cell').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(over||board[i])return;board[i]='❌';let res=check(board);if(!res){const empty=board.map((v,idx)=>v===''?idx:-1).filter(x=>x>=0);if(empty.length)board[rnd(empty)]='⭕';res=check(board);}if(res){over=true;if(res==='❌')addStar(true);}render();});
-  };
-  render();
-}
-
-function startReflexGame(stage){
-  clearInterval(gameLoopId);let state='wait', startTime=0, tOut;
-  const render=(bg,msg)=>{
-    stage.innerHTML=`<div class="panel" id="refBox" style="background:${bg};color:#1d2f36;min-height:220px;display:grid;place-items:center;cursor:pointer"><h3>${msg}</h3></div>`;
-    $('#refBox').onpointerdown=()=>{if(state==='wait'){state='ready';render('#fef08a','⏳ ...');tOut=setTimeout(()=>{state='go';startTime=performance.now();render('#86efac','⚡ !');},1200+Math.random()*2200);}else if(state==='ready'){clearTimeout(tOut);state='wait';render('#fecaca','🔄');}else if(state==='go'){const ms=Math.round(performance.now()-startTime);state='wait';addStar(false);render('#e0f2fe',`${ms} ms 🚀`);}};
-  };
-  render('#e0f2fe','⚡');
 }
 
 function quiz(el,gen){
@@ -1405,7 +1885,7 @@ const MODS=[
  {id:'music',ic:'🎹',t:'Musique',d:'Piano et percussions',f:musicView},
  {id:'write',ic:'✍️',t:'Écrire',d:'Mon cahier',f:writeView},
  {id:'discover',ic:'🌍',t:'Découvrir',d:'Images et histoires',f:discoverView},
- {id:'games',ic:'🎮',t:'Mini-jeux',d:'Étoiles, mémo et réflexes',f:gamesView},
+ {id:'games',ic:'🎮',t:'Mini-jeux',d:'Vol, Simon, Mémo et Morpion',f:gamesView},
  {id:'count',ic:'🔢',t:'Compter',d:'Les nombres',f:el=>quiz(el,genCount)},
  {id:'read',ic:'📖',t:'Lire',d:'Images et mots',f:el=>quiz(el,genRead)},
  {id:'shapes',ic:'🔷',t:'Formes',d:'Formes et couleurs',f:el=>quiz(el,genShapes)},
@@ -1416,18 +1896,18 @@ const MODS=[
 
 function getHorizonMods(){
   const base=[
+    {id:'friends',ic:'🌐',t:'Réseau Social & Cercle',d:'Fil d’actualité, réactions, commentaires & amis',f:friendsView},
+    {id:'games',ic:'🕹️',t:'Jeux & Simulateurs',d:'Vol Radar, Simon Mémoire, Mémo Expert & Morpion IA',f:gamesView},
     {id:'study',ic:'🎓',t:'Réviser mes cours',d:'Flashcards & QCM depuis tes propres cours',f:studyView},
     {id:'trading',ic:'📈',t:'Trading Simulator',d:'Bourse virtuelle en direct (10 000 €)',f:tradingView},
     {id:'business',ic:'💼',t:'Business & Vente',d:'Modèles rentables & simulateur de closing',f:businessView},
     {id:'tech',ic:'🧊',t:'Cours 3D & Apps',d:'Modélisation 3D, PBR, architecture & UX',f:techAcademyView},
     {id:'passions',ic:'🏛️',t:'Passions & Savoirs',d:'Aviation, supercars, horlogerie + fiches perso',f:passionsView},
     {id:'socialdec',ic:'🧠',t:'Décodeur & Énergie',d:'Règles implicites & gestion des cuillères',f:socialDecoderView},
-    {id:'friends',ic:'🤝',t:'Cercle d’Amis',d:'Ajouter des amis et partager ses découvertes',f:friendsView},
     {id:'achievements',ic:'🏆',t:'Succès & Trophées',d:'Débloquer des thèmes et modes cachés',f:achievementsView},
     {id:'coach',ic:'🧭',t:'Compagnon d’écoute',d:'Échanger et prendre du recul',f:coachView},
     {id:'music',ic:'🎹',t:'Studio Musique',d:'Piano acoustique, xylophone et batterie',f:musicView},
     {id:'draw',ic:'🎨',t:'Atelier Dessin',d:'Croquis libre et palette numérique',f:drawView},
-    {id:'games',ic:'🕹️',t:'Jeux de Réflexion',d:'Mémo, Morpion et Réflexes',f:gamesView},
     {id:'timer',ic:'⏱️',t:'Minuteur & Focus Audio',d:'Gestion du temps et bruit brun',f:timerView},
     {id:'calm',ic:'🌬️',t:'Respiration',d:'Cohérence cardiaque et détente',f:calmView}
   ];
@@ -1464,7 +1944,7 @@ function show(id){
 }
 
 /* ==========================================================================
-   ESPACE PARENTS (SUIVI BIENVEILLANT + RÉGLAGES)
+   ESPACE PARENTS
    ========================================================================== */
 function modal(h){const d=$('#dlg');d.innerHTML=h;if(!d.open)d.showModal()}
 function gate(){
